@@ -4150,3 +4150,112 @@ calc(1 * var(--u)) calc(1 * var(--u)) 0 0 var(--c-wood-dark),
 .scene[data-season="autumn"][data-put-by] .butt__shoe { display: block; }   /* Day 194: from 24 Nov (season.js) */
 .scene[data-season="winter"] .butt__pipe,
 .scene[data-season="autumn"][data-put-by] .butt__pipe { bottom: calc(var(--foot) + 12 * var(--u)); height: calc(27 * var(--u)); }
+
+/* ── The robin on the post (Day 206) ─────────────────────────────────────
+ * The garden's first caller. Ground dug rough is where a robin comes: every
+ * clod the frost opens turns something up, and he keeps a post over it. He
+ * sits on the cap of the second post of the east run counting from your feet
+ * (the left, the gate's side; the nearest one runs out of the frame's foot on
+ * a phone), on the frost the cap already carries in winter, facing the beds.
+ *
+ * Autumn and winter only, which is when a robin keeps a garden by himself
+ * and sings over it; by day only, because at night he roosts. The season
+ * gates `display`, the hour gates it off again after dark.
+ *
+ * Painted like the beds: a 1-cell element on an EMPTY cell (row 0, above
+ * his crown), the bitmap in its box-shadow, columns -4..3 about the element's
+ * left edge, which is the post's centre line (the post's two cells are -53u
+ * and -52u, its x 11 and 12 in the run's bitmap at 50% - 64u). So `scale: -1 1` with
+ * `transform-origin: 0 50%` turns him round on the post without his feet
+ * leaving it. Flat colours, no lit side.
+ *
+ *   col -4 .. 3          B back   O breast   W belly   E eye   k beak
+ *   r1   ....BBB.        L legs   t tail at rest   (r3 col -4: tail cocked)
+ *   r2   ...BBEOk
+ *   r3   ..BBOOO.
+ *   r4   tBBBOOO.
+ *   r5   ..BBOOW.
+ *   r6   ...BWW..
+ *   r7   ...LL...
+ *
+ * Motion is held: everything steps (step-end), so nothing is ever between
+ * two cells. He cocks his tail (the rest cell blanks, the cell above it
+ * fills) and turns round on the post, the two things a perched robin does. */
+@property --robin-tl { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --robin-th { syntax: '<color>'; inherits: true; initial-value: transparent; }
+.robin-perch {
+  --s: 3;
+  --u: calc(1px * var(--s));
+  --foot: 20%;
+  --robin-back:   #7a6448;
+  --robin-breast: #d36f3c;
+  --robin-belly:  var(--c-cream-soft);
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  display: none;
+}
+.scene[data-season="autumn"] .robin-perch,
+.scene[data-season="winter"] .robin-perch { display: block; }
+.scene[data-tod="night"] .robin-perch { display: none; }
+.robin {
+  position: absolute;
+  width: var(--u);
+  height: var(--u);
+  /* feet on the post's top cell (row 23 of the run, whose element stands at
+   * foot + 10u): that cell's top is foot - 12u, and the legs are row 7. */
+  left: calc(50% - 52 * var(--u));
+  bottom: calc(var(--foot) - 5 * var(--u));
+  transform-origin: 0 50%;
+  --robin-tl: var(--robin-back);
+  --robin-th: transparent;
+  animation: robin-perch 9.4s step-end infinite;
+  box-shadow:
+    calc(0 * var(--u)) calc(1 * var(--u)) 0 0 var(--robin-back),
+    calc(1 * var(--u)) calc(1 * var(--u)) 0 0 var(--robin-back),
+    calc(2 * var(--u)) calc(1 * var(--u)) 0 0 var(--robin-back),
+    calc(-1 * var(--u)) calc(2 * var(--u)) 0 0 var(--robin-back),
+    calc(0 * var(--u)) calc(2 * var(--u)) 0 0 var(--robin-back),
+    calc(1 * var(--u)) calc(2 * var(--u)) 0 0 var(--c-ink),
+    calc(2 * var(--u)) calc(2 * var(--u)) 0 0 var(--robin-breast),
+    calc(3 * var(--u)) calc(2 * var(--u)) 0 0 var(--c-ink),
+    calc(-2 * var(--u)) calc(3 * var(--u)) 0 0 var(--robin-back),
+    calc(-1 * var(--u)) calc(3 * var(--u)) 0 0 var(--robin-back),
+    calc(0 * var(--u)) calc(3 * var(--u)) 0 0 var(--robin-breast),
+    calc(1 * var(--u)) calc(3 * var(--u)) 0 0 var(--robin-breast),
+    calc(2 * var(--u)) calc(3 * var(--u)) 0 0 var(--robin-breast),
+    calc(-4 * var(--u)) calc(4 * var(--u)) 0 0 var(--robin-tl),
+    calc(-3 * var(--u)) calc(4 * var(--u)) 0 0 var(--robin-back),
+    calc(-2 * var(--u)) calc(4 * var(--u)) 0 0 var(--robin-back),
+    calc(-1 * var(--u)) calc(4 * var(--u)) 0 0 var(--robin-back),
+    calc(0 * var(--u)) calc(4 * var(--u)) 0 0 var(--robin-breast),
+    calc(1 * var(--u)) calc(4 * var(--u)) 0 0 var(--robin-breast),
+    calc(2 * var(--u)) calc(4 * var(--u)) 0 0 var(--robin-breast),
+    calc(-2 * var(--u)) calc(5 * var(--u)) 0 0 var(--robin-back),
+    calc(-1 * var(--u)) calc(5 * var(--u)) 0 0 var(--robin-back),
+    calc(0 * var(--u)) calc(5 * var(--u)) 0 0 var(--robin-breast),
+    calc(1 * var(--u)) calc(5 * var(--u)) 0 0 var(--robin-breast),
+    calc(2 * var(--u)) calc(5 * var(--u)) 0 0 var(--robin-belly),
+    calc(-1 * var(--u)) calc(6 * var(--u)) 0 0 var(--robin-back),
+    calc(0 * var(--u)) calc(6 * var(--u)) 0 0 var(--robin-belly),
+    calc(1 * var(--u)) calc(6 * var(--u)) 0 0 var(--robin-belly),
+    calc(-1 * var(--u)) calc(7 * var(--u)) 0 0 var(--c-ink),
+    calc(0 * var(--u)) calc(7 * var(--u)) 0 0 var(--c-ink),
+    calc(-4 * var(--u)) calc(3 * var(--u)) 0 0 var(--robin-th);
+}
+@keyframes robin-perch {
+  0%   { scale: 1 1;  --robin-tl: var(--robin-back); --robin-th: transparent; }
+  14%  { scale: 1 1;  --robin-tl: transparent;       --robin-th: var(--robin-back); }
+  17%  { scale: 1 1;  --robin-tl: var(--robin-back); --robin-th: transparent; }
+  21%  { scale: 1 1;  --robin-tl: transparent;       --robin-th: var(--robin-back); }
+  23%  { scale: 1 1;  --robin-tl: var(--robin-back); --robin-th: transparent; }
+  46%  { scale: -1 1; --robin-tl: var(--robin-back); --robin-th: transparent; }
+  61%  { scale: -1 1; --robin-tl: transparent;       --robin-th: var(--robin-back); }
+  64%  { scale: -1 1; --robin-tl: var(--robin-back); --robin-th: transparent; }
+  83%  { scale: 1 1;  --robin-tl: var(--robin-back); --robin-th: transparent; }
+  100% { scale: 1 1;  --robin-tl: var(--robin-back); --robin-th: transparent; }
+}
+@media (max-width: 599px) {
+  .robin-perch { --s: 2; --foot: 16%; }
+}

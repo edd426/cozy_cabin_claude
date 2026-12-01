@@ -394,6 +394,41 @@
     osc.stop(t + dur + 0.02);
   }
 
+  /* One whistle (Day 207): a sine whose pitch slides while it sounds, under a
+   * soft envelope.
+   *
+   * The fifth shaper, and the first voice here that is nearly a pure tone. The
+   * geese and the wren and the mouse all go through `call()`, a sawtooth and a
+   * throat, because each of those is a call: a buzz shaped on its way out. A
+   * songbird's song is made another way. Its syrinx can whistle, two sides at
+   * once, and what comes out of a robin is thin high notes with almost nothing
+   * stacked on them, sliding fast. A sawtooth with the top filtered off would
+   * still buzz at four kilohertz, so this is a sine, gliding from `f0` to `f1`
+   * on an exponential curve (pitch is heard in ratios), up in six milliseconds,
+   * held through the middle and let down at the end. No `far`: he is a few
+   * strides off, on the post. */
+  function whistle(c, at, dur, gain, f0, f1) {
+    var t = c.currentTime + at;
+    var g = Math.max(0.0002, gain);
+
+    var osc = c.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(f0, t);
+    osc.frequency.exponentialRampToValueAtTime(f1, t + dur);
+
+    var env = c.createGain();
+    env.gain.setValueAtTime(0.0001, t);
+    env.gain.exponentialRampToValueAtTime(g, t + 0.006);
+    env.gain.setValueAtTime(g, t + dur * 0.6);
+    env.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+    osc.connect(env);
+    env.connect(master);
+
+    osc.start(t);
+    osc.stop(t + dur + 0.02);
+  }
+
   /* ── the fire's crack ─────────────────────────────────────────────────────
    *
    * Two things layered, and they are two different physical events:
@@ -945,6 +980,67 @@
     return 12;
   }
 
+  /* ── the robin's song (Day 207, 2026-12-01) ──────────────────────────────
+   *
+   * The robin keeps the garden through the autumn and the winter and sings
+   * over it, the one bird in these islands that does. A winter song is thin
+   * and quick: a handful of high notes, each a slide, with jumps between them
+   * and a short trill near the end. A real phrase runs two seconds or so; this
+   * is a fragment of one, inside a second (rule 2).
+   *
+   * Rule 1 answers the question it was built to answer. He does not sing on
+   * his own, because nothing here sounds on its own. A robin sings at whoever
+   * comes into his garden, though, so a hand reaching for him is not a strange
+   * thing to answer. Rule 4 is kept by the drawing: his beak lifts and his
+   * throat swells on every note (back.css "The robin sings").
+   *
+   * The hour says how long. A robin is the first voice at first light and
+   * the last at dusk, and sings fullest then; through the plain middle of a
+   * winter day he gives a shorter phrase. He is not on the post at night, so
+   * there is no night phrase. The year has no say: he is only there in the
+   * two seasons whose song this is.
+   *
+   * SONG is the score, and `robin-sing-full` / `robin-sing-short` in back.css
+   * are drawn off the same numbers, a throat cell on for each note: change one
+   * and change the other. Each row is [at, dur, f0, f1] in seconds and hertz.
+   *
+   * Returns the number of sources started (the number of notes), or 0 with no
+   * context. */
+  var SONG = {
+    full: { len: 0.95, notes: [
+      [0.00, 0.09, 2900, 4100],
+      [0.12, 0.05, 6200, 5600],
+      [0.19, 0.05, 6200, 5600],
+      [0.27, 0.11, 3700, 3200],
+      [0.42, 0.07, 5200, 6900],
+      [0.53, 0.06, 4500, 3700],
+      [0.64, 0.035, 3100, 3400],
+      [0.69, 0.035, 3100, 3400],
+      [0.74, 0.035, 3100, 3400],
+      [0.82, 0.10, 2700, 2400]
+    ] },
+    short: { len: 0.45, notes: [
+      [0.00, 0.08, 3200, 4300],
+      [0.11, 0.05, 6000, 5500],
+      [0.18, 0.05, 6000, 5500],
+      [0.27, 0.12, 3800, 3000]
+    ] }
+  };
+
+  function song(kind) {
+    var c = context();
+    if (!c) return 0;
+    var phrase = SONG[kind] || SONG.short;
+    /* No two phrases alike: a robin seldom repeats one, so the whole is set
+     * a little higher or lower each time, and each note's level wanders. */
+    var k = 0.94 + Math.random() * 0.12;
+    for (var i = 0; i < phrase.notes.length; i++) {
+      var n = phrase.notes[i];
+      whistle(c, n[0], n[1], 0.055 + Math.random() * 0.015, n[2] * k, n[3] * k);
+    }
+    return phrase.notes.length;
+  }
+
   /* Read-only, before anything else can want it. `available` is a fact about
    * the browser and not about whether a sound has ever been made; `started` is
    * true only once a context genuinely exists, which is never until a press. */
@@ -962,6 +1058,8 @@
     chip: chip,
     squeak: squeak,
     bell: bell,
+    song: song,
+    SONG: SONG,
     available: function () { return !!AC && !broken; },
     started: function () { return !!ctx; }
   };

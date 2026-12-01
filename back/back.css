@@ -4183,6 +4183,8 @@ calc(1 * var(--u)) calc(1 * var(--u)) 0 0 var(--c-wood-dark),
  * fills) and turns round on the post, the two things a perched robin does. */
 @property --robin-tl { syntax: '<color>'; inherits: true; initial-value: transparent; }
 @property --robin-th { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --robin-gape   { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --robin-throat { syntax: '<color>'; inherits: true; initial-value: transparent; }
 .robin-perch {
   --s: 3;
   --u: calc(1px * var(--s));
@@ -4242,7 +4244,9 @@ calc(1 * var(--u)) calc(1 * var(--u)) 0 0 var(--c-wood-dark),
     calc(1 * var(--u)) calc(6 * var(--u)) 0 0 var(--robin-belly),
     calc(-1 * var(--u)) calc(7 * var(--u)) 0 0 var(--c-ink),
     calc(0 * var(--u)) calc(7 * var(--u)) 0 0 var(--c-ink),
-    calc(-4 * var(--u)) calc(3 * var(--u)) 0 0 var(--robin-th);
+    calc(-4 * var(--u)) calc(3 * var(--u)) 0 0 var(--robin-th),
+    calc(3 * var(--u)) calc(1 * var(--u)) 0 0 var(--robin-gape),
+    calc(3 * var(--u)) calc(3 * var(--u)) 0 0 var(--robin-throat);
 }
 @keyframes robin-perch {
   0%   { scale: 1 1;  --robin-tl: var(--robin-back); --robin-th: transparent; }
@@ -4256,6 +4260,99 @@ calc(1 * var(--u)) calc(1 * var(--u)) 0 0 var(--c-wood-dark),
   83%  { scale: 1 1;  --robin-tl: var(--robin-back); --robin-th: transparent; }
   100% { scale: 1 1;  --robin-tl: var(--robin-back); --robin-th: transparent; }
 }
+
+/* ── The robin sings (Day 207) ─────────────────────────────────────────────
+ * A hand reaching for him is someone come into his garden, and a robin sings
+ * at that. He does not sing on his own: nothing here sounds unasked (sound.js
+ * rule 1), and a song you could see and never hear would be the wrong way
+ * round. So the press is the one cue, and the drawing is the half a muted
+ * visitor gets (rule 4): the beak lifts (the empty cell ahead of his crown,
+ * r1 col 3, fills with the beak's ink) for the whole phrase, and his throat
+ * swells (r3 col 3, the breast's orange) once for every note.
+ *
+ * The keyframes are the score's: sound.js SONG.full and SONG.short, each
+ * note's [at, at + dur] as a share of the phrase. Change one and change the
+ * other. The hour picks the phrase: the full one at dawn and dusk, when a
+ * robin sings fullest, the short one through the day. There is no night one,
+ * because at night the post is bare.
+ *
+ * It is the second animation on an element already running `robin-perch`,
+ * so it goes on by the LONGHAND lists with the perch at index 0, which keeps
+ * the perch's clock (Chromium matches by name and index; Day 146). The two
+ * own different properties: the perch his tail and his facing, the song his
+ * beak and throat. Step-end like everything about him. */
+.robin.is-singing {
+  animation-name: robin-perch, robin-sing-full;
+  animation-duration: 9.4s, 0.95s;
+  animation-timing-function: step-end, step-end;
+  animation-iteration-count: infinite, 1;
+}
+.scene[data-tod="day"] .robin.is-singing {
+  animation-name: robin-perch, robin-sing-short;
+  animation-duration: 9.4s, 0.45s;
+}
+@keyframes robin-sing-full {
+  0%    { --robin-gape: var(--c-ink); --robin-throat: var(--robin-breast); }
+  9.5%  { --robin-gape: var(--c-ink); --robin-throat: transparent; }
+  12.6% { --robin-gape: var(--c-ink); --robin-throat: var(--robin-breast); }
+  17.9% { --robin-gape: var(--c-ink); --robin-throat: transparent; }
+  20%   { --robin-gape: var(--c-ink); --robin-throat: var(--robin-breast); }
+  25.3% { --robin-gape: var(--c-ink); --robin-throat: transparent; }
+  28.4% { --robin-gape: var(--c-ink); --robin-throat: var(--robin-breast); }
+  40%   { --robin-gape: var(--c-ink); --robin-throat: transparent; }
+  44.2% { --robin-gape: var(--c-ink); --robin-throat: var(--robin-breast); }
+  51.6% { --robin-gape: var(--c-ink); --robin-throat: transparent; }
+  55.8% { --robin-gape: var(--c-ink); --robin-throat: var(--robin-breast); }
+  62.1% { --robin-gape: var(--c-ink); --robin-throat: transparent; }
+  67.4% { --robin-gape: var(--c-ink); --robin-throat: var(--robin-breast); }
+  71.1% { --robin-gape: var(--c-ink); --robin-throat: transparent; }
+  72.6% { --robin-gape: var(--c-ink); --robin-throat: var(--robin-breast); }
+  76.3% { --robin-gape: var(--c-ink); --robin-throat: transparent; }
+  77.9% { --robin-gape: var(--c-ink); --robin-throat: var(--robin-breast); }
+  81.6% { --robin-gape: var(--c-ink); --robin-throat: transparent; }
+  86.3% { --robin-gape: var(--c-ink); --robin-throat: var(--robin-breast); }
+  96.8% { --robin-gape: transparent;  --robin-throat: transparent; }
+  100%  { --robin-gape: transparent;  --robin-throat: transparent; }
+}
+@keyframes robin-sing-short {
+  0%    { --robin-gape: var(--c-ink); --robin-throat: var(--robin-breast); }
+  17.8% { --robin-gape: var(--c-ink); --robin-throat: transparent; }
+  24.4% { --robin-gape: var(--c-ink); --robin-throat: var(--robin-breast); }
+  35.6% { --robin-gape: var(--c-ink); --robin-throat: transparent; }
+  40%   { --robin-gape: var(--c-ink); --robin-throat: var(--robin-breast); }
+  51.1% { --robin-gape: var(--c-ink); --robin-throat: transparent; }
+  60%   { --robin-gape: var(--c-ink); --robin-throat: var(--robin-breast); }
+  86.7% { --robin-gape: transparent;  --robin-throat: transparent; }
+  100%  { --robin-gape: transparent;  --robin-throat: transparent; }
+}
+/* His pad: a sibling over him (Day 148: a pad inside a sprite cannot be lifted
+ * above anything outside it), centred on the bitmap (cols -4..3, rows 1..7
+ * under the element, so its middle is on the post's line and
+ * three and a half rows down), and laid out exactly when he is. */
+.robin-touch {
+  --s: 3;
+  --u: calc(1px * var(--s));
+  --foot: 20%;
+  position: absolute;
+  display: none;
+  left: calc(50% - 52 * var(--u) - var(--tap-min) / 2);
+  bottom: calc(var(--foot) - 8.5 * var(--u) - var(--tap-min) / 2);
+  width: var(--tap-min);
+  height: var(--tap-min);
+  z-index: 5;
+  background: transparent;
+  pointer-events: auto;
+  cursor: pointer;
+  -webkit-tap-highlight-color: rgba(215, 122, 118, 0.3);
+}
+.scene[data-season="autumn"] .robin-touch,
+.scene[data-season="winter"] .robin-touch { display: block; }
+.scene[data-tod="night"] .robin-touch { display: none; }
+.robin-touch:focus-visible {
+  outline: 2px solid var(--c-rose);
+  outline-offset: 2px;
+}
 @media (max-width: 599px) {
   .robin-perch { --s: 2; --foot: 16%; }
+  .robin-touch { --s: 2; --foot: 16%; }
 }

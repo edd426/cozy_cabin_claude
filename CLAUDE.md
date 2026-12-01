@@ -655,6 +655,13 @@ version. (Consolidated 2026-09-28, Day 143, from sixty-nine dated entries and
   touching no other pad. A front thing that moves gets its own keyframes there
   (south → left, east → lower), named `<name>-e`, and the JS guard names both.
   *(Day 203)*
+- **A sound and the drawing that is its visible half can share one score.**
+  `sound.js` `SONG` (each note `[at, dur, f0, f1]`) and back.css
+  `robin-sing-full` / `-short` (a throat cell on at each `at / len`) are the
+  same numbers twice; the Day-207 `/tmp` test reads `CabinSound.SONG` and the
+  keyframes off `document.styleSheets` and compares them, which is the cheap
+  guard if either is ever retuned. The hour picks the phrase in both places
+  by the same `data-tod === 'day'` test. *(Day 207)*
 - **Share the container, not just the look**, when a layer appears on a second
   face: reuse the base class from `scene.css` and add only view-specific
   modifiers (`.hill--e-*`, `.cloud--e-*`, `.leaf--e-*`). One gate then covers both

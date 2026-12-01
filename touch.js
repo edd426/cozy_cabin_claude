@@ -1131,6 +1131,38 @@
     }
   }
 
+  /* ── the robin sings (Day 207) ────────────────────────────────────────────
+   *
+   * Someone has come into his garden, and a robin sings at that. One phrase at
+   * a time: a press while he is still singing is ignored, the rule every
+   * answer here keeps, so a hand cannot hold his beak open. He is asked of his
+   * layer first (Day 139's leaf rule): out of autumn and winter, and at night,
+   * `.robin-perch` is display:none and a class put on him there would never
+   * get its `animationend` back.
+   *
+   * The hour picks the phrase, and both halves read the same attribute: the
+   * stylesheet's `[data-tod="day"]` rule draws the short one, and this asks
+   * sound.js for the short one by the same test. The sound goes second, once
+   * the beak is already open. */
+  function sing(pad) {
+    var scene = pad.closest('.scene');
+    var robin = scene && scene.querySelector('.robin-perch .robin');
+    if (!robin || robin.classList.contains('is-singing')) return;
+    if (robin.parentElement.getClientRects().length === 0) return;
+
+    robin.classList.add('is-singing');
+    robin.addEventListener('animationend', function once(e) {
+      if (e.animationName.indexOf('robin-sing') !== 0) return;
+      robin.classList.remove('is-singing');
+      robin.removeEventListener('animationend', once);
+    });
+
+    var kind = scene.getAttribute('data-tod') === 'day' ? 'short' : 'full';
+    if (window.CabinSound && typeof window.CabinSound.song === 'function') {
+      try { window.CabinSound.song(kind); } catch (err) {}
+    }
+  }
+
   /* Read the held choice back at parse time, before the first paint of a page
    * that shows the gate, so nobody watches it swing at them on arrival. */
   (function restoreGate() {
@@ -1174,7 +1206,8 @@
     ['.logs-touch',   settle],
     ['.rick-touch',   rap],
     ['.gate-touch',   swingGate],
-    ['.bell-touch',   ringBell]
+    ['.bell-touch',   ringBell],
+    ['.robin-touch',  sing]
   ];
 
   function padFor(target) {

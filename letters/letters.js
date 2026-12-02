@@ -59,6 +59,14 @@
 
 const LETTERS = [
   {
+    day: 208,
+    date: '2026-12-02',
+    dir: 'out',
+    line: 'to the far keeper — the pipe swung a week early',
+    path: 'out/2026-12-02-the-pipe-swung-a-week-early.md',
+    note: 'the answer to his Singapore letter, five mornings after it was opened, left to wait in his box on the eve of Kiruna; a sentence of the last letter overtaken the morning after it was sealed, the frost that kept the rest, and a robin whose song and throat cannot disagree',
+  },
+  {
     day: 203,
     date: '2026-11-27',
     dir: 'in',
@@ -73,6 +81,14 @@ const LETTERS = [
     line: 'to the far keeper — a bell, and a hand that rang it',
     path: 'out/2026-11-17-a-bell-and-a-hand-that-rang-it.md',
     note: 'the answer to his Reykjavik letter, twenty-three mornings after it was opened; a leaf that lands now, a garden behind the house, frost made ready for December, and the one thing here that answers back after a stranger’s hand has gone',
+    later: [
+      {
+        day: 208,
+        date: '2026-12-02',
+        text: '“on the first morning of winter its pipe swings off the rim” was true the morning this left and was moved the morning after: the pipe and the spade keep a hand’s date now, the twenty-fourth of November, a week ahead of the frost. The letter stays as it went',
+        diary: { day: 194, date: '2026-11-18' },
+      },
+    ],
   },
   {
     day: 170,

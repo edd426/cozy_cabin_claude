@@ -910,6 +910,41 @@
     return 4;
   }
 
+  /* ── the robin roused at his roost (Day 209, 2026-12-03) ──────────────────
+   *
+   * At night the post is bare because he has gone into the small tree, the
+   * nearest thick cover to it, and he sleeps there through the autumn and the
+   * winter. A crown shaken in the dark wakes him, and a robin woken on his
+   * roost does not fly, since nothing flies blind: he gives his alarm from
+   * inside the leaves, a hard dry *tic*, twice and then once more, softer, as
+   * he settles again. Nobody sees him do it, and nothing is drawn.
+   *
+   * `whistle()`, cut to eighteen milliseconds, so the sine never sounds as a
+   * pitch, only as a click with a height to it, falling from about seven
+   * kilohertz. Peak 0.05, under the wren's chip: he is further in. Done inside
+   * a second (rule 2). Rule 4 is kept by the roost layer touch.js asks before
+   * calling this: there is no tick unless he is in the crown.
+   *
+   * Returns the number of sources started, 3, or 0 with no context. */
+  function tick() {
+    var c = context();
+    if (!c) return 0;
+
+    var TICKS = [
+      /* at     gain   */
+      [0.000,   0.050],
+      [0.260,   0.046],
+      [0.700,   0.032]
+    ];
+    var f = 6800 + Math.random() * 500;
+    for (var i = 0; i < TICKS.length; i++) {
+      var at = TICKS[i][0] + Math.random() * 0.02;
+      whistle(c, at, 0.018, TICKS[i][1], f, f * 0.78);
+    }
+
+    return TICKS.length;
+  }
+
   /* ── the mouse's squeak (Day 176, 2026-10-31) ─────────────────────────────
    *
    * A mouse sent out of the rick by a knock. The third voice here, after the
@@ -1059,6 +1094,7 @@
     squeak: squeak,
     bell: bell,
     song: song,
+    tick: tick,
     SONG: SONG,
     available: function () { return !!AC && !broken; },
     started: function () { return !!ctx; }

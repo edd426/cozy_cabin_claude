@@ -477,9 +477,11 @@
      * run its animation never gets its `animationend` back and would stick
      * there (Day 139's leaf rule, asked of layout and not of the month). */
     var crowns = pad.dataset.shake ? scene.querySelectorAll(pad.dataset.shake) : [];
+    var began = false;
     Array.prototype.forEach.call(crowns, function (crown) {
       if (crown.classList.contains('is-shaken')) return;
       if (crown.getClientRects().length === 0) return;
+      began = true;
       crown.classList.add('is-shaken');
       crown.addEventListener('animationend', function once(e) {
         if (e.animationName !== 'crown-shake') return;
@@ -529,6 +531,27 @@
         typeof window.CabinSound.chip === 'function') {
       try { window.CabinSound.chip(); } catch (err) {}
     }
+
+    /* Day 209: the night's half, and the only one with nothing to see. Through
+     * the autumn and the winter the garden's robin roosts in the small crown,
+     * and `.sprite--roost` is laid out only then and only after dark (scene.css
+     * "The robin's roost"), the same question asked of a fourth layer. He does
+     * not come out, because nothing flies blind; he gives his alarm from inside
+     * the leaves and settles. He calls only on a shake that actually began:
+     * a press while the crown is still ringing is ignored above, and so it
+     * wakes nobody, which keeps one shake to one alarm with no timer of its
+     * own (the crown's 0.85s outlasts his three tics). */
+    var roost = pad.dataset.roost ? scene.querySelector(pad.dataset.roost) : null;
+    if (began && roost && roosting(roost) && window.CabinSound &&
+        typeof window.CabinSound.tick === 'function') {
+      try { window.CabinSound.tick(); } catch (err) {}
+    }
+  }
+
+  /* Is he there? Asked of his layer and not of the month, like the leaf. */
+  function roosting(roost) {
+    var layer = roost.parentElement;
+    return !!layer && layer.getClientRects().length > 0;
   }
 
   /* Out of the crown and back into it, once, if her layer is laid out and she

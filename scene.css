@@ -5678,3 +5678,19 @@ calc(var(--u) * 7) calc(var(--u) * 1) 0 calc(var(--u) * 1) var(--cl-crown),
 @media (max-width: 599px) {
   .yard-east { --s: 2; --near: 8%; --band: 8%; }
 }
+
+/* ── The robin's roost (Day 209, 2026-12-03) ────────────────────────────────
+ * At night the garden's post is bare (back.css "The robin on the post"),
+ * because he has gone into the small tree, the nearest thick cover to it. He
+ * keeps the garden through the autumn and the winter, so he roosts there in
+ * those two seasons, and only after dark. Nothing is drawn: a bird asleep in
+ * a crown is a thing nobody sees. The layer exists so that one place still
+ * owns the year and the hour, and touch.js asks it by layout (Day 98) before
+ * a shake of that crown gets his alarm (sound.js `tick`). The same two-rule
+ * shape as his perch, turned round: shown by the season, hidden by every
+ * hour but night. */
+.sprite--roost { display: none; position: absolute; inset: 0; pointer-events: none; }
+.scene[data-season="autumn"] .sprite--roost,
+.scene[data-season="winter"] .sprite--roost { display: block; }
+.scene:not([data-tod="night"]) .sprite--roost { display: none; }
+.roost { display: block; position: absolute; left: 0; top: 0; width: 0; height: 0; }

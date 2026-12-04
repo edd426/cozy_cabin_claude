@@ -4356,3 +4356,30 @@ calc(1 * var(--u)) calc(1 * var(--u)) 0 0 var(--c-wood-dark),
   .robin-perch { --s: 2; --foot: 16%; }
   .robin-touch { --s: 2; --foot: 16%; }
 }
+
+/* ── The crowns take a hand (Day 210) ──────────────────────────────────────
+ * `.crown-touch` (scene.css) is the pad, the pointer, the 44px minimum and the
+ * focus ring; these place one over each tree at the tree's own numbers, read
+ * side by side with `.back-tree--w/--e` above. The small tree's pad starts
+ * nine cells up, over the crown and not the trunk, so its foot stays clear of
+ * `.robin-touch` on the post below and to the right of it on a phone; it is
+ * left-anchored on the tree's own `left`, so `min-width` grows it rightward
+ * over open grass. The shake itself is `crown-shake`, which `.sprite--tree.is-
+ * shaken` / `.sprite--tree-small.is-shaken` put on these same `<img>`s; their
+ * `scale: -1 1` composes with it, as it does with `tree-sway`. */
+.back-crown-touch--w {
+  right: 4%;
+  bottom: 22%;
+  width: calc(28px * 3);
+  height: calc(33px * 3);
+}
+.back-crown-touch--e {
+  left: 6%;
+  bottom: calc(17% + 9px * 3);
+  width: calc(15px * 3);
+  height: calc(24px * 3);
+}
+@media (max-width: 599px) {
+  .back-crown-touch--w { bottom: 18%; width: calc(28px * 2); height: calc(33px * 2); }
+  .back-crown-touch--e { bottom: calc(13% + 9px * 2); width: calc(15px * 2); height: calc(24px * 2); }
+}

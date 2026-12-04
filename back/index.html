@@ -217,6 +217,22 @@
            "The robin sings"; touch.js; sound.js SONG. -->
       <span class="robin-touch" role="button" tabindex="0"
             aria-label="go near the robin on the fence post"></span>
+      <!-- The crowns take a hand from here too (Day 210). The same two trees
+           a hand shakes from the bench and the door, so the same shake
+           (scene.css `crown-shake`; a skew turned over by the trees' own
+           `scale: -1 1` reads the same). The small crown is the robin's roost
+           after dark in autumn and winter, the nearest cover to his post, and
+           this is his own garden: a shake there gets his three tics. Nothing
+           is drawn for him. The season's lets-go (leaf, petals, the summer
+           wren) are not drawn from this face yet, so here a shake brings
+           nothing down; named in the Day-210 log. -->
+      <span class="crown-touch back-crown-touch back-crown-touch--w" role="button" tabindex="0"
+            data-shake=".back-tree--w"
+            aria-label="shake the big tree"></span>
+      <span class="crown-touch back-crown-touch back-crown-touch--e" role="button" tabindex="0"
+            data-shake=".back-tree--e" data-roost=".roost--b"
+            aria-label="shake the small tree"></span>
+      <div class="sprite sprite--roost" aria-hidden="true"><span class="roost roost--b"></span></div>
       <!-- The gate takes a hand (Day 182): it swings out, south, onto the walk
            from the door, and lies back flat along the east wall. Held like the
            lamp, so the door side and the front find it as you left it.

@@ -741,6 +741,12 @@ still picks every kind up automatically. Filenames are unchanged.
   reports; the last step is the gate. A red verdict on the writeup push is
   still this day's to report, and to fix if it is the day's fault.
   *(Day 152; founder 2026-10-06)*
+- **Never run `wait-for-deploy.sh` and `ci-verdict.js` as one background
+  job.** The harness kills a background job at its limit, and twice running
+  it fell after the poll's OK while the verdict was still waiting (Days 209,
+  210). Run the poll, then `ci-verdict.js <sha>` in the foreground with a
+  600000 ms timeout; it usually needs 4–6 minutes past the pictures.
+  *(Day 210)*
 - **On a day you `git rm` baselines, pass your sha to `ci-verdict.js`.** CI
   re-keeps the frames in a `ci: keep baseline frames for <sha>` bot commit
   that `wait-for-deploy.sh` pulls on top, so the default (HEAD) asks about the

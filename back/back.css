@@ -4383,3 +4383,54 @@ calc(1 * var(--u)) calc(1 * var(--u)) 0 0 var(--c-wood-dark),
   .back-crown-touch--w { bottom: 18%; width: calc(28px * 2); height: calc(33px * 2); }
   .back-crown-touch--e { bottom: calc(13% + 9px * 2); width: calc(15px * 2); height: calc(24px * 2); }
 }
+
+/* ── What the crowns carry (Day 211, 2026-12-05) ───────────────────────────
+ * Since Day 172 both crowns have flowered in spring, out front and at the
+ * door, and from here they never did: the same two trees stood green in the
+ * garden's spring frame while the bench saw them in blossom (RULES Art XIII).
+ * Since Day 210 a hand shakes them from here, and the shake brought nothing
+ * down in any season. Both are mended by one move.
+ *
+ * NOT DRAWN AGAIN. Each wrapper carries the FRONT's own spans for one tree —
+ * its blossom, its petals on the grass, the petals and the leaf a shake lets
+ * go, and its wren — under the front's own class names, so scene.css draws
+ * them, gates them by season and times them, and touch.js lets them go,
+ * exactly as out front. The wrapper only turns them over and sets them on
+ * this face's ground for that tree:
+ *
+ *   `scale: -1 1` about the frame's middle. Out front the big tree stands at
+ *   `left: 4%` and the small one at `right: 6%`; turned over, those are
+ *   `right: 4%` and `left: 6%`, which is exactly where `.back-tree--w/--e`
+ *   stand. The trees are turned with the same `scale: -1 1` about their own
+ *   boxes, and the blossom's flecks land on the same leaf pixels either way.
+ *   Everything that lets go then drifts LEFT, which from the north is east:
+ *   the one westerly, told from this side (Day 179). The litter here was laid
+ *   left of each trunk on that reasoning, and the petals now lie among it.
+ *
+ *   `translate` in y, a percentage of the wrapper, which is the frame. Out
+ *   front the big tree's foot is at 14% and the small one's at 18% at both
+ *   widths; here they are at 22% / 17% (desktop) and 18% / 13% (phone). So
+ *   the big tree's things go up 8% / 4% and the small one's down 1% / 5%.
+ *   A layout offset in %, so nothing is moved off the grid by it.
+ *
+ * The planes are the trees': the big tree's wrapper at z 1, after it in DOM
+ * order, the small tree's at z 3, its own, so blossom paints on its crown and
+ * a petal that falls off it falls in front of what the crown is in front of.
+ *
+ * The wren goes out on the house's side of each crown, as out front, which
+ * from here is toward the middle of the frame: out of the big tree leftward,
+ * out of the small one rightward, out over the fence. A startled
+ * wren goes low and fast and back into the crown she left, and from the
+ * garden that loop is the same loop seen from its other side. */
+.back-crowns {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  scale: -1 1;
+}
+.back-crowns--w { z-index: 1; translate: 0 -8%; }
+.back-crowns--e { z-index: 3; translate: 0 1%; }
+@media (max-width: 599px) {
+  .back-crowns--w { translate: 0 -4%; }
+  .back-crowns--e { translate: 0 5%; }
+}

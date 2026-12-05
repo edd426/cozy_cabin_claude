@@ -152,6 +152,45 @@
         <span class="litter litter--t3 back-litter back-litter--e4"></span>
       </div>
 
+      <!-- What the two crowns carry through the year (Day 211): the spring's
+           blossom on the bough and the first of it on the grass, and what a
+           shake lets go — the petals in spring, a leaf in autumn, the wren
+           in summer. Not drawn again: these are the FRONT's own layers, the
+           very spans scene.css draws round each tree out front, carried in a
+           wrapper that turns them over (`scale: -1 1`) about the frame's middle
+           and lifts or drops them to this face's foot for that tree. So the
+           bough flowers on the same flecks from both sides, everything that
+           lets go is carried left (east, from here) by the one westerly, and a
+           wren goes out on the house's side of her crown, as out front.
+           back.css "What the crowns carry". -->
+      <div class="back-crowns back-crowns--w" aria-hidden="true">
+        <div class="sprite sprite--blossom"><span class="blossom blossom--l"></span></div>
+        <div class="sprite sprite--petals">
+          <span class="petal petal--l1"></span>
+          <span class="petal petal--l2"></span>
+          <span class="petal petal--l3"></span>
+          <span class="petal petal--l4"></span>
+          <span class="petal petal--l5"></span>
+          <span class="petal-fall petal-fall--l petal-fall--l1"></span>
+          <span class="petal-fall petal-fall--l petal-fall--l2"></span>
+          <span class="petal-fall petal-fall--l petal-fall--l3"></span>
+        </div>
+        <div class="sprite sprite--leaffall"><span class="leaf leaf--shake leaf--shake-l"></span></div>
+        <div class="sprite sprite--flush"><span class="wren wren--l"></span></div>
+      </div>
+      <div class="back-crowns back-crowns--e" aria-hidden="true">
+        <div class="sprite sprite--blossom"><span class="blossom blossom--r"></span></div>
+        <div class="sprite sprite--petals">
+          <span class="petal petal--r1"></span>
+          <span class="petal petal--r2"></span>
+          <span class="petal petal--r3"></span>
+          <span class="petal-fall petal-fall--r petal-fall--r1"></span>
+          <span class="petal-fall petal-fall--r petal-fall--r2"></span>
+        </div>
+        <div class="sprite sprite--leaffall"><span class="leaf leaf--shake leaf--shake-r"></span></div>
+        <div class="sprite sprite--flush"><span class="wren wren--r"></span></div>
+      </div>
+
       <!-- The front yard, far off past the corners (Day 180): the path's
            stones and the box to the left, east; the wildflower bed at the
            south-west corner to the right. Each at the front's own distance
@@ -223,14 +262,16 @@
            `scale: -1 1` reads the same). The small crown is the robin's roost
            after dark in autumn and winter, the nearest cover to his post, and
            this is his own garden: a shake there gets his three tics. Nothing
-           is drawn for him. The season's lets-go (leaf, petals, the summer
-           wren) are not drawn from this face yet, so here a shake brings
-           nothing down; named in the Day-210 log. -->
+           is drawn for him. Since Day 211 each pad also names what its
+           crown lets go, the front's own spans in `.back-crowns` above, so a
+           shake here brings down what the season has on the bough. -->
       <span class="crown-touch back-crown-touch back-crown-touch--w" role="button" tabindex="0"
-            data-shake=".back-tree--w"
+            data-shake=".back-tree--w, .blossom--l" data-leaf=".leaf--shake-l"
+            data-petals=".petal-fall--l" data-flush=".wren--l"
             aria-label="shake the big tree"></span>
       <span class="crown-touch back-crown-touch back-crown-touch--e" role="button" tabindex="0"
-            data-shake=".back-tree--e" data-roost=".roost--b"
+            data-shake=".back-tree--e, .blossom--r" data-leaf=".leaf--shake-r"
+            data-petals=".petal-fall--r" data-flush=".wren--r" data-roost=".roost--b"
             aria-label="shake the small tree"></span>
       <div class="sprite sprite--roost" aria-hidden="true"><span class="roost roost--b"></span></div>
       <!-- The gate takes a hand (Day 182): it swings out, south, onto the walk

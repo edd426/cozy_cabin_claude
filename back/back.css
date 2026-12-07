@@ -4045,6 +4045,46 @@
   outline-offset: 2px;
 }
 
+/* ── The door's wall, edge-on from the garden (Day 213, 2026-12-07) ────────
+ * Found on the Day-212 rest day: from the garden the east wall is edge-on,
+ * exactly as it is from the bench, only from its other end. Everything that
+ * stands OUT from it (the lamp on its bracket, the bell on its arm, the pot
+ * and the boot on the grass, and from the putting-by the spade on its peg)
+ * showed past the front's right corner since Day 201 and was missing past
+ * this face's left one. Day 201's own mistake, at the other end of the wall.
+ *
+ * Nothing is drawn again. The front's `.yard-east` (scene.css) is carried
+ * round whole, and the container (inset: 0) is turned over with `scale: -1 1`
+ * about the frame's middle. Across, that is the front's offsets negated, which
+ * is the rule here (CLAUDE.md, Day 180): the wall's east edge at 50% + 22
+ * cells becomes the left corner at 50% - 22 cells, cell for cell, and every
+ * bracket, arm and toe that points east points left. The hour, the season,
+ * the put-by date and a held lamp reach it through the very rules that light
+ * and gate the front's, because they are the same rules.
+ *
+ * DEPTH is the one number that changes. The front stands each foot at
+ * near + band × k, k its share of the wall's length counted from the south.
+ * From here the same wall runs from the back wall's foot (20%, the house's
+ * own) away to the front wall's line, so the count runs the other way: the
+ * foot is 20% + band × (1 - k), written as near 32%, band -12%. The band is
+ * the house's depth on this face, read off the path's stone at the door
+ * (`.far--st1`, k about 0.4 by Day 201's formula, at 27%): 20 + 0.6 × 12 ≈
+ * 27. On a phone the same reading (16% + 0.6 × 13 ≈ 24%) gives near 29%, band
+ * -13%. So the lamp (0.72) is the nearest of them and the spade (0.10) the
+ * farthest, nearly at the front corner, and back/index.html lists them far
+ * first. Every foot is between the back wall's and the horizon.
+ *
+ * SIZE stays the house's cell, as from the bench: a thing against a wall is
+ * drawn at that wall's scale. Z 1, under the fence and the gate (z 2), which
+ * stand nearer. What a far look leaves off is the front's list again: the
+ * pot's blooms, the second boot straight behind the first, and any ring of
+ * the bell, which swings in the wall's own plane. */
+.scene--back .back-yard-east {
+  scale: -1 1;
+  --near: 32%;
+  --band: -12%;
+}
+
 /* ── 2x, at the foot of the file ──────────────────────────────────────── */
 @media (max-width: 599px) {
   .back-cabin                    { --s: 2; bottom: 16%; }
@@ -4067,6 +4107,7 @@
   .far--st5 { left: calc(50% - 112px); bottom: 32.5%; }
   .far--box { left: calc(50% - 91px);  bottom: 31%; }
   .far--bed { left: calc(50% + 49px);  bottom: 31%; }
+  .scene--back .back-yard-east   { --near: 29%; --band: -13%; }
 }
 
 /* ── The water butt (the long work, Day 183) ────────────────────────────────

@@ -564,8 +564,14 @@ version. (Consolidated 2026-09-28, Day 143, from sixty-nine dated entries and
   the north, east is on the LEFT, so every loose thing departs leftward. The
   individual `scale` property composes *before* `transform`, so a tree keeps
   `tree-sway` and leans the other way; the smoke and cloud containers turn
-  over about their own centres. `check-nesting` and `check-almanac`'s probes
-  are still scoped to home/around/inside; `check-load-order` holds `/back/`,
+  over about their own centres. A whole front layer can be carried round the
+  same way: give the `inset: 0` container `scale: -1 1` (it turns over about
+  the frame's middle, which is the front's offsets negated, cell-exact) and
+  re-set only its depth variables — `.back-yard-east` does this with
+  `--near: 32%; --band: -12%`, the count along the wall run from the other
+  end (Day 213). `check-nesting` is still scoped to home/around/inside;
+  `check-almanac`'s `VIEW_PATH` has had `back` since Day 213 (one probe,
+  `lamp-from-garden`); `check-load-order` holds `/back/`,
   and since Day 187 so does `check-gallery`, against five `back-*` gallery
   states (four seasons at day, one winter night). It reads presence only, so
   the beds' seasonal bitmaps (same element, new texture) are kept by those

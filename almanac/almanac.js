@@ -251,7 +251,7 @@
     night: function (season) {
       return [
         'a quiet dusk-blue over the frame, deep but never black',
-        'the lantern by the door burning with its soft halo — the one warm point on a blue-washed wall, and from the bench the same lamp seen side-on just past the house’s right corner',
+        'the lantern by the door burning with its soft halo — the one warm point on a blue-washed wall, and from the bench the same lamp seen side-on just past the house’s right corner, and from the garden past its left',
         'the candle down to three, a low stub with its flame guttering close to the mantle, and the glow it lays on the brick sunk with it',
         'the sprig standing straight and resting, with nothing left in the glass to reach for',
         'the little plan in the corner of the yard taking the dark like the paper it is drawn on — it depicts no hour, but it hangs in this sky and is lit like it, year and night together; the same card pinned up indoors takes none, the room having turned the light back at its door',
@@ -609,6 +609,12 @@
       view: 'home', kind: 'glowing',
       selector: '.yard-east__glass',
       reads: 'whether the lamp by the door, seen from the bench past the corner, is burning',
+    },
+    /* Day 213. The same lamp again, from the garden past the left corner. */
+    'lamp-from-garden': {
+      view: 'back', kind: 'glowing',
+      selector: '.yard-east__glass',
+      reads: 'whether the lamp by the door, seen from the garden past the corner, is burning',
     },
     'hearth-pool': {
       view: 'inside', kind: 'width',
@@ -1480,7 +1486,7 @@
         midsummer: '2027-06-21T12:00',
       },
       expect: { 'mid-autumn': 0, 'the day before the putting-by': 0, 'the putting-by': 1, midwinter: 1, 'the spring equinox': 0, midsummer: 0 },
-      guards: '“the spade out of the near bed, cleaned and hung on a peg on the door side’s wall” from the twenty-fourth of November and through the winter, and the peg bare the rest of the year, when the spade is out in the garden — and not a day early: the twenty-third reads it still out. It reads only this face: no checker opens the garden yet, so that the same spade is gone from the bed on the same days is held by the two lines beside `.spade` in back.css and by nothing here',
+      guards: '“the spade out of the near bed, cleaned and hung on a peg on the door side’s wall” from the twenty-fourth of November and through the winter, and the peg bare the rest of the year, when the spade is out in the garden — and not a day early: the twenty-third reads it still out. It reads only this face: the garden is opened for its lamp alone (Day 213), so that the same spade is gone from the bed on the same days is held by the two lines beside `.spade` in back.css and by nothing here',
     },
     {
       probe: 'yard-butt-let-down',
@@ -1502,7 +1508,7 @@
     {
       probe: 'door-rime', axis: 'season', at: { tod: 'dawn' },
       expect: { summer: 0, autumn: 0, winter: 2, spring: 0 },
-      guards: 'the same on the door side, the second face of one roof and one meadow. The garden shares the same two lines and no checker opens it, so its rime is held by the shared `.rime` rules in scene.css and the back’s kept winter frames',
+      guards: 'the same on the door side, the second face of one roof and one meadow. The garden shares the same two lines and nothing here reads its rime (the garden is opened for its lamp alone), so it is held by the shared `.rime` rules in scene.css and the back’s kept winter frames',
     },
     {
       probe: 'room-rime', axis: 'season', at: { tod: 'dawn' },
@@ -1599,6 +1605,11 @@
       probe: 'lamp-from-bench', axis: 'tod', at: { season: 'summer' },
       expect: { dawn: 1, day: 0, dusk: 1, night: 1 },
       guards: '“the same lamp seen side-on from the bench” keeping the door’s hours — one lamp, so it cannot be lit from one face and out from the other',
+    },
+    {
+      probe: 'lamp-from-garden', axis: 'tod', at: { season: 'summer' },
+      expect: { dawn: 1, day: 0, dusk: 1, night: 1 },
+      guards: '“and from the garden past its left” keeping the door’s hours as well — the third face that sees that wall edge-on',
     },
     {
       probe: 'hearth-pool', axis: 'season', at: { tod: 'day' },

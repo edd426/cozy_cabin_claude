@@ -3047,3 +3047,97 @@
     left: calc(50% + 34px);
   }
 }
+
+
+/* ── The sowing plan (Day 214, 2026-12-08) ────────────────────────────────
+ * The garden's deep-winter work, done indoors. Out behind the house the frost
+ * is doing the digging and a hand would only be in its way; what a gardener
+ * does in December is sit by the fire and rule up the rows for the spring.
+ * So from the first of December a sheet of paper is tacked to the plank wall
+ * right of the window: the four beds drawn from overhead, north at the top the
+ * way the plan in the map is, two ruled rows to each bed, a gap between the
+ * near pair and the far pair, the path left blank down the middle and the back wall of the house a heavier line along the
+ * foot. The rows are ruled and not named — nothing has been chosen to go in
+ * them, and nothing here is sown yet.
+ *
+ * It stays up through the spring, because the spring is when it is sown by,
+ * and comes down for the summer and the autumn. This wall is the hearth
+ * (south) wall's inside, and a sheet tacked to the inside of a wall owes the
+ * front nothing: it does not go through the planks.
+ *
+ * Drawn as an 11×12 cell bitmap: the paper is the element's own background,
+ * the ink and the tack are box-shadow cells off a 1-cell ::before standing on
+ * the empty top-left cell (CLAUDE.md, Day 157). Gated on `display` so the
+ * almanac's count reads it (Day 98). No lit side: it lies flat on the wall
+ * and the fire's light is already laid over it by the room's own washes. */
+.sowing-plan {
+  --s: 3;
+  --u: calc(1px * var(--s));
+  --plan-ink: var(--c-plum);
+  display: none;
+  position: absolute;
+  /* The window's right edge is at 50% + 41px + 14 cells; four cells clear. */
+  left: calc(50% + 41px + 18 * var(--u));
+  /* Centred on the window's height: its frame runs 52–70 native. */
+  bottom: calc(55px * var(--s));
+  width: calc(11 * var(--u));
+  height: calc(12 * var(--u));
+  background: var(--c-cream-soft);
+  z-index: 1;
+  pointer-events: none;
+}
+.sowing-plan::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--u);
+  height: var(--u);
+  box-shadow:
+    calc(5 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-wood-dark),
+    calc(1 * var(--u)) calc(1 * var(--u)) 0 0 var(--plan-ink),
+    calc(2 * var(--u)) calc(1 * var(--u)) 0 0 var(--plan-ink),
+    calc(3 * var(--u)) calc(1 * var(--u)) 0 0 var(--plan-ink),
+    calc(7 * var(--u)) calc(1 * var(--u)) 0 0 var(--plan-ink),
+    calc(8 * var(--u)) calc(1 * var(--u)) 0 0 var(--plan-ink),
+    calc(9 * var(--u)) calc(1 * var(--u)) 0 0 var(--plan-ink),
+    calc(1 * var(--u)) calc(3 * var(--u)) 0 0 var(--plan-ink),
+    calc(2 * var(--u)) calc(3 * var(--u)) 0 0 var(--plan-ink),
+    calc(3 * var(--u)) calc(3 * var(--u)) 0 0 var(--plan-ink),
+    calc(7 * var(--u)) calc(3 * var(--u)) 0 0 var(--plan-ink),
+    calc(8 * var(--u)) calc(3 * var(--u)) 0 0 var(--plan-ink),
+    calc(9 * var(--u)) calc(3 * var(--u)) 0 0 var(--plan-ink),
+    calc(1 * var(--u)) calc(6 * var(--u)) 0 0 var(--plan-ink),
+    calc(2 * var(--u)) calc(6 * var(--u)) 0 0 var(--plan-ink),
+    calc(3 * var(--u)) calc(6 * var(--u)) 0 0 var(--plan-ink),
+    calc(7 * var(--u)) calc(6 * var(--u)) 0 0 var(--plan-ink),
+    calc(8 * var(--u)) calc(6 * var(--u)) 0 0 var(--plan-ink),
+    calc(9 * var(--u)) calc(6 * var(--u)) 0 0 var(--plan-ink),
+    calc(1 * var(--u)) calc(8 * var(--u)) 0 0 var(--plan-ink),
+    calc(2 * var(--u)) calc(8 * var(--u)) 0 0 var(--plan-ink),
+    calc(3 * var(--u)) calc(8 * var(--u)) 0 0 var(--plan-ink),
+    calc(7 * var(--u)) calc(8 * var(--u)) 0 0 var(--plan-ink),
+    calc(8 * var(--u)) calc(8 * var(--u)) 0 0 var(--plan-ink),
+    calc(9 * var(--u)) calc(8 * var(--u)) 0 0 var(--plan-ink),
+    calc(1 * var(--u)) calc(10 * var(--u)) 0 0 var(--c-wood-dark),
+    calc(2 * var(--u)) calc(10 * var(--u)) 0 0 var(--c-wood-dark),
+    calc(3 * var(--u)) calc(10 * var(--u)) 0 0 var(--c-wood-dark),
+    calc(4 * var(--u)) calc(10 * var(--u)) 0 0 var(--c-wood-dark),
+    calc(5 * var(--u)) calc(10 * var(--u)) 0 0 var(--c-wood-dark),
+    calc(6 * var(--u)) calc(10 * var(--u)) 0 0 var(--c-wood-dark),
+    calc(7 * var(--u)) calc(10 * var(--u)) 0 0 var(--c-wood-dark),
+    calc(8 * var(--u)) calc(10 * var(--u)) 0 0 var(--c-wood-dark),
+    calc(9 * var(--u)) calc(10 * var(--u)) 0 0 var(--c-wood-dark);
+}
+.scene--inside[data-season="winter"] .sowing-plan,
+.scene--inside[data-season="spring"] .sowing-plan {
+  display: block;
+}
+/* Rebased to 2x at the foot of the file, after the base rule (Day 141): the
+ * window's left edge is 50% + 28px on this scale. */
+@media (max-width: 599px) {
+  .sowing-plan {
+    --s: 2;
+    left: calc(50% + 28px + 18 * var(--u));
+  }
+}

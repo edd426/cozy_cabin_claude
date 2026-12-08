@@ -177,6 +177,7 @@
         'the spade out of the near bed, cleaned and hung on a peg on the door side’s wall under the east eave, between the corner and the boots — a tool left in wet ground through the frosts rusts at the blade. The spring takes it back to the bed',
         'the frost in those beds: half of each ridge slumped, what stands of it rimed pale along the top, and every dark lump of clod opened by the ice — the frost doing the digging the spade has gone in from',
         'the robin still on his post by day, through the frost as through the autumn, on a cap gone white under his feet',
+        'indoors, a sheet tacked to the wall right of the window from the first of December: the four beds behind the house drawn from overhead and ruled two rows to a bed, the rows not yet named. Out in the garden the frost is doing the digging and a hand would only be in its way, so the winter’s garden work is done by the fire',
         'and the same frost on everything else it reaches: rime stippled over the grass on every face, thickest to the eye on the far meadow where the blades are seen edge-on, and the lip of every shingle course on the roof gone pale, from the bench, the door and the garden alike, and indoors on the band of meadow the window shows under its crossbar, the same grass seen through glass; and along the top of everything wooden that stands out in it — the cap of every fence post, the upper edge of every rail and the gate’s, and the crest of the bench’s back, and from the door the top of its seat as well, open to the sky south of the back, which the front sees only past the back’s ends; the bench is not carried in: a plank on two legs takes no harm a spring will not dry out of it, and the house has one room and no shed; and the bark along the top of the stack of wood, crown and shoulders of every log nothing lies on, from the bench and from the door, thickest in the gap the spent log left. How hard it lies is the hour’s — see the hour, below',
       ],
     },
@@ -195,6 +196,7 @@
         'a pale tender tip budding above the sprig in the jar; plain dark after sundown, no sparks and no stars',
         'the skein of five going back over the clearing east, the autumn’s road walked home: the V turned to lead that way, and quicker over the ground with the wind behind it — at every hour, the dark included',
         'the beds raked level to a fine crumb, the frost’s work done — no ridge, an even tilth along the top, and the spade back in the near one',
+        'the sowing plan still tacked up indoors right of the window, the spring being what it was ruled for; it comes down for the summer',
       ],
     },
   };
@@ -1095,6 +1097,11 @@
       view: 'inside', kind: 'visible-count', selector: '.rime--pane',
       reads: 'how many of the window’s meadow bands carry rime',
     },
+    /* Day 214. The garden's winter work, tacked to the room's wall. */
+    'room-sowing-plan': {
+      view: 'inside', kind: 'visible-count', selector: '.sowing-plan',
+      reads: 'whether the sowing plan is tacked up right of the window',
+    },
     'door-rime': {
       view: 'around', kind: 'visible-count', selector: '.rime',
       reads: 'how many of the door side’s surfaces carry rime — the grass and the roof',
@@ -1514,6 +1521,11 @@
       probe: 'room-rime', axis: 'season', at: { tod: 'dawn' },
       expect: { summer: 0, autumn: 0, winter: 1, spring: 0 },
       guards: '“indoors on the band of meadow the window shows”: the glass’s lower panes rimed in winter and clear of it the other three seasons, on the same two shared `.rime` lines as the yard. It counts layout, so it cannot tell whether the rime sits under the pane’s two tints, as the yard’s sits under the washes; that order is `isolation` and a `z-index` in inside.css and the kept inside winter frame',
+    },
+    {
+      probe: 'room-sowing-plan', axis: 'season', at: { tod: 'day' },
+      expect: { summer: 0, autumn: 0, winter: 1, spring: 1 },
+      guards: '“a sheet tacked to the wall right of the window from the first of December” and “still tacked up … it comes down for the summer”: the plan up through the winter and the spring and down for the other two. It counts layout, so it cannot see that the rows are ruled and unnamed; that is one box-shadow list in inside.css and the kept inside winter frame',
     },
     {
       probe: 'door-leaf-litter', axis: 'season', at: { tod: 'day' },

@@ -3057,8 +3057,8 @@
  * right of the window: the four beds drawn from overhead, north at the top the
  * way the plan in the map is, two ruled rows to each bed, a gap between the
  * near pair and the far pair, the path left blank down the middle and the back wall of the house a heavier line along the
- * foot. The rows are ruled and not named — nothing has been chosen to go in
- * them, and nothing here is sown yet.
+ * foot. The rows were ruled and not named — nothing had been chosen to go in
+ * them, and nothing here is sown yet. (Named on Day 215: see "The first crop".)
  *
  * It stays up through the spring, because the spring is when it is sown by,
  * and comes down for the summer and the autumn. This wall is the hearth
@@ -3074,6 +3074,8 @@
   --s: 3;
   --u: calc(1px * var(--s));
   --plan-ink: var(--c-plum);
+  /* Day 215: the rules were pencil all along; the sets are inked over them. */
+  --plan-pencil: var(--c-purple-soft);
   display: none;
   position: absolute;
   /* The window's right edge is at 50% + 41px + 14 cells; four cells clear. */
@@ -3095,30 +3097,30 @@
   height: var(--u);
   box-shadow:
     calc(5 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-wood-dark),
-    calc(1 * var(--u)) calc(1 * var(--u)) 0 0 var(--plan-ink),
-    calc(2 * var(--u)) calc(1 * var(--u)) 0 0 var(--plan-ink),
-    calc(3 * var(--u)) calc(1 * var(--u)) 0 0 var(--plan-ink),
-    calc(7 * var(--u)) calc(1 * var(--u)) 0 0 var(--plan-ink),
-    calc(8 * var(--u)) calc(1 * var(--u)) 0 0 var(--plan-ink),
-    calc(9 * var(--u)) calc(1 * var(--u)) 0 0 var(--plan-ink),
-    calc(1 * var(--u)) calc(3 * var(--u)) 0 0 var(--plan-ink),
-    calc(2 * var(--u)) calc(3 * var(--u)) 0 0 var(--plan-ink),
-    calc(3 * var(--u)) calc(3 * var(--u)) 0 0 var(--plan-ink),
-    calc(7 * var(--u)) calc(3 * var(--u)) 0 0 var(--plan-ink),
-    calc(8 * var(--u)) calc(3 * var(--u)) 0 0 var(--plan-ink),
-    calc(9 * var(--u)) calc(3 * var(--u)) 0 0 var(--plan-ink),
-    calc(1 * var(--u)) calc(6 * var(--u)) 0 0 var(--plan-ink),
-    calc(2 * var(--u)) calc(6 * var(--u)) 0 0 var(--plan-ink),
-    calc(3 * var(--u)) calc(6 * var(--u)) 0 0 var(--plan-ink),
-    calc(7 * var(--u)) calc(6 * var(--u)) 0 0 var(--plan-ink),
-    calc(8 * var(--u)) calc(6 * var(--u)) 0 0 var(--plan-ink),
-    calc(9 * var(--u)) calc(6 * var(--u)) 0 0 var(--plan-ink),
-    calc(1 * var(--u)) calc(8 * var(--u)) 0 0 var(--plan-ink),
-    calc(2 * var(--u)) calc(8 * var(--u)) 0 0 var(--plan-ink),
-    calc(3 * var(--u)) calc(8 * var(--u)) 0 0 var(--plan-ink),
-    calc(7 * var(--u)) calc(8 * var(--u)) 0 0 var(--plan-ink),
-    calc(8 * var(--u)) calc(8 * var(--u)) 0 0 var(--plan-ink),
-    calc(9 * var(--u)) calc(8 * var(--u)) 0 0 var(--plan-ink),
+    calc(1 * var(--u)) calc(1 * var(--u)) 0 0 var(--plan-pencil),
+    calc(2 * var(--u)) calc(1 * var(--u)) 0 0 var(--plan-pencil),
+    calc(3 * var(--u)) calc(1 * var(--u)) 0 0 var(--plan-pencil),
+    calc(7 * var(--u)) calc(1 * var(--u)) 0 0 var(--plan-pencil),
+    calc(8 * var(--u)) calc(1 * var(--u)) 0 0 var(--plan-pencil),
+    calc(9 * var(--u)) calc(1 * var(--u)) 0 0 var(--plan-pencil),
+    calc(1 * var(--u)) calc(3 * var(--u)) 0 0 var(--plan-pencil),
+    calc(2 * var(--u)) calc(3 * var(--u)) 0 0 var(--plan-pencil),
+    calc(3 * var(--u)) calc(3 * var(--u)) 0 0 var(--plan-pencil),
+    calc(7 * var(--u)) calc(3 * var(--u)) 0 0 var(--plan-pencil),
+    calc(8 * var(--u)) calc(3 * var(--u)) 0 0 var(--plan-pencil),
+    calc(9 * var(--u)) calc(3 * var(--u)) 0 0 var(--plan-pencil),
+    calc(1 * var(--u)) calc(6 * var(--u)) 0 0 var(--plan-pencil),
+    calc(2 * var(--u)) calc(6 * var(--u)) 0 0 var(--plan-pencil),
+    calc(3 * var(--u)) calc(6 * var(--u)) 0 0 var(--plan-pencil),
+    calc(7 * var(--u)) calc(6 * var(--u)) 0 0 var(--plan-pencil),
+    calc(8 * var(--u)) calc(6 * var(--u)) 0 0 var(--plan-pencil),
+    calc(9 * var(--u)) calc(6 * var(--u)) 0 0 var(--plan-pencil),
+    calc(1 * var(--u)) calc(8 * var(--u)) 0 0 var(--plan-pencil),
+    calc(2 * var(--u)) calc(8 * var(--u)) 0 0 var(--plan-pencil),
+    calc(3 * var(--u)) calc(8 * var(--u)) 0 0 var(--plan-pencil),
+    calc(7 * var(--u)) calc(8 * var(--u)) 0 0 var(--plan-pencil),
+    calc(8 * var(--u)) calc(8 * var(--u)) 0 0 var(--plan-pencil),
+    calc(9 * var(--u)) calc(8 * var(--u)) 0 0 var(--plan-pencil),
     calc(1 * var(--u)) calc(10 * var(--u)) 0 0 var(--c-wood-dark),
     calc(2 * var(--u)) calc(10 * var(--u)) 0 0 var(--c-wood-dark),
     calc(3 * var(--u)) calc(10 * var(--u)) 0 0 var(--c-wood-dark),
@@ -3128,6 +3130,44 @@
     calc(7 * var(--u)) calc(10 * var(--u)) 0 0 var(--c-wood-dark),
     calc(8 * var(--u)) calc(10 * var(--u)) 0 0 var(--c-wood-dark),
     calc(9 * var(--u)) calc(10 * var(--u)) 0 0 var(--c-wood-dark);
+}
+/* ── The first crop (Day 215, 2026-12-09) ─────────────────────────────────
+ * What goes in first on ground broken out of grass is potatoes, everywhere
+ * anyone has broken any: earthing them up and lifting them turns the ground
+ * twice more and smothers what the turf left in it. So the plan is named, and
+ * the one name it takes is that: every row a potato row. A potato row is set
+ * out as stations, a set at each, so on the sheet each ruled (pencil) row now
+ * carries two inked sets, one at each end, with the pencil showing between.
+ * The pair by the wall are the earlies, in first and lifted first; the far
+ * pair the maincrop, a month behind them. At eleven cells across the two
+ * kinds cannot be drawn apart, and are not.
+ *
+ * Its own element, so the almanac can count the naming apart from the sheet
+ * (`room-sowing-sets`). It stands on the empty bottom-right cell (10, 11) and
+ * paints after the sheet's ::before, over the pencil. */
+.sowing-plan__sets {
+  position: absolute;
+  left: calc(10 * var(--u));
+  top: calc(11 * var(--u));
+  width: var(--u);
+  height: var(--u);
+  box-shadow:
+    calc(-9 * var(--u)) calc(-10 * var(--u)) 0 0 var(--plan-ink),
+    calc(-7 * var(--u)) calc(-10 * var(--u)) 0 0 var(--plan-ink),
+    calc(-3 * var(--u)) calc(-10 * var(--u)) 0 0 var(--plan-ink),
+    calc(-1 * var(--u)) calc(-10 * var(--u)) 0 0 var(--plan-ink),
+    calc(-9 * var(--u)) calc(-8 * var(--u)) 0 0 var(--plan-ink),
+    calc(-7 * var(--u)) calc(-8 * var(--u)) 0 0 var(--plan-ink),
+    calc(-3 * var(--u)) calc(-8 * var(--u)) 0 0 var(--plan-ink),
+    calc(-1 * var(--u)) calc(-8 * var(--u)) 0 0 var(--plan-ink),
+    calc(-9 * var(--u)) calc(-5 * var(--u)) 0 0 var(--plan-ink),
+    calc(-7 * var(--u)) calc(-5 * var(--u)) 0 0 var(--plan-ink),
+    calc(-3 * var(--u)) calc(-5 * var(--u)) 0 0 var(--plan-ink),
+    calc(-1 * var(--u)) calc(-5 * var(--u)) 0 0 var(--plan-ink),
+    calc(-9 * var(--u)) calc(-3 * var(--u)) 0 0 var(--plan-ink),
+    calc(-7 * var(--u)) calc(-3 * var(--u)) 0 0 var(--plan-ink),
+    calc(-3 * var(--u)) calc(-3 * var(--u)) 0 0 var(--plan-ink),
+    calc(-1 * var(--u)) calc(-3 * var(--u)) 0 0 var(--plan-ink);
 }
 .scene--inside[data-season="winter"] .sowing-plan,
 .scene--inside[data-season="spring"] .sowing-plan {

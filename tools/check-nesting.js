@@ -115,6 +115,14 @@ const FRAMES = ['.scene'];
  * argue with. */
 const DECLARED = [
   {
+    rel: 'inside', inner: '.sowing-plan__sets', outer: '.sowing-plan', where: ['inside'],
+    why: 'Day 215: the potato sets are inked on the sowing plan, so they are a child of ' +
+         'the sheet and go up and come down with it. Both `room-sowing-plan` and ' +
+         '`room-sowing-sets` are visible-counts that hide nothing, so neither can leave the ' +
+         'other a damaged page; the sets are counted apart only so the naming has a ' +
+         'witness of its own, and the sheet is held whether or not they are on it.',
+  },
+  {
     rel: 'inside', inner: '.tree-near__blossom', outer: '.sprite--tree-near', where: ['around'],
     why: 'Day 172: the spring blossom is drawn on the near crown, inside the wrapper that ' +
          'carries its edge, so it bends with the crown under a hand and takes the crown\'s ' +

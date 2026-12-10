@@ -633,6 +633,13 @@ version. (Consolidated 2026-09-28, Day 143, from sixty-nine dated entries and
   autumn photographed in January stays plain. Anything date-gated inside a
   season must be checked with an `on:` check (frozen dates), never `axis:
   'season'` — a forced tag reads whatever week CI stands in. *(Day 194)*
+  The seed potatoes' tray on the room's sill does the same through
+  `data-chit` (season.js `CHIT`: 1 Feb stood, 15 Feb shooting, 17 Mar the
+  earlies out, 17 Apr the maincrop out) — **the dates the garden's beds must
+  be sown by**, read them from `CabinSeason.CHIT`, never a second copy.
+  `check-gallery` forces the two wheels only and so cannot see a date-gated
+  layer at all (it reads "never drawn", green); keep such a layer in the
+  record with a `clock:` gallery state (`inside-chitting`). *(Day 216)*
 - **`lean-sweep` reads a sideways gradient by its syntax, not its stops.**
   Any `90deg` / `to right` gradient on a body counts as a lean however
   evenly it is stopped (a symmetric two-end gradient on the bench seat went

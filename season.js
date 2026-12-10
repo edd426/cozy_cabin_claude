@@ -66,11 +66,46 @@
     return date.getMonth() === PUT_BY.month && date.getDate() >= PUT_BY.day;
   }
 
-  function tagAll(root, season, putBy) {
+  /* The chitting (Day 216, 2026-12-10). The plan by the window names every row
+   * a potato row (Day 215), and a seed potato is not put into cold ground as it
+   * comes out of the sack: it is stood in a shallow tray, eye end up, in a light
+   * cool place for six weeks or so first, until each set has a few short, dark,
+   * stubby shoots. So the sets keep a hand's calendar of their own, like the
+   * putting-by: stood in the tray on the window's sill from the first of
+   * February; shooting from the fifteenth; the earlies taken out to the pair of
+   * rows by the wall on the seventeenth of March, the old day for setting
+   * potatoes; the maincrop, a month behind, on the seventeenth of April. After
+   * that the tray goes back wherever trays go, and the sill has only its glass.
+   *
+   * One tag, `data-chit`, set only inside that window: `stood` (no shoots yet),
+   * `shooting` (both halves sprouted), `maincrop` (the earlies gone, the far
+   * half still waiting). The CSS reads it only beside a winter or spring
+   * `data-season`, so a forced summer photographed in March stays plain. The
+   * same dates are what the garden's own beds will be sown by. */
+  var CHIT = {
+    stood:    { month: 1, day: 1 },   // 1 Feb (0-indexed months)
+    shooting: { month: 1, day: 15 },  // 15 Feb
+    earlies:  { month: 2, day: 17 },  // 17 Mar: earlies out to the beds
+    maincrop: { month: 3, day: 17 },  // 17 Apr: maincrop out, tray empty
+  };
+
+  function md(date) { return date.getMonth() * 100 + date.getDate(); }
+  function at(mark) { return mark.month * 100 + mark.day; }
+
+  function chitFor(date) {
+    var t = md(date);
+    if (t < at(CHIT.stood) || t >= at(CHIT.maincrop)) return null;
+    if (t < at(CHIT.shooting)) return 'stood';
+    if (t < at(CHIT.earlies)) return 'shooting';
+    return 'maincrop';
+  }
+
+  function tagAll(root, season, putBy, chit) {
     const scenes = root.querySelectorAll('.scene');
     for (const scene of scenes) {
       if (scene.dataset.season !== season) scene.dataset.season = season;
       if (putBy) scene.dataset.putBy = '';
+      if (chit) scene.dataset.chit = chit;
     }
   }
 
@@ -78,9 +113,10 @@
     const now = new Date();
     const season = seasonFor(now.getMonth());
     const putBy = puttingByFor(now);
+    const chit = chitFor(now);
 
     // Tag anything already in the DOM (the around/inside scenes are inline).
-    tagAll(document, season, putBy);
+    tagAll(document, season, putBy, chit);
 
     // The home view injects scene.html into #scene-mount after a fetch; watch
     // for it (and for any other late-mounted scene) and tag it when it lands.
@@ -89,7 +125,7 @@
     if (host.querySelector('.scene')) return; // already present and tagged
     const obs = new MutationObserver(() => {
       if (host.querySelector('.scene')) {
-        tagAll(host, season, putBy);
+        tagAll(host, season, putBy, chit);
         obs.disconnect();
       }
     });
@@ -107,6 +143,15 @@
      * frost. True only in that week; the winter says it by its own name. */
     PUT_BY: { month: PUT_BY.month, day: PUT_BY.day },
     puttingByFor: puttingByFor,
+    /* Day 216: the seed potatoes' calendar — the tray on the sill and, later,
+     * the beds' sowing. `chitFor(date)` is null outside 1 Feb – 16 Apr. */
+    CHIT: {
+      stood: { month: CHIT.stood.month, day: CHIT.stood.day },
+      shooting: { month: CHIT.shooting.month, day: CHIT.shooting.day },
+      earlies: { month: CHIT.earlies.month, day: CHIT.earlies.day },
+      maincrop: { month: CHIT.maincrop.month, day: CHIT.maincrop.day },
+    },
+    chitFor: chitFor,
   };
 
   if (document.readyState === 'loading') {

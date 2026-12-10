@@ -314,6 +314,13 @@ const GALLERY_STATES = [
   // un-news). The year is arbitrary — the reckoning reads day-of-year alone.
   { name: 'evening-midsummer', clock: '2026-06-21T20:00:00' },
   { name: 'evening-midwinter', clock: '2026-12-21T20:00:00' },
+  // the chitting (Day 216, 2026-12-10). The tray of seed potatoes on the room's
+  // sill keeps a hand's calendar inside the winter and spring (season.js CHIT),
+  // and no forced season can stand in it: forcing sets data-season, never the
+  // date. check-gallery forces the two wheels only, so it is blind to this
+  // tray, and without a frame here the record would never once hold it. One
+  // clock frame on the first of March, a day the tray is full and shooting.
+  { name: 'inside-chitting', clock: '2027-03-01T12:00:00', view: GALLERY_INSIDE_VIEW },
 ];
 const WASH_SETTLE_MS = 2000;           // the hour/season washes transition over 1.6s
 

@@ -3173,6 +3173,78 @@
 .scene--inside[data-season="spring"] .sowing-plan {
   display: block;
 }
+/* ── The chitting (Day 216, 2026-12-10) ───────────────────────────────────
+ * Every row on the plan is a potato row (Day 215), and nobody puts a seed
+ * potato into cold ground straight out of the sack. It is stood in a shallow
+ * tray, eye end up, somewhere light and cool, and left for six weeks or so
+ * until it has a few short, stubby, dark shoots — sprouted in the light they
+ * come dark and tough, where a sack in a cupboard grows pale ones that snap.
+ * The room has one light place, and it is the sill.
+ *
+ * So from the first of February a tray stands on the sill right of the glass,
+ * cells 9 to 13 (window-local, the sill top at y = 0): shoulder to shoulder
+ * with the glass at 5–8 and ending at the frame's right jamb. It was drawn
+ * first running on to the sill's end at 14, and that cell stood against the
+ * plank wall, which is the tray's own mid wood, and vanished; inside the
+ * frame the tray reads against the dark of the frame's foot and the meadow
+ * band behind it. Seen from the room it shows
+ * its near row: two sets, two cells by one above the rim, in the pale wood's
+ * buff — the earlies on the left, the maincrop on the right, the two kinds of
+ * the plan. From the fifteenth each carries one shoot cell in plum on its
+ * inner shoulder, the pair standing as a mirror about the tray's middle. A
+ * shoot one cell high is a shoot about two centimetres long, which is what a
+ * chit is wanted at.
+ *
+ * On the seventeenth of March the earlies go out to the rows by the wall and
+ * their half of the tray is empty; on the seventeenth of April the maincrop
+ * follows and the tray is put away. The dates are season.js's `CHIT`, tagged
+ * as `data-chit` only between those mornings, and read here only beside a
+ * winter or spring season, so a forced summer in March stays plain. Gated on
+ * `display` so the almanac counts it (Day 98). Indoors a lit side would be
+ * legal, but at two cells a set there is no side to light. */
+.chit-tray {
+  --u: calc(1px * var(--s));
+  display: none;
+  position: absolute;
+  left: calc(9 * var(--u));
+  bottom: 0;
+  width: calc(5 * var(--u));
+  height: var(--u);
+  background: var(--c-wood);
+  z-index: 2;
+  pointer-events: none;
+}
+.chit-tray__set {
+  position: absolute;
+  bottom: 100%;
+  width: calc(2 * var(--u));
+  height: var(--u);
+  background: var(--c-wood-light);
+}
+.chit-tray__set--early { left: 0; }
+.chit-tray__set--main  { left: calc(3 * var(--u)); }
+.chit-tray__set::after {
+  content: '';
+  display: none;
+  position: absolute;
+  bottom: 100%;
+  width: var(--u);
+  height: var(--u);
+  background: var(--c-plum);
+}
+.chit-tray__set--early::after { left: var(--u); }
+.chit-tray__set--main::after  { left: 0; }
+.scene--inside[data-season="winter"][data-chit] .chit-tray,
+.scene--inside[data-season="spring"][data-chit] .chit-tray {
+  display: block;
+}
+.scene--inside[data-chit="shooting"] .chit-tray__set::after,
+.scene--inside[data-chit="maincrop"] .chit-tray__set::after {
+  display: block;
+}
+.scene--inside[data-chit="maincrop"] .chit-tray__set--early {
+  display: none;
+}
 /* Rebased to 2x at the foot of the file, after the base rule (Day 141): the
  * window's left edge is 50% + 28px on this scale. */
 @media (max-width: 599px) {

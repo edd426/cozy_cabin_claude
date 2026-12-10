@@ -115,6 +115,14 @@ const FRAMES = ['.scene'];
  * argue with. */
 const DECLARED = [
   {
+    rel: 'inside', inner: '.chit-tray__set', outer: '.chit-tray', where: ['inside'],
+    why: 'Day 216: the seed potatoes stand in their tray on the sill, so they are its ' +
+         'children and go out with it. Both `room-chit-tray` and `room-chit-sets` are ' +
+         'visible-counts that hide nothing, so neither leaves the other a damaged page; ' +
+         'the sets are counted apart because the earlies leave the tray a month before ' +
+         'it is put away, and the tray is held whether or not they are in it.',
+  },
+  {
     rel: 'inside', inner: '.sowing-plan__sets', outer: '.sowing-plan', where: ['inside'],
     why: 'Day 215: the potato sets are inked on the sowing plan, so they are a child of ' +
          'the sheet and go up and come down with it. Both `room-sowing-plan` and ' +

@@ -640,6 +640,11 @@ version. (Consolidated 2026-09-28, Day 143, from sixty-nine dated entries and
   `check-gallery` forces the two wheels only and so cannot see a date-gated
   layer at all (it reads "never drawn", green); keep such a layer in the
   record with a `clock:` gallery state (`inside-chitting`). *(Day 216)*
+  The garden's beds read the same table through `sownFor` (`data-sown`:
+  `earlies` 17 Mar, `all` 17 Apr, none from 1 Sep), drawn as a `.bed-rows`
+  child over each bed, so the bed's own season lists stay untouched. From
+  the garden the pair by the WALL is the picture's FAR pair (`.bed--far`).
+  Kept by the `back-sown` clock frame; held by `garden-rows`. *(Day 217)*
 - **`lean-sweep` reads a sideways gradient by its syntax, not its stops.**
   Any `90deg` / `to right` gradient on a body counts as a lean however
   evenly it is stopped (a symmetric two-end gradient on the bench seat went

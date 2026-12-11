@@ -321,6 +321,12 @@ const GALLERY_STATES = [
   // tray, and without a frame here the record would never once hold it. One
   // clock frame on the first of March, a day the tray is full and shooting.
   { name: 'inside-chitting', clock: '2027-03-01T12:00:00', view: GALLERY_INSIDE_VIEW },
+  // the setting (Day 217, 2026-12-11). The same calendar carried out to the
+  // garden: the beds by the wall take the earlies on 17 Mar and the near pair
+  // the maincrop on 17 Apr (season.js sownFor). Forced seasons never carry the
+  // date, so without this frame no picture would hold the rows. One clock frame
+  // on the first of May, all four beds set.
+  { name: 'back-sown', clock: '2027-05-01T12:00:00', view: GALLERY_BACK_VIEW },
 ];
 const WASH_SETTLE_MS = 2000;           // the hour/season washes transition over 1.6s
 

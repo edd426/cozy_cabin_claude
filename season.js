@@ -100,12 +100,32 @@
     return 'maincrop';
   }
 
-  function tagAll(root, season, putBy, chit) {
+  /* The setting (Day 217, 2026-12-11). On the morning the sets leave the tray
+   * they go into the garden, so the beds keep the same two dates as the sill:
+   * the earlies into the pair of rows by the wall on CHIT.earlies, the maincrop
+   * into the pair nearer the gate a month later on CHIT.maincrop. Each row is a
+   * drill with the set in it and the soil drawn back up over it in a low ridge,
+   * a peg at each end where the line was stretched.
+   *
+   * One tag, `data-sown`: `earlies` from the seventeenth of March, `all` from
+   * the seventeenth of April, and none from the first of September, when the
+   * autumn's own beds (dug rough) take over. The CSS reads it only beside a
+   * spring or summer `data-season`, so a forced autumn in May stays plain.
+   * Read the dates from CHIT, never a second copy. */
+  function sownFor(date) {
+    var t = md(date);
+    if (t < at(CHIT.earlies) || date.getMonth() >= 8) return null;
+    if (t < at(CHIT.maincrop)) return 'earlies';
+    return 'all';
+  }
+
+  function tagAll(root, season, putBy, chit, sown) {
     const scenes = root.querySelectorAll('.scene');
     for (const scene of scenes) {
       if (scene.dataset.season !== season) scene.dataset.season = season;
       if (putBy) scene.dataset.putBy = '';
       if (chit) scene.dataset.chit = chit;
+      if (sown) scene.dataset.sown = sown;
     }
   }
 
@@ -114,9 +134,10 @@
     const season = seasonFor(now.getMonth());
     const putBy = puttingByFor(now);
     const chit = chitFor(now);
+    const sown = sownFor(now);
 
     // Tag anything already in the DOM (the around/inside scenes are inline).
-    tagAll(document, season, putBy, chit);
+    tagAll(document, season, putBy, chit, sown);
 
     // The home view injects scene.html into #scene-mount after a fetch; watch
     // for it (and for any other late-mounted scene) and tag it when it lands.
@@ -125,7 +146,7 @@
     if (host.querySelector('.scene')) return; // already present and tagged
     const obs = new MutationObserver(() => {
       if (host.querySelector('.scene')) {
-        tagAll(host, season, putBy, chit);
+        tagAll(host, season, putBy, chit, sown);
         obs.disconnect();
       }
     });
@@ -152,6 +173,9 @@
       maincrop: { month: CHIT.maincrop.month, day: CHIT.maincrop.day },
     },
     chitFor: chitFor,
+    /* Day 217: the beds' rows, set on the CHIT dates. `sownFor(date)` is
+     * 'earlies' 17 Mar – 16 Apr, 'all' 17 Apr – 31 Aug, otherwise null. */
+    sownFor: sownFor,
   };
 
   if (document.readyState === 'loading') {

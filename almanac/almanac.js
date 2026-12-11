@@ -136,7 +136,7 @@
         'fireflies up off the grass once the light goes, and no stars at all',
         'the grass under the three crowns clean — the last of the year before’s leaves taken back into the ground in the spring',
         'no skein over the clearing — the geese are wherever they summer, down on the water through the moult, and this place is under their road and not at either end of it',
-        'the four beds behind the house still raked level as the spring left them, the blade of the spade a cell deeper in the tilth than it stood among the clods — the sowing is not drawn yet, so a summer bed here is only ground made ready',
+        'the four beds behind the house still ridged in their potato rows as the spring set them, a peg at each row’s end, the spade standing among them a cell deeper in the tilth than it stood among the clods — nothing is drawn coming up out of the rows yet; the haulm and the lifting are the rows’ later clocks',
       ],
     },
     autumn: {
@@ -196,7 +196,7 @@
         'four logs in the armful by the hearth — the last fires, the same as autumn, though the store they came from is at its thinnest now and was at its fullest then',
         'a pale tender tip budding above the sprig in the jar; plain dark after sundown, no sparks and no stars',
         'the skein of five going back over the clearing east, the autumn’s road walked home: the V turned to lead that way, and quicker over the ground with the wind behind it — at every hour, the dark included',
-        'the beds raked level to a fine crumb, the frost’s work done — no ridge, an even tilth along the top, and the spade back in the near one',
+        'the beds raked level to a fine crumb, the frost’s work done — no ridge, an even tilth along the top, and the spade back in the near one; then on the seventeenth of March the earlies go into the two beds by the wall, two rows to a bed, each a drill with the sets in it and the soil drawn back up over them in a low ridge, a peg at either end where the line was stretched, and on the seventeenth of April the maincrop into the two nearer the gate the same way',
         'the sowing plan still tacked up indoors right of the window, its potato sets still inked at their stations, the spring being what it was ruled for; it comes down for the summer',
         'the tray of chitting sets still on the sill until the potatoes go out: the earlies to the pair of rows by the wall on the seventeenth of March, the old day for setting them, leaving the maincrop alone in the tray, and the maincrop a month behind on the seventeenth of April, when the tray is put away and the sill has only its glass',
       ],
@@ -1118,6 +1118,11 @@
       view: 'inside', kind: 'visible-count', selector: '.chit-tray__set',
       reads: 'how many seed potatoes the tray on the sill still holds in its near row',
     },
+    /* Day 217. The potato rows set in the garden's beds on the tray's dates. */
+    'garden-rows': {
+      view: 'back', kind: 'visible-count', selector: '.bed-rows',
+      reads: 'how many of the garden’s four beds have their potato rows set in them',
+    },
     'door-rime': {
       view: 'around', kind: 'visible-count', selector: '.rime',
       reads: 'how many of the door side’s surfaces carry rime — the grass and the roof',
@@ -1571,6 +1576,24 @@
       },
       expect: { 'the first of February': 2, 'the eve of the earlies': 2, 'the earlies out': 1, 'the eve of the maincrop': 1, 'the maincrop out': 0 },
       guards: '“leaving the maincrop alone in the tray”: both sets in the near row until the seventeenth of March, one from then, none from the seventeenth of April. It counts sets, not which one is left, so the earlies staying behind in place of the maincrop would read green',
+    },
+    /* Day 217. The beds take the sets on the mornings the tray gives them up
+     * (season.js sownFor reads CHIT), so this is asked on frozen dates too. */
+    {
+      probe: 'garden-rows',
+      on: {
+        'the first of March': '2027-03-01T12:00',
+        'the eve of the earlies': '2027-03-16T12:00',
+        'the earlies out': '2027-03-17T12:00',
+        'the eve of the maincrop': '2027-04-16T12:00',
+        'the maincrop out': '2027-04-17T12:00',
+        midsummer: '2027-06-21T12:00',
+        'the last of August': '2027-08-31T12:00',
+        'the first of September': '2027-09-01T12:00',
+        'midwinter': '2026-12-21T12:00',
+      },
+      expect: { 'the first of March': 0, 'the eve of the earlies': 0, 'the earlies out': 2, 'the eve of the maincrop': 2, 'the maincrop out': 4, midsummer: 4, 'the last of August': 4, 'the first of September': 0, midwinter: 0 },
+      guards: '“the earlies to the pair of rows by the wall on the seventeenth of March” and “the maincrop a month behind on the seventeenth of April”, now said of the beds as well as the tray: the two beds by the wall set from the one date and all four from the other, and none once the autumn digs them over. It counts beds, not which pair, so the near pair set first in place of the far would read green; that rests on four selectors in back.css “The setting” and the kept back-sown frame',
     },
     {
       probe: 'room-sowing-sets', axis: 'season', at: { tod: 'day' },

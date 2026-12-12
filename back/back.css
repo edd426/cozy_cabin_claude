@@ -5153,6 +5153,190 @@
     calc(23 * var(--u)) calc(7 * var(--u)) 0 0 var(--soil-dark);
 }
 
+/* ── The first leaves (Day 218) ───────────────────────────────────────────
+ * About three weeks after a set goes into its drill, its shoot breaks the
+ * ridge (season.js upFor, `data-up`, CHIT + UP_AFTER days): the far pair, by
+ * the wall, on the seventh of April; the near pair on the eighth of May. What
+ * comes up first is a tight dark tuft, the leaves still folded, so each
+ * station along a crest is three cells of the grass's shadow green with one
+ * cell of grass green standing in their middle: weighted up, not to a side.
+ * The stations are a stride apart along each row, and the two rows of a bed
+ * are staggered by half of one, as sets are put in. The east beds' stations
+ * are the west beds' turned over about each bed's own middle.
+ *
+ * A second 1-cell child of each bed on the same empty (0,0) as `.bed-rows`,
+ * painted after it, gated on the same seasons. Generated from the station
+ * lists written out in the Day-218 log. The tufts stand as first leaves until
+ * the haulm is drawn; that is the rows' next clock and is not drawn. */
+.bed-shoots {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--u);
+  height: var(--u);
+}
+.scene[data-season="spring"][data-up] .bed--far > .bed-shoots,
+.scene[data-season="summer"][data-up] .bed--far > .bed-shoots,
+.scene[data-season="spring"][data-up="all"] .bed--near > .bed-shoots,
+.scene[data-season="summer"][data-up="all"] .bed--near > .bed-shoots { display: block; }
+.bed--near-w > .bed-shoots {
+  box-shadow:
+    calc(4 * var(--u)) calc(-1 * var(--u)) 0 0 var(--c-grass),
+    calc(9 * var(--u)) calc(-1 * var(--u)) 0 0 var(--c-grass),
+    calc(14 * var(--u)) calc(-1 * var(--u)) 0 0 var(--c-grass),
+    calc(19 * var(--u)) calc(-1 * var(--u)) 0 0 var(--c-grass),
+    calc(24 * var(--u)) calc(-1 * var(--u)) 0 0 var(--c-grass),
+    calc(29 * var(--u)) calc(-1 * var(--u)) 0 0 var(--c-grass),
+    calc(3 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(4 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(5 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(8 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(9 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(10 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(13 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(14 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(15 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(18 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(19 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(20 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(23 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(24 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(25 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(28 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(29 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(30 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(6 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-grass),
+    calc(11 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-grass),
+    calc(16 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-grass),
+    calc(21 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-grass),
+    calc(26 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-grass),
+    calc(5 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(6 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(7 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(10 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(11 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(12 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(15 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(16 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(17 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(20 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(21 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(22 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(25 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(26 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(27 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-grass-shadow);
+}
+.bed--far-w > .bed-shoots {
+  box-shadow:
+    calc(4 * var(--u)) calc(-1 * var(--u)) 0 0 var(--c-grass),
+    calc(9 * var(--u)) calc(-1 * var(--u)) 0 0 var(--c-grass),
+    calc(14 * var(--u)) calc(-1 * var(--u)) 0 0 var(--c-grass),
+    calc(19 * var(--u)) calc(-1 * var(--u)) 0 0 var(--c-grass),
+    calc(3 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(4 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(5 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(8 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(9 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(10 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(13 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(14 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(15 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(18 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(19 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(20 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(6 * var(--u)) calc(2 * var(--u)) 0 0 var(--c-grass),
+    calc(11 * var(--u)) calc(2 * var(--u)) 0 0 var(--c-grass),
+    calc(16 * var(--u)) calc(2 * var(--u)) 0 0 var(--c-grass),
+    calc(5 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(6 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(7 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(10 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(11 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(12 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(15 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(16 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(17 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-grass-shadow);
+}
+.bed--near-e > .bed-shoots {
+  box-shadow:
+    calc(4 * var(--u)) calc(-1 * var(--u)) 0 0 var(--c-grass),
+    calc(9 * var(--u)) calc(-1 * var(--u)) 0 0 var(--c-grass),
+    calc(14 * var(--u)) calc(-1 * var(--u)) 0 0 var(--c-grass),
+    calc(19 * var(--u)) calc(-1 * var(--u)) 0 0 var(--c-grass),
+    calc(24 * var(--u)) calc(-1 * var(--u)) 0 0 var(--c-grass),
+    calc(29 * var(--u)) calc(-1 * var(--u)) 0 0 var(--c-grass),
+    calc(3 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(4 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(5 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(8 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(9 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(10 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(13 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(14 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(15 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(18 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(19 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(20 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(23 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(24 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(25 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(28 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(29 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(30 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(7 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-grass),
+    calc(12 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-grass),
+    calc(17 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-grass),
+    calc(22 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-grass),
+    calc(27 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-grass),
+    calc(6 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(7 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(8 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(11 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(12 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(13 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(16 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(17 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(18 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(21 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(22 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(23 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(26 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(27 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(28 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-grass-shadow);
+}
+.bed--far-e > .bed-shoots {
+  box-shadow:
+    calc(4 * var(--u)) calc(-1 * var(--u)) 0 0 var(--c-grass),
+    calc(9 * var(--u)) calc(-1 * var(--u)) 0 0 var(--c-grass),
+    calc(14 * var(--u)) calc(-1 * var(--u)) 0 0 var(--c-grass),
+    calc(19 * var(--u)) calc(-1 * var(--u)) 0 0 var(--c-grass),
+    calc(3 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(4 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(5 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(8 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(9 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(10 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(13 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(14 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(15 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(18 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(19 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(20 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(7 * var(--u)) calc(2 * var(--u)) 0 0 var(--c-grass),
+    calc(12 * var(--u)) calc(2 * var(--u)) 0 0 var(--c-grass),
+    calc(17 * var(--u)) calc(2 * var(--u)) 0 0 var(--c-grass),
+    calc(6 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(7 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(8 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(11 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(12 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(13 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(16 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(17 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-grass-shadow),
+    calc(18 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-grass-shadow);
+}
+
 /* ── 2x, at the foot of the file ──────────────────────────────────────── */
 @media (max-width: 599px) {
   .back-cabin                    { --s: 2; bottom: 16%; }

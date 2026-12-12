@@ -645,6 +645,10 @@ version. (Consolidated 2026-09-28, Day 143, from sixty-nine dated entries and
   child over each bed, so the bed's own season lists stay untouched. From
   the garden the pair by the WALL is the picture's FAR pair (`.bed--far`).
   Kept by the `back-sown` clock frame; held by `garden-rows`. *(Day 217)*
+  The first leaves follow as `data-up` (`upFor`: CHIT + `UP_AFTER` = 21
+  days, built with `new Date(y, m, d + n)` so it never keeps a second date
+  table), a `.bed-shoots` child beside each `.bed-rows`; held by
+  `garden-shoots`. *(Day 218)*
 - **`lean-sweep` reads a sideways gradient by its syntax, not its stops.**
   Any `90deg` / `to right` gradient on a body counts as a lean however
   evenly it is stopped (a symmetric two-end gradient on the bench seat went

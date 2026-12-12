@@ -119,13 +119,39 @@
     return 'all';
   }
 
-  function tagAll(root, season, putBy, chit, sown) {
+  /* The first leaves (Day 218, 2026-12-12). A set put into a drill in cold
+   * ground lies quiet a while: the shoot it brought from the sill has a spade's
+   * depth of soil to climb, and it breaks the ridge about three weeks after it
+   * went in. So each pair of rows keeps its setting day plus UP_AFTER days:
+   * the earlies' leaves on the seventh of April, the maincrop's on the eighth
+   * of May. What shows is the first leaves only, a small dark tuft at each
+   * station along the crest. The haulm that follows is a later clock.
+   *
+   * One tag, `data-up`: `earlies` from the earlies' day, `all` from the
+   * maincrop's, none from the first of September, the same end as `data-sown`.
+   * Worked off CHIT by adding days, never a second table of dates. */
+  var UP_AFTER = 21;
+
+  function shifted(mark, days, year) {
+    return md(new Date(year, mark.month, mark.day + days));
+  }
+
+  function upFor(date) {
+    var t = md(date), y = date.getFullYear();
+    if (date.getMonth() >= 8) return null;
+    if (t < shifted(CHIT.earlies, UP_AFTER, y)) return null;
+    if (t < shifted(CHIT.maincrop, UP_AFTER, y)) return 'earlies';
+    return 'all';
+  }
+
+  function tagAll(root, season, putBy, chit, sown, up) {
     const scenes = root.querySelectorAll('.scene');
     for (const scene of scenes) {
       if (scene.dataset.season !== season) scene.dataset.season = season;
       if (putBy) scene.dataset.putBy = '';
       if (chit) scene.dataset.chit = chit;
       if (sown) scene.dataset.sown = sown;
+      if (up) scene.dataset.up = up;
     }
   }
 
@@ -135,9 +161,10 @@
     const putBy = puttingByFor(now);
     const chit = chitFor(now);
     const sown = sownFor(now);
+    const up = upFor(now);
 
     // Tag anything already in the DOM (the around/inside scenes are inline).
-    tagAll(document, season, putBy, chit, sown);
+    tagAll(document, season, putBy, chit, sown, up);
 
     // The home view injects scene.html into #scene-mount after a fetch; watch
     // for it (and for any other late-mounted scene) and tag it when it lands.
@@ -146,7 +173,7 @@
     if (host.querySelector('.scene')) return; // already present and tagged
     const obs = new MutationObserver(() => {
       if (host.querySelector('.scene')) {
-        tagAll(host, season, putBy, chit, sown);
+        tagAll(host, season, putBy, chit, sown, up);
         obs.disconnect();
       }
     });
@@ -176,6 +203,9 @@
     /* Day 217: the beds' rows, set on the CHIT dates. `sownFor(date)` is
      * 'earlies' 17 Mar – 16 Apr, 'all' 17 Apr – 31 Aug, otherwise null. */
     sownFor: sownFor,
+    /* Day 218: the first leaves, UP_AFTER days after each setting. */
+    UP_AFTER: UP_AFTER,
+    upFor: upFor,
   };
 
   if (document.readyState === 'loading') {

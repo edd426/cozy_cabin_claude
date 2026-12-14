@@ -136,7 +136,7 @@
         'fireflies up off the grass once the light goes, and no stars at all',
         'the grass under the three crowns clean — the last of the year before’s leaves taken back into the ground in the spring',
         'no skein over the clearing — the geese are wherever they summer, down on the water through the moult, and this place is under their road and not at either end of it',
-        'the four beds behind the house still ridged in their potato rows as the spring set them, a peg at each row’s end, the spade standing among them a cell deeper in the tilth than it stood among the clods — the first leaves up along every ridge since the spring, a small dark tuft at each station, drawn still at that first size; the haulm and the lifting are the rows’ later clocks',
+        'the four beds behind the house still ridged in their potato rows as the spring set them, a peg at each row’s end, the spade standing among them a cell deeper in the tilth than it stood among the clods — the first leaves up along every ridge since the spring, a small dark tuft at each station, and from the fifth of May by the wall and the fifth of June nearer the gate grown into the haulm, a low bank of leaf along each ridge, one mound to a station and the mounds touching; the flowers and the lifting are the rows’ later clocks',
       ],
     },
     autumn: {
@@ -196,7 +196,7 @@
         'four logs in the armful by the hearth — the last fires, the same as autumn, though the store they came from is at its thinnest now and was at its fullest then',
         'a pale tender tip budding above the sprig in the jar; plain dark after sundown, no sparks and no stars',
         'the skein of five going back over the clearing east, the autumn’s road walked home: the V turned to lead that way, and quicker over the ground with the wind behind it — at every hour, the dark included',
-        'the beds raked level to a fine crumb, the frost’s work done — no ridge, an even tilth along the top, and the spade back in the near one; then on the seventeenth of March the earlies go into the two beds by the wall, two rows to a bed, each a drill with the sets in it and the soil drawn back up over them in a low ridge, a peg at either end where the line was stretched, and on the seventeenth of April the maincrop into the two nearer the gate the same way; about three weeks after each setting the first leaves break the ridges, a small dark tuft at every station, the far pair on the seventh of April and the near pair on the eighth of May',
+        'the beds raked level to a fine crumb, the frost’s work done — no ridge, an even tilth along the top, and the spade back in the near one; then on the seventeenth of March the earlies go into the two beds by the wall, two rows to a bed, each a drill with the sets in it and the soil drawn back up over them in a low ridge, a peg at either end where the line was stretched, and on the seventeenth of April the maincrop into the two nearer the gate the same way; about three weeks after each setting the first leaves break the ridges, a small dark tuft at every station, the far pair on the seventh of April and the near pair on the eighth of May; and four weeks after each, the far pair’s on the fifth of May, the tufts have grown into the haulm, a low bank of leaf along every ridge',
         'the sowing plan still tacked up indoors right of the window, its potato sets still inked at their stations, the spring being what it was ruled for; it comes down for the summer',
         'the tray of chitting sets still on the sill until the potatoes go out: the earlies to the pair of rows by the wall on the seventeenth of March, the old day for setting them, leaving the maincrop alone in the tray, and the maincrop a month behind on the seventeenth of April, when the tray is put away and the sill has only its glass',
       ],
@@ -1128,6 +1128,11 @@
       view: 'back', kind: 'visible-count', selector: '.bed-shoots',
       reads: 'how many of the garden’s four beds have their potato leaves up through the ridges',
     },
+    /* Day 220. The haulm, four weeks after the first leaves. */
+    'garden-haulm': {
+      view: 'back', kind: 'visible-count', selector: '.bed-haulm',
+      reads: 'how many of the garden’s four beds have their potato rows grown into a bank of leaf',
+    },
     'door-rime': {
       view: 'around', kind: 'visible-count', selector: '.rime',
       reads: 'how many of the door side’s surfaces carry rime — the grass and the roof',
@@ -1617,6 +1622,24 @@
       },
       expect: { 'the earlies out': 0, 'the eve of the earlies’ leaves': 0, 'the earlies’ leaves': 2, 'the maincrop out': 2, 'the eve of the maincrop’s leaves': 2, 'the maincrop’s leaves': 4, midsummer: 4, 'the first of September': 0, 'midwinter': 0 },
       guards: '“the first leaves … about three weeks after each setting”: the two beds by the wall showing leaves from the seventh of April and all four from the eighth of May, and none once the autumn digs them over. It counts beds, not stations, so a tuft lost from a row would read green; that rests on four box-shadow lists in back.css “The first leaves” and the kept back-sown frame',
+    },
+    /* Day 220. The haulm closes over each row HAULM_AFTER days after its
+     * leaves break the ridge (season.js haulmFor): asked on frozen dates. */
+    {
+      probe: 'garden-haulm',
+      on: {
+        'the earlies’ leaves': '2027-04-07T12:00',
+        'the eve of the earlies’ haulm': '2027-05-04T12:00',
+        'the earlies’ haulm': '2027-05-05T12:00',
+        'the maincrop’s leaves': '2027-05-08T12:00',
+        'the eve of the maincrop’s haulm': '2027-06-04T12:00',
+        'the maincrop’s haulm': '2027-06-05T12:00',
+        'the last of August': '2027-08-31T12:00',
+        'the first of September': '2027-09-01T12:00',
+        'midwinter': '2026-12-21T12:00',
+      },
+      expect: { 'the earlies’ leaves': 0, 'the eve of the earlies’ haulm': 0, 'the earlies’ haulm': 2, 'the maincrop’s leaves': 2, 'the eve of the maincrop’s haulm': 2, 'the maincrop’s haulm': 4, 'the last of August': 4, 'the first of September': 0, 'midwinter': 0 },
+      guards: '“about four weeks after the first leaves … a low bank of leaf along each ridge”: the two beds by the wall in haulm from the fifth of May and all four from the fifth of June, and none once the autumn digs them over. It counts beds, not mounds, so a plant missing from a row would read green; that rests on four box-shadow lists in back.css “The haulm” and the kept back-haulm frame',
     },
     {
       probe: 'room-sowing-sets', axis: 'season', at: { tod: 'day' },

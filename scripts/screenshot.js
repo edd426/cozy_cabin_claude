@@ -327,6 +327,7 @@ const GALLERY_STATES = [
   // date, so without this frame no picture would hold the rows. One clock frame
   // on the first of May, all four beds set.
   { name: 'back-sown', clock: '2027-05-01T12:00:00', view: GALLERY_BACK_VIEW },
+  { name: 'back-haulm', clock: '2027-07-01T12:00:00', view: GALLERY_BACK_VIEW },  // Day 220: all four rows in haulm
 ];
 const WASH_SETTLE_MS = 2000;           // the hour/season washes transition over 1.6s
 

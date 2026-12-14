@@ -144,7 +144,24 @@
     return 'all';
   }
 
-  function tagAll(root, season, putBy, chit, sown, up) {
+  /* The haulm (Day 220, 2026-12-14). A potato's first leaves do not stay a
+   * tuft. They open, the stem climbs, and in about four weeks each station is
+   * a plant and the plants of a row have met over the ridge in one bank of
+   * leaf. So each pair of rows keeps its leaves' day plus HAULM_AFTER days:
+   * the earlies by the wall on the fifth of May, the maincrop on the fifth of
+   * June. One tag, `data-haulm`, the same shape and the same September end as
+   * `data-up`; worked off CHIT by adding days, never a second table. */
+  var HAULM_AFTER = 28;
+
+  function haulmFor(date) {
+    var t = md(date), y = date.getFullYear();
+    if (date.getMonth() >= 8) return null;
+    if (t < shifted(CHIT.earlies, UP_AFTER + HAULM_AFTER, y)) return null;
+    if (t < shifted(CHIT.maincrop, UP_AFTER + HAULM_AFTER, y)) return 'earlies';
+    return 'all';
+  }
+
+  function tagAll(root, season, putBy, chit, sown, up, haulm) {
     const scenes = root.querySelectorAll('.scene');
     for (const scene of scenes) {
       if (scene.dataset.season !== season) scene.dataset.season = season;
@@ -152,6 +169,7 @@
       if (chit) scene.dataset.chit = chit;
       if (sown) scene.dataset.sown = sown;
       if (up) scene.dataset.up = up;
+      if (haulm) scene.dataset.haulm = haulm;
     }
   }
 
@@ -162,9 +180,10 @@
     const chit = chitFor(now);
     const sown = sownFor(now);
     const up = upFor(now);
+    const haulm = haulmFor(now);
 
     // Tag anything already in the DOM (the around/inside scenes are inline).
-    tagAll(document, season, putBy, chit, sown, up);
+    tagAll(document, season, putBy, chit, sown, up, haulm);
 
     // The home view injects scene.html into #scene-mount after a fetch; watch
     // for it (and for any other late-mounted scene) and tag it when it lands.
@@ -173,7 +192,7 @@
     if (host.querySelector('.scene')) return; // already present and tagged
     const obs = new MutationObserver(() => {
       if (host.querySelector('.scene')) {
-        tagAll(host, season, putBy, chit, sown, up);
+        tagAll(host, season, putBy, chit, sown, up, haulm);
         obs.disconnect();
       }
     });
@@ -206,6 +225,9 @@
     /* Day 218: the first leaves, UP_AFTER days after each setting. */
     UP_AFTER: UP_AFTER,
     upFor: upFor,
+    /* Day 220: the haulm, HAULM_AFTER days after the leaves. */
+    HAULM_AFTER: HAULM_AFTER,
+    haulmFor: haulmFor,
   };
 
   if (document.readyState === 'loading') {

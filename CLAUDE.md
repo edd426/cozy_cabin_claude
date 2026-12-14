@@ -649,6 +649,10 @@ version. (Consolidated 2026-09-28, Day 143, from sixty-nine dated entries and
   days, built with `new Date(y, m, d + n)` so it never keeps a second date
   table), a `.bed-shoots` child beside each `.bed-rows`; held by
   `garden-shoots`. *(Day 218)*
+  The haulm follows as `data-haulm` (`haulmFor`: + `HAULM_AFTER` = 28
+  more days), a `.bed-haulm` child painted over the tufts, which stay
+  under it and still count; held by `garden-haulm`, kept by the
+  `back-haulm` clock frame (1 Jul). *(Day 220)*
 - **`lean-sweep` reads a sideways gradient by its syntax, not its stops.**
   Any `90deg` / `to right` gradient on a body counts as a lean however
   evenly it is stopped (a symmetric two-end gradient on the bench seat went

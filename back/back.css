@@ -2671,7 +2671,7 @@
     calc(33 * var(--u)) calc(10 * var(--u)) 0 0 var(--soil-dark);
 }
 .scene[data-season="spring"] .bed--far-w,
-.scene[data-season="summer"] .bed--far-w {
+.scene[data-season="summer"]:not([data-lifted]) .bed--far-w {   /* Day 221: lifted, the far pair fall back to the clods above */
   box-shadow:
     calc(0 * var(--u)) calc(2 * var(--u)) 0 0 var(--soil),
     calc(1 * var(--u)) calc(2 * var(--u)) 0 0 var(--soil-clod),
@@ -2819,7 +2819,7 @@
     calc(23 * var(--u)) calc(7 * var(--u)) 0 0 var(--soil-dark);
 }
 .scene[data-season="spring"] .bed--far-e,
-.scene[data-season="summer"] .bed--far-e {
+.scene[data-season="summer"]:not([data-lifted]) .bed--far-e {   /* Day 221: lifted, the far pair fall back to the clods above */
   box-shadow:
     calc(0 * var(--u)) calc(2 * var(--u)) 0 0 var(--soil),
     calc(1 * var(--u)) calc(2 * var(--u)) 0 0 var(--soil-clod),
@@ -5354,7 +5354,7 @@
  * A third 1-cell child of each bed on the same empty (0,0), painted after the
  * tufts and over them (the tufts are still there inside it, and garden-shoots
  * still counts them). Generated from the tufts' own stations (Day-220 log);
- * the stations are the source. The flowers and the lifting are later clocks. */
+ * the stations are the source. The lifting is below; the flowers a later clock. */
 .bed-haulm {
   display: none;
   position: absolute;
@@ -5367,6 +5367,20 @@
 .scene[data-season="summer"][data-haulm] .bed--far > .bed-haulm,
 .scene[data-season="spring"][data-haulm="all"] .bed--near > .bed-haulm,
 .scene[data-season="summer"][data-haulm="all"] .bed--near > .bed-haulm { display: block; }
+/* ── The lifting (Day 221) ────────────────────────────────────────────────
+ * Earlies come out at midsummer, new and thin-skinned, while the maincrop
+ * stays in to the autumn. On the twenty-fourth of June (season.js liftedFor,
+ * `data-lifted`, CHIT + UP_AFTER + HAULM_AFTER + LIFT_AFTER days) a fork goes
+ * under every plant of the far pair and the whole bed is turned to find them,
+ * so the ridges, the pegs and the haulm all go with the crop. What is left is
+ * what the autumn leaves: the bed dug rough in clods. Nothing new is drawn for
+ * it. The summer's raked list on each far bed is gated off above (`:not
+ * ([data-lifted])`), the bed's own autumn list shows through, and the three
+ * children are put away here, after the rules that show them. The near pair
+ * keep their bank of leaf until the first of September. */
+.scene[data-season="summer"][data-lifted] .bed--far > .bed-rows,
+.scene[data-season="summer"][data-lifted] .bed--far > .bed-shoots,
+.scene[data-season="summer"][data-lifted] .bed--far > .bed-haulm { display: none; }
 .bed--near-w > .bed-haulm {
   box-shadow:
     calc(5 * var(--u)) calc(1 * var(--u)) 0 0 var(--c-grass),

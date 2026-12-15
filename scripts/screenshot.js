@@ -327,7 +327,11 @@ const GALLERY_STATES = [
   // date, so without this frame no picture would hold the rows. One clock frame
   // on the first of May, all four beds set.
   { name: 'back-sown', clock: '2027-05-01T12:00:00', view: GALLERY_BACK_VIEW },
-  { name: 'back-haulm', clock: '2027-07-01T12:00:00', view: GALLERY_BACK_VIEW },  // Day 220: all four rows in haulm
+  // Day 220 kept this on the first of July; Day 221 lifts the earlies on
+  // Midsummer Day, so a July frame has only two beds in leaf. Midsummer's eve
+  // is the last day all four stand in haulm, and the lifting gets its own.
+  { name: 'back-haulm', clock: '2027-06-21T12:00:00', view: GALLERY_BACK_VIEW },  // Day 220: all four rows in haulm
+  { name: 'back-lifted', clock: '2027-07-15T12:00:00', view: GALLERY_BACK_VIEW }, // Day 221: the earlies lifted, the far pair dug rough
 ];
 const WASH_SETTLE_MS = 2000;           // the hour/season washes transition over 1.6s
 

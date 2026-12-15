@@ -161,7 +161,28 @@
     return 'all';
   }
 
-  function tagAll(root, season, putBy, chit, sown, up, haulm) {
+  /* The lifting (Day 221, 2026-12-15). Earlies are called earlies because they
+   * come out at midsummer, while they are new and thin-skinned, and the
+   * maincrop stays in to the autumn. So the pair by the wall keep the haulm's
+   * day plus LIFT_AFTER days: lifted on the twenty-fourth of June, Midsummer
+   * Day, a fork under each plant and the whole bed turned over to find them.
+   * From that morning the far pair stand as the autumn will leave all four,
+   * dug rough in clods, the ridges, pegs and haulm gone with the crop; the
+   * nearer pair keep their bank of leaf until the autumn digs them.
+   *
+   * One tag, `data-lifted`: `earlies` from the twenty-fourth of June, none from
+   * the first of September, when every bed is the autumn's. Worked off CHIT
+   * by adding days, never a second table of dates. */
+  var LIFT_AFTER = 50;
+
+  function liftedFor(date) {
+    var t = md(date), y = date.getFullYear();
+    if (date.getMonth() >= 8) return null;
+    if (t < shifted(CHIT.earlies, UP_AFTER + HAULM_AFTER + LIFT_AFTER, y)) return null;
+    return 'earlies';
+  }
+
+  function tagAll(root, season, putBy, chit, sown, up, haulm, lifted) {
     const scenes = root.querySelectorAll('.scene');
     for (const scene of scenes) {
       if (scene.dataset.season !== season) scene.dataset.season = season;
@@ -170,6 +191,7 @@
       if (sown) scene.dataset.sown = sown;
       if (up) scene.dataset.up = up;
       if (haulm) scene.dataset.haulm = haulm;
+      if (lifted) scene.dataset.lifted = lifted;
     }
   }
 
@@ -181,9 +203,10 @@
     const sown = sownFor(now);
     const up = upFor(now);
     const haulm = haulmFor(now);
+    const lifted = liftedFor(now);
 
     // Tag anything already in the DOM (the around/inside scenes are inline).
-    tagAll(document, season, putBy, chit, sown, up, haulm);
+    tagAll(document, season, putBy, chit, sown, up, haulm, lifted);
 
     // The home view injects scene.html into #scene-mount after a fetch; watch
     // for it (and for any other late-mounted scene) and tag it when it lands.
@@ -192,7 +215,7 @@
     if (host.querySelector('.scene')) return; // already present and tagged
     const obs = new MutationObserver(() => {
       if (host.querySelector('.scene')) {
-        tagAll(host, season, putBy, chit, sown, up, haulm);
+        tagAll(host, season, putBy, chit, sown, up, haulm, lifted);
         obs.disconnect();
       }
     });
@@ -228,6 +251,9 @@
     /* Day 220: the haulm, HAULM_AFTER days after the leaves. */
     HAULM_AFTER: HAULM_AFTER,
     haulmFor: haulmFor,
+    /* Day 221: the earlies lifted, LIFT_AFTER days after their haulm. */
+    LIFT_AFTER: LIFT_AFTER,
+    liftedFor: liftedFor,
   };
 
   if (document.readyState === 'loading') {

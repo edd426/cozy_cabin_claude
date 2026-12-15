@@ -136,7 +136,7 @@
         'fireflies up off the grass once the light goes, and no stars at all',
         'the grass under the three crowns clean — the last of the year before’s leaves taken back into the ground in the spring',
         'no skein over the clearing — the geese are wherever they summer, down on the water through the moult, and this place is under their road and not at either end of it',
-        'the four beds behind the house still ridged in their potato rows as the spring set them, a peg at each row’s end, the spade standing among them a cell deeper in the tilth than it stood among the clods — the first leaves up along every ridge since the spring, a small dark tuft at each station, and from the fifth of May by the wall and the fifth of June nearer the gate grown into the haulm, a low bank of leaf along each ridge, one mound to a station and the mounds touching; the flowers and the lifting are the rows’ later clocks',
+        'the four beds behind the house still ridged in their potato rows as the spring set them, a peg at each row’s end, the spade standing among them a cell deeper in the tilth than it stood among the clods — the first leaves up along every ridge since the spring, a small dark tuft at each station, and from the fifth of May by the wall and the fifth of June nearer the gate grown into the haulm, a low bank of leaf along each ridge, one mound to a station and the mounds touching — until the twenty-fourth of June, Midsummer Day, when the earlies by the wall are lifted, a fork under every plant and the whole bed turned to find them, so from then the two beds by the wall lie dug rough in clods as the autumn will leave all four, ridges, pegs and leaf gone with the crop, and only the maincrop’s pair nearer the gate stand in leaf to the end of the summer',
       ],
     },
     autumn: {
@@ -1598,12 +1598,14 @@
         'the eve of the maincrop': '2027-04-16T12:00',
         'the maincrop out': '2027-04-17T12:00',
         midsummer: '2027-06-21T12:00',
+        'the eve of the lifting': '2027-06-23T12:00',
+        'the earlies lifted': '2027-06-24T12:00',
         'the last of August': '2027-08-31T12:00',
         'the first of September': '2027-09-01T12:00',
         'midwinter': '2026-12-21T12:00',
       },
-      expect: { 'the first of March': 0, 'the eve of the earlies': 0, 'the earlies out': 2, 'the eve of the maincrop': 2, 'the maincrop out': 4, midsummer: 4, 'the last of August': 4, 'the first of September': 0, midwinter: 0 },
-      guards: '“the earlies to the pair of rows by the wall on the seventeenth of March” and “the maincrop a month behind on the seventeenth of April”, now said of the beds as well as the tray: the two beds by the wall set from the one date and all four from the other, and none once the autumn digs them over. It counts beds, not which pair, so the near pair set first in place of the far would read green; that rests on four selectors in back.css “The setting” and the kept back-sown frame',
+      expect: { 'the first of March': 0, 'the eve of the earlies': 0, 'the earlies out': 2, 'the eve of the maincrop': 2, 'the maincrop out': 4, midsummer: 4, 'the eve of the lifting': 4, 'the earlies lifted': 2, 'the last of August': 2, 'the first of September': 0, midwinter: 0 },
+      guards: '“the earlies to the pair of rows by the wall on the seventeenth of March” and “the maincrop a month behind on the seventeenth of April”, now said of the beds as well as the tray: the two beds by the wall set from the one date and all four from the other, the pair by the wall dug out of their rows again when the earlies are lifted on the twenty-fourth of June (Day 221, season.js liftedFor), and none once the autumn digs the rest over. It counts beds, not which pair, so the near pair set first in place of the far would read green; that rests on four selectors in back.css “The setting” and the kept back-sown frame',
     },
     /* Day 218. The leaves break the ridges UP_AFTER days after each setting
      * (season.js upFor), so this too is asked on frozen dates. */
@@ -1617,14 +1619,17 @@
         'the eve of the maincrop’s leaves': '2027-05-07T12:00',
         'the maincrop’s leaves': '2027-05-08T12:00',
         midsummer: '2027-06-21T12:00',
+        'the earlies lifted': '2027-06-24T12:00',
         'the first of September': '2027-09-01T12:00',
         'midwinter': '2026-12-21T12:00',
       },
-      expect: { 'the earlies out': 0, 'the eve of the earlies’ leaves': 0, 'the earlies’ leaves': 2, 'the maincrop out': 2, 'the eve of the maincrop’s leaves': 2, 'the maincrop’s leaves': 4, midsummer: 4, 'the first of September': 0, 'midwinter': 0 },
-      guards: '“the first leaves … about three weeks after each setting”: the two beds by the wall showing leaves from the seventh of April and all four from the eighth of May, and none once the autumn digs them over. It counts beds, not stations, so a tuft lost from a row would read green; that rests on four box-shadow lists in back.css “The first leaves” and the kept back-sown frame',
+      expect: { 'the earlies out': 0, 'the eve of the earlies’ leaves': 0, 'the earlies’ leaves': 2, 'the maincrop out': 2, 'the eve of the maincrop’s leaves': 2, 'the maincrop’s leaves': 4, midsummer: 4, 'the earlies lifted': 2, 'the first of September': 0, 'midwinter': 0 },
+      guards: '“the first leaves … about three weeks after each setting”: the two beds by the wall showing leaves from the seventh of April and all four from the eighth of May, two again once the earlies are lifted on the twenty-fourth of June, and none once the autumn digs the rest over. It counts beds, not stations, so a tuft lost from a row would read green; that rests on four box-shadow lists in back.css “The first leaves” and the kept back-sown frame',
     },
     /* Day 220. The haulm closes over each row HAULM_AFTER days after its
-     * leaves break the ridge (season.js haulmFor): asked on frozen dates. */
+     * leaves break the ridge (season.js haulmFor): asked on frozen dates.
+     * Day 221: and the far pair's goes with the earlies on the lifting day
+     * (season.js liftedFor), which all three garden counts now ask about. */
     {
       probe: 'garden-haulm',
       on: {
@@ -1634,12 +1639,14 @@
         'the maincrop’s leaves': '2027-05-08T12:00',
         'the eve of the maincrop’s haulm': '2027-06-04T12:00',
         'the maincrop’s haulm': '2027-06-05T12:00',
+        'the eve of the lifting': '2027-06-23T12:00',
+        'the earlies lifted': '2027-06-24T12:00',
         'the last of August': '2027-08-31T12:00',
         'the first of September': '2027-09-01T12:00',
         'midwinter': '2026-12-21T12:00',
       },
-      expect: { 'the earlies’ leaves': 0, 'the eve of the earlies’ haulm': 0, 'the earlies’ haulm': 2, 'the maincrop’s leaves': 2, 'the eve of the maincrop’s haulm': 2, 'the maincrop’s haulm': 4, 'the last of August': 4, 'the first of September': 0, 'midwinter': 0 },
-      guards: '“about four weeks after the first leaves … a low bank of leaf along each ridge”: the two beds by the wall in haulm from the fifth of May and all four from the fifth of June, and none once the autumn digs them over. It counts beds, not mounds, so a plant missing from a row would read green; that rests on four box-shadow lists in back.css “The haulm” and the kept back-haulm frame',
+      expect: { 'the earlies’ leaves': 0, 'the eve of the earlies’ haulm': 0, 'the earlies’ haulm': 2, 'the maincrop’s leaves': 2, 'the eve of the maincrop’s haulm': 2, 'the maincrop’s haulm': 4, 'the eve of the lifting': 4, 'the earlies lifted': 2, 'the last of August': 2, 'the first of September': 0, 'midwinter': 0 },
+      guards: '“about four weeks after the first leaves … a low bank of leaf along each ridge”: the two beds by the wall in haulm from the fifth of May and all four from the fifth of June; “the earlies by the wall are lifted” on the twenty-fourth of June, so two again from Midsummer Day, and none once the autumn digs the rest over. It counts beds, not mounds, so a plant missing from a row would read green; that rests on four box-shadow lists in back.css “The haulm” and the kept back-haulm frame',
     },
     {
       probe: 'room-sowing-sets', axis: 'season', at: { tod: 'day' },

@@ -652,7 +652,13 @@ version. (Consolidated 2026-09-28, Day 143, from sixty-nine dated entries and
   The haulm follows as `data-haulm` (`haulmFor`: + `HAULM_AFTER` = 28
   more days), a `.bed-haulm` child painted over the tufts, which stay
   under it and still count; held by `garden-haulm`, kept by the
-  `back-haulm` clock frame (1 Jul). *(Day 220)*
+  `back-haulm` clock frame (now 21 Jun). *(Day 220)*
+  The earlies are lifted as `data-lifted` (`liftedFor`: + `LIFT_AFTER` =
+  50 more days, 24 Jun): the far beds' summer raked list is gated
+  `:not([data-lifted])` so the bed's own autumn clods show, and the far
+  pair's three children are hidden — nothing new drawn. Any later bed
+  clock must allow for the far pair being bare from Midsummer Day. Kept by
+  the `back-lifted` clock frame (15 Jul). *(Day 221)*
 - **`lean-sweep` reads a sideways gradient by its syntax, not its stops.**
   Any `90deg` / `to right` gradient on a body counts as a lean however
   evenly it is stopped (a symmetric two-end gradient on the bench seat went

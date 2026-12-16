@@ -137,6 +137,7 @@
         'the grass under the three crowns clean — the last of the year before’s leaves taken back into the ground in the spring',
         'no skein over the clearing — the geese are wherever they summer, down on the water through the moult, and this place is under their road and not at either end of it',
         'the four beds behind the house still ridged in their potato rows as the spring set them, a peg at each row’s end, the spade standing among them a cell deeper in the tilth than it stood among the clods — the first leaves up along every ridge since the spring, a small dark tuft at each station, and from the fifth of May by the wall and the fifth of June nearer the gate grown into the haulm, a low bank of leaf along each ridge, one mound to a station and the mounds touching — until the twenty-fourth of June, Midsummer Day, when the earlies by the wall are lifted, a fork under every plant and the whole bed turned to find them, so from then the two beds by the wall lie dug rough in clods as the autumn will leave all four, ridges, pegs and leaf gone with the crop, and only the maincrop’s pair nearer the gate stand in leaf to the end of the summer',
+        'and indoors from that same morning a basket of the earlies on the boards against the wall right of the window, the coolest corner of the room and out past the fire’s light, because earlies are not stored: they go to the pot inside the week, and the heap above the rim goes down a meal or two a day, four, then three, then two, then one, until on the first of July the basket is empty and put away',
       ],
     },
     autumn: {
@@ -1114,6 +1115,11 @@
       view: 'inside', kind: 'visible-count', selector: '.chit-tray',
       reads: 'whether the tray of seed potatoes stands on the window’s sill',
     },
+    /* Day 222. The earlies' basket on the room's floor. */
+    'room-earlies-basket': {
+      view: 'inside', kind: 'visible-count', selector: '.earlies-basket__potato',
+      reads: 'how many new potatoes show above the rim of the basket of earlies on the room’s floor',
+    },
     'room-chit-sets': {
       view: 'inside', kind: 'visible-count', selector: '.chit-tray__set',
       reads: 'how many seed potatoes the tray on the sill still holds in its near row',
@@ -1586,6 +1592,23 @@
       },
       expect: { 'the first of February': 2, 'the eve of the earlies': 2, 'the earlies out': 1, 'the eve of the maincrop': 1, 'the maincrop out': 0 },
       guards: '“leaving the maincrop alone in the tray”: both sets in the near row until the seventeenth of March, one from then, none from the seventeenth of April. It counts sets, not which one is left, so the earlies staying behind in place of the maincrop would read green',
+    },
+    /* Day 222. The basket keeps the lifting's own day plus a week (season.js
+     * basketFor, off liftedFor's sum), so it is asked on frozen dates too. */
+    {
+      probe: 'room-earlies-basket',
+      on: {
+        'the eve of the lifting': '2027-06-23T12:00',
+        'the earlies lifted': '2027-06-24T12:00',
+        'the day after': '2027-06-25T12:00',
+        'the third day': '2027-06-26T12:00',
+        'the fifth day': '2027-06-28T12:00',
+        'the seventh day': '2027-06-30T12:00',
+        'the first of July': '2027-07-01T12:00',
+        midwinter: '2026-12-21T12:00',
+      },
+      expect: { 'the eve of the lifting': 0, 'the earlies lifted': 4, 'the day after': 4, 'the third day': 3, 'the fifth day': 2, 'the seventh day': 1, 'the first of July': 0, midwinter: 0 },
+      guards: '“a basket of the earlies on the boards” from the morning they are lifted, and “the heap above the rim goes down a meal or two a day, four, then three, then two, then one, until on the first of July the basket is empty and put away”. It counts potatoes, not which ones are left or where the basket stands; that rests on inside.css “The first basket” and the kept inside-earlies frame',
     },
     /* Day 217. The beds take the sets on the mornings the tray gives them up
      * (season.js sownFor reads CHIT), so this is asked on frozen dates too. */

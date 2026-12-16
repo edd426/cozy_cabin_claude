@@ -182,7 +182,32 @@
     return 'earlies';
   }
 
-  function tagAll(root, season, putBy, chit, sown, up, haulm, lifted) {
+  /* The first basket (Day 222, 2026-12-16). Earlies are not stored. Their
+   * skins are thin enough to rub off under a thumb and they will not keep, so
+   * what is lifted on Midsummer Day comes indoors in a basket and goes to the
+   * pot inside the week. The basket stands on the floor against the wall right
+   * of the window, the coolest boards in the room, well out past where the
+   * fire's light reaches. The heap goes down a meal or two a day, and on the
+   * eighth morning the basket is empty and put away.
+   *
+   * One tag, `data-basket`, the count of potatoes showing above the rim: 4 on
+   * the lifting day and the next, 3, then 2, then 1 on the seventh day, none
+   * from the eighth. Worked off liftedFor's own day by adding days, never a
+   * second table of dates. */
+  var EAT_DAYS = 7;
+  var BASKET = [4, 4, 3, 3, 2, 2, 1];
+
+  function basketFor(date) {
+    var y = date.getFullYear();
+    var lift = new Date(y, CHIT.earlies.month,
+      CHIT.earlies.day + UP_AFTER + HAULM_AFTER + LIFT_AFTER);
+    var today = new Date(y, date.getMonth(), date.getDate());
+    var d = Math.round((today - lift) / 86400000);
+    if (d < 0 || d >= EAT_DAYS) return null;
+    return BASKET[d];
+  }
+
+  function tagAll(root, season, putBy, chit, sown, up, haulm, lifted, basket) {
     const scenes = root.querySelectorAll('.scene');
     for (const scene of scenes) {
       if (scene.dataset.season !== season) scene.dataset.season = season;
@@ -192,6 +217,7 @@
       if (up) scene.dataset.up = up;
       if (haulm) scene.dataset.haulm = haulm;
       if (lifted) scene.dataset.lifted = lifted;
+      if (basket) scene.dataset.basket = String(basket);
     }
   }
 
@@ -204,9 +230,10 @@
     const up = upFor(now);
     const haulm = haulmFor(now);
     const lifted = liftedFor(now);
+    const basket = basketFor(now);
 
     // Tag anything already in the DOM (the around/inside scenes are inline).
-    tagAll(document, season, putBy, chit, sown, up, haulm, lifted);
+    tagAll(document, season, putBy, chit, sown, up, haulm, lifted, basket);
 
     // The home view injects scene.html into #scene-mount after a fetch; watch
     // for it (and for any other late-mounted scene) and tag it when it lands.
@@ -215,7 +242,7 @@
     if (host.querySelector('.scene')) return; // already present and tagged
     const obs = new MutationObserver(() => {
       if (host.querySelector('.scene')) {
-        tagAll(host, season, putBy, chit, sown, up, haulm, lifted);
+        tagAll(host, season, putBy, chit, sown, up, haulm, lifted, basket);
         obs.disconnect();
       }
     });
@@ -254,6 +281,10 @@
     /* Day 221: the earlies lifted, LIFT_AFTER days after their haulm. */
     LIFT_AFTER: LIFT_AFTER,
     liftedFor: liftedFor,
+    /* Day 222: the earlies' basket indoors for the week after the lifting,
+     * counting down to the pot. `basketFor(date)` is 4…1 or null. */
+    EAT_DAYS: EAT_DAYS,
+    basketFor: basketFor,
   };
 
   if (document.readyState === 'loading') {

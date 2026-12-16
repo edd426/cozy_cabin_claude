@@ -3245,9 +3245,113 @@
 .scene--inside[data-chit="maincrop"] .chit-tray__set--early {
   display: none;
 }
+/* ── The first basket (Day 222, 2026-12-16) ───────────────────────────────
+ * Earlies are not stored. They are lifted young, with skins that rub off
+ * under a thumb, and they will not keep; whatever comes out of the two beds
+ * by the wall on Midsummer Day (season.js liftedFor) comes indoors in a
+ * basket and is eaten inside the week. A potato wants the cool and the dark,
+ * so the basket is set down on the boards against the wall right of the
+ * window, the far side of the room from the fire: its left edge at 50% + 42
+ * native, past the hearth-light pool's widest reach (39 native either side
+ * in winter, 26 in summer), so the fire throws it no shadow and it wears only
+ * the contact row every floor thing wears. It stands against the wall's foot,
+ * further back than the armful (8 native up) and the chair (at the front
+ * edge), a third depth on the same floor.
+ *
+ * The basket: eleven cells by three, the dark wood, the top row its rim in
+ * the mid wood, and a foot row under it stepped in a cell each end. It stands
+ * with its rim at the wall's foot, so the heap shows against the planks and
+ * the dark joint, where on the boards it went to nothing. Above the rim the
+ * heap shows as new potatoes, each a lump three cells along with one on top,
+ * in a buff between the cream and the pale wood, the colour of a thin new
+ * skin: three along the rim and one on top of them. A meal or two
+ * goes out of it a day, and what shows is the top of the heap going down:
+ * four on the lifting day and the next, three, then two, then one on the
+ * seventh, and on the eighth morning the basket is put away. season.js
+ * basketFor tags that count as `data-basket` and it is read here only beside
+ * a summer `data-season`, so a forced summer in December stays plain. Gated
+ * on `display` so the almanac counts the potatoes (Day 98). */
+.earlies-basket {
+  --s: 3;
+  --u: calc(1px * var(--s));
+  --skin: color-mix(in srgb, var(--c-cream-soft) 55%, var(--c-wood-light));
+  display: none;
+  position: absolute;
+  left: calc(50% + 42 * var(--u));
+  bottom: calc(30% - 4 * var(--u));
+  width: calc(11 * var(--u));
+  height: calc(3 * var(--u));
+  background: linear-gradient(to bottom,
+    var(--c-wood) 0, var(--c-wood) var(--u),
+    var(--c-wood-dark) var(--u), var(--c-wood-dark) 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+/* the foot: one row, a cell in from each end */
+.earlies-basket::before {
+  content: '';
+  position: absolute;
+  left: var(--u);
+  top: 100%;
+  width: calc(9 * var(--u));
+  height: var(--u);
+  background: var(--c-wood-dark);
+}
+/* contact: the floor-joint ink under the foot, as under the armful */
+.earlies-basket::after {
+  content: '';
+  position: absolute;
+  left: calc(2 * var(--u));
+  top: calc(100% + var(--u));
+  width: calc(7 * var(--u));
+  height: var(--u);
+  background: #4a3325;
+}
+/* a new potato: three cells along, one on top in the middle — a lump */
+.earlies-basket__potato {
+  position: absolute;
+  bottom: 100%;
+  width: calc(3 * var(--u));
+  height: var(--u);
+  background: var(--skin);
+}
+.earlies-basket__potato::before {
+  content: '';
+  position: absolute;
+  left: var(--u);
+  bottom: 100%;
+  width: var(--u);
+  height: var(--u);
+  background: var(--skin);
+}
+.earlies-basket__potato--l   { left: 0; }
+.earlies-basket__potato--m   { left: calc(4 * var(--u)); }
+.earlies-basket__potato--r   { left: calc(8 * var(--u)); }
+.earlies-basket__potato--top { left: calc(4 * var(--u)); bottom: calc(100% + var(--u)); }
+/* under the top one the middle potato's crown is covered; it shows again
+ * once the top one has gone to the pot */
+.earlies-basket__potato--m::before { display: none; }
+.scene--inside[data-basket="3"] .earlies-basket__potato--m::before,
+.scene--inside[data-basket="2"] .earlies-basket__potato--m::before,
+.scene--inside[data-basket="1"] .earlies-basket__potato--m::before {
+  display: block;
+}
+.scene--inside[data-season="summer"][data-basket] .earlies-basket {
+  display: block;
+}
+/* the heap going down: the top first, then the right, then the left */
+.scene--inside[data-basket="3"] .earlies-basket__potato--top,
+.scene--inside[data-basket="2"] .earlies-basket__potato--top,
+.scene--inside[data-basket="1"] .earlies-basket__potato--top,
+.scene--inside[data-basket="2"] .earlies-basket__potato--r,
+.scene--inside[data-basket="1"] .earlies-basket__potato--r,
+.scene--inside[data-basket="1"] .earlies-basket__potato--l {
+  display: none;
+}
 /* Rebased to 2x at the foot of the file, after the base rule (Day 141): the
  * window's left edge is 50% + 28px on this scale. */
 @media (max-width: 599px) {
+  .earlies-basket { --s: 2; }
   .sowing-plan {
     --s: 2;
     left: calc(50% + 28px + 18 * var(--u));

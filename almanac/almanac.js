@@ -138,6 +138,7 @@
         'no skein over the clearing — the geese are wherever they summer, down on the water through the moult, and this place is under their road and not at either end of it',
         'the four beds behind the house still ridged in their potato rows as the spring set them, a peg at each row’s end, the spade standing among them a cell deeper in the tilth than it stood among the clods — the first leaves up along every ridge since the spring, a small dark tuft at each station, and from the fifth of May by the wall and the fifth of June nearer the gate grown into the haulm, a low bank of leaf along each ridge, one mound to a station and the mounds touching — until the twenty-fourth of June, Midsummer Day, when the earlies by the wall are lifted, a fork under every plant and the whole bed turned to find them, so from then the two beds by the wall lie dug rough in clods as the autumn will leave all four, ridges, pegs and leaf gone with the crop, and only the maincrop’s pair nearer the gate stand in leaf to the end of the summer',
         'and indoors from that same morning a basket of the earlies on the boards against the wall right of the window, the coolest corner of the room and out past the fire’s light, because earlies are not stored: they go to the pot inside the week, and the heap above the rim goes down a meal or two a day, four, then three, then two, then one, until on the first of July the basket is empty and put away',
+        'and in the same cool corner, a hand higher, the store shelf standing bare: the old crop eaten by the first of May, and the new maincrop still in the ground under its leaf',
       ],
     },
     autumn: {
@@ -157,6 +158,7 @@
         'the skein of five crossing west high over the clearing — geese on passage, going over to wherever they winter. At every hour, the dark included: a skein on its road does not put down for the night',
         'the four beds behind the house dug rough and left in clods, the way a plot is left in the back end of the year, so the frost can get into them',
         'a robin on the second fence post on the left from the garden, facing the dug beds — turned ground is where a robin comes, and in the back end of the year he keeps a garden to himself. He cocks his tail and now and then turns round on the post. He never sings unasked, since nothing here sounds on its own; a hand near him is someone come into his garden, and gets one phrase, ten notes at dawn and dusk and four through the day, his beak lifted and his throat swelling on each. By day only: at night he roosts in the small tree, the nearest thick cover to his post, and the post is bare. Nobody sees him there. Shake that crown after dark, from the bench, the door or the garden itself, and he gives his alarm from inside the leaves, three dry tics, and settles; a robin woken on his roost does not fly',
+        'indoors, from the first of September, the maincrop dug with the autumn’s digging and kept: a hessian sack of it, full and tied at the neck, on a shelf on two brackets low on the wall right of the window, in the corner the fire’s light never reaches — dark in the sack, cool low down, off the damp boards and out of a mouse’s way. The shelf went up in the first winter, ahead of the harvest; the first sack is the September after, because before that the garden had never given one',
         'and in its last week, from the twenty-fourth of November, the yard put by ahead of the frost: the butt let down and its pipe swung off the rim, and the spade out of the near bed and hung on its peg by the door. A hand does those before the cold comes, not on the morning it does, so they keep a date of their own rather than the winter’s; the rime itself waits for the first of December, since a first hard frost comes in one night',
       ],
     },
@@ -180,6 +182,7 @@
         'the robin still on his post by day, through the frost as through the autumn, on a cap gone white under his feet',
         'indoors, a sheet tacked to the wall right of the window from the first of December: the four beds behind the house drawn from overhead and ruled two rows to a bed in pencil. Out in the garden the frost is doing the digging and a hand would only be in its way, so the winter’s garden work is done by the fire. And the rows are named, all of them the one thing: potatoes, the first crop on any ground broken out of grass, because earthing them up and lifting them turns it twice more and smothers what the turf left. Each row carries its sets inked in at the two ends with the pencil between, the earlies in the pair by the wall and the maincrop in the far pair; at that size the two kinds cannot be told apart on the sheet',
         'and from the first of February, on the window’s sill beside the glass, a shallow tray of seed potatoes stood eye end up for the light, the earlies at the left and the maincrop at the right, each with a short dark shoot from the fifteenth — sprouted in the light, a chit comes stubby and dark and does not snap when it goes in',
+        'and the sack on the store shelf opened from the first of December, its mouth rolled down and its height gone to two thirds, a meal at a time — in the first winter, before the garden had given anything, a bare shelf',
         'and the same frost on everything else it reaches: rime stippled over the grass on every face, thickest to the eye on the far meadow where the blades are seen edge-on, and the lip of every shingle course on the roof gone pale, from the bench, the door and the garden alike, and indoors on the band of meadow the window shows under its crossbar, the same grass seen through glass; and along the top of everything wooden that stands out in it — the cap of every fence post, the upper edge of every rail and the gate’s, and the crest of the bench’s back, and from the door the top of its seat as well, open to the sky south of the back, which the front sees only past the back’s ends; the bench is not carried in: a plank on two legs takes no harm a spring will not dry out of it, and the house has one room and no shed; and the bark along the top of the stack of wood, crown and shoulders of every log nothing lies on, from the bench and from the door, thickest in the gap the spent log left. How hard it lies is the hour’s — see the hour, below',
       ],
     },
@@ -200,6 +203,7 @@
         'the beds raked level to a fine crumb, the frost’s work done — no ridge, an even tilth along the top, and the spade back in the near one; then on the seventeenth of March the earlies go into the two beds by the wall, two rows to a bed, each a drill with the sets in it and the soil drawn back up over them in a low ridge, a peg at either end where the line was stretched, and on the seventeenth of April the maincrop into the two nearer the gate the same way; about three weeks after each setting the first leaves break the ridges, a small dark tuft at every station, the far pair on the seventh of April and the near pair on the eighth of May; and four weeks after each, the far pair’s on the fifth of May, the tufts have grown into the haulm, a low bank of leaf along every ridge',
         'the sowing plan still tacked up indoors right of the window, its potato sets still inked at their stations, the spring being what it was ruled for; it comes down for the summer',
         'the tray of chitting sets still on the sill until the potatoes go out: the earlies to the pair of rows by the wall on the seventeenth of March, the old day for setting them, leaving the maincrop alone in the tray, and the maincrop a month behind on the seventeenth of April, when the tray is put away and the sill has only its glass',
+        'the sack on the store shelf low and slumped, the bottom of the store, and the last of it eaten by the first of May, the hungry gap, so the shelf stands bare from then until the September lifting',
       ],
     },
   };
@@ -1120,6 +1124,19 @@
       view: 'inside', kind: 'visible-count', selector: '.earlies-basket__potato',
       reads: 'how many new potatoes show above the rim of the basket of earlies on the room’s floor',
     },
+    /* Day 223. The store: a shelf low on the wall, and the maincrop's sack on it. */
+    'room-store-shelf': {
+      view: 'inside', kind: 'visible-count', selector: '.store-shelf',
+      reads: 'whether the store shelf is up on the wall right of the window',
+    },
+    'room-store-sack': {
+      view: 'inside', kind: 'visible-count', selector: '.store-sack',
+      reads: 'whether a sack of the maincrop stands on the store shelf',
+    },
+    'room-store-tied': {
+      view: 'inside', kind: 'visible-count', selector: '.store-sack--full',
+      reads: 'whether the sack on the store shelf is still full and tied at the neck',
+    },
     'room-chit-sets': {
       view: 'inside', kind: 'visible-count', selector: '.chit-tray__set',
       reads: 'how many seed potatoes the tray on the sill still holds in its near row',
@@ -1609,6 +1626,39 @@
       },
       expect: { 'the eve of the lifting': 0, 'the earlies lifted': 4, 'the day after': 4, 'the third day': 3, 'the fifth day': 2, 'the seventh day': 1, 'the first of July': 0, midwinter: 0 },
       guards: '“a basket of the earlies on the boards” from the morning they are lifted, and “the heap above the rim goes down a meal or two a day, four, then three, then two, then one, until on the first of July the basket is empty and put away”. It counts potatoes, not which ones are left or where the basket stands; that rests on inside.css “The first basket” and the kept inside-earlies frame',
+    },
+    /* Day 223. The shelf is always up; the sack keeps the maincrop's own
+     * calendar and counts years (season.js storeFor, STORE_FROM), so it is
+     * asked on frozen dates, the first winter among them. */
+    {
+      probe: 'room-store-shelf', axis: 'season', at: { tod: 'day' },
+      expect: { summer: 1, autumn: 1, winter: 1, spring: 1 },
+      guards: '“a shelf on two brackets low on the wall right of the window”, up in every season, bare or not. It counts layout, so it cannot see where on the wall it hangs or that its brackets stop short of the boards; that is inside.css “The store” and the kept inside frames',
+    },
+    {
+      probe: 'room-store-sack',
+      on: {
+        'this first winter': '2026-12-17T12:00',
+        'the eve of the first lifting': '2027-08-31T12:00',
+        'the first lifting': '2027-09-01T12:00',
+        'the turn of the year': '2028-01-01T12:00',
+        'the last of April': '2028-04-30T12:00',
+        'the first of May': '2028-05-01T12:00',
+        midsummer: '2028-06-24T12:00',
+        'the second lifting': '2028-09-01T12:00',
+      },
+      expect: { 'this first winter': 0, 'the eve of the first lifting': 0, 'the first lifting': 1, 'the turn of the year': 1, 'the last of April': 1, 'the first of May': 0, midsummer: 0, 'the second lifting': 1 },
+      guards: '“from the first September the garden gives a crop, the maincrop in a sack on it” and “the last of it eaten by the first of May”: no sack in the winter before the garden has ever given one, a sack from the first of September to the last of April, and the shelf bare from May to the next lifting. It counts one sack, not how full; the tying is `room-store-tied`, below, and the rolled-down and low sacks rest on inside.css and the kept inside-store frame',
+    },
+    {
+      probe: 'room-store-tied',
+      on: {
+        'the first lifting': '2027-09-01T12:00',
+        'the last of November': '2027-11-30T12:00',
+        'the first of December': '2027-12-01T12:00',
+      },
+      expect: { 'the first lifting': 1, 'the last of November': 1, 'the first of December': 0 },
+      guards: '“full and tied at the neck through the autumn” and “opened and rolled down from the first of December”. It counts the full sack only, so a winter sack drawn full would read green here and red nowhere',
     },
     /* Day 217. The beds take the sets on the mornings the tray gives them up
      * (season.js sownFor reads CHIT), so this is asked on frozen dates too. */

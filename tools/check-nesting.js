@@ -115,6 +115,25 @@ const FRAMES = ['.scene'];
  * argue with. */
 const DECLARED = [
   {
+    rel: 'inside', inner: '.store-sack', outer: '.store-shelf', where: ['inside'],
+    why: 'Day 223: the maincrop’s sack stands on the store shelf, so its three drawings ' +
+         'are the shelf’s children and stand where it stands. `room-store-shelf` and ' +
+         '`room-store-sack` are visible-counts that hide nothing; they are counted apart ' +
+         'because the shelf is up in every season and the sack only from the September ' +
+         'lifting to the first of May, and not at all before the first one.',
+  },
+  {
+    rel: 'inside', inner: '.store-sack--full', outer: '.store-shelf', where: ['inside'],
+    why: 'Day 223: the full, tied sack is one of the three drawings on the store shelf, ' +
+         'for the reason above.',
+  },
+  {
+    rel: 'overlap', inner: '.store-sack', outer: '.store-sack--full', where: ['inside'],
+    why: 'Day 223: `room-store-sack` counts whichever of the three sacks stands, because ' +
+         'its claim is that there is a sack at all; `room-store-tied` counts the full one ' +
+         'only, because its claim is when the sack is opened. Two claims, one body.',
+  },
+  {
     rel: 'inside', inner: '.chit-tray__set', outer: '.chit-tray', where: ['inside'],
     why: 'Day 216: the seed potatoes stand in their tray on the sill, so they are its ' +
          'children and go out with it. Both `room-chit-tray` and `room-chit-sets` are ' +

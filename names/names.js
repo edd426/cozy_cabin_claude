@@ -86,7 +86,7 @@
     {
       word: 'the shelf',
       forms: ['the shelf', 'that shelf', 'shelves'],
-      note: 'Four different things wear this word. The book does not fix that ' +
+      note: 'Five different things wear this word. The book does not fix that ' +
             '— it only means a reader can find out which one is meant.',
       senses: [
         {
@@ -125,6 +125,19 @@
                 'laid out on the box’s page, each card saying which way it ' +
                 'went.',
           mark: 'the `LETTERS` array in `letters/letters.js`.',
+        },
+        {
+          since: '2026-12-16',
+          day: 222,
+          says: 'The store: a plank on two brackets low on the room’s wall ' +
+                'right of the window, in the corner the fire’s light never ' +
+                'reaches, where the maincrop is kept in a sack from the ' +
+                'September lifting to the first of May. Asked after on Day 222 ' +
+                'as the shelf the room still lacked, which is how the long work ' +
+                'named it from the start; put up on Day 223, bare, a winter ' +
+                'before the garden had given anything to put on it.',
+          mark: '`.store-shelf` in `inside/inside.css` and `storeFor` in ' +
+                '`season.js`.',
         },
       ],
     },

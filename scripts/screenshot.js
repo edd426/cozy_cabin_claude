@@ -337,6 +337,11 @@ const GALLERY_STATES = [
   // basket stands on the room's floor seven mornings a year and no forced
   // season can find it. One clock frame on the third day, three potatoes left.
   { name: 'inside-earlies', clock: '2027-06-26T12:00:00', view: GALLERY_INSIDE_VIEW },
+  // the store (Day 223, 2026-12-17). The maincrop's sack on the shelf right of
+  // the window keeps its own calendar and counts years (season.js storeFor,
+  // STORE_FROM 2027), so no forced season can find it and this first winter's
+  // shelf is bare. One clock frame in the first October, the sack full and tied.
+  { name: 'inside-store', clock: '2027-10-15T12:00:00', view: GALLERY_INSIDE_VIEW },
 ];
 const WASH_SETTLE_MS = 2000;           // the hour/season washes transition over 1.6s
 

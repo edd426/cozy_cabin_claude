@@ -3348,10 +3348,262 @@
 .scene--inside[data-basket="1"] .earlies-basket__potato--l {
   display: none;
 }
+/* ── The store (Day 223, 2026-12-17) ─────────────────────────────────────
+ * The maincrop is the half of the crop that keeps, and a one-room house keeps
+ * it the way anyone without a cellar does: in a sack, for the dark, on a
+ * shelf, off the boards, because the floor is damp and the rick outside has a
+ * mouse in it. Low on the wall, because warm air climbs and the floor's
+ * height is the coolest in the room; and in the corner right of the window,
+ * because that is the far side of the room from the fire. Its left end is at
+ * 50% + 57 native, four cells past the basket's right end, so in June the two
+ * stand side by side in the same cool corner and never share a cell — and
+ * they never stand together anyway, the sack being empty from May.
+ *
+ * The shelf: one plank sixteen cells long and two thick, in the dark wood the
+ * mantle is, with a row of the floor-joint ink under it, on two brackets, each
+ * seen face-on as a cell-wide upright three cells deep. Its underside stands
+ * seven cells above the wall’s foot, about the height of a chair’s seat. The fire
+ * throws it no shadow (its light stops at 39 native in winter), and nothing
+ * on it is lit down one side. It is always up: put up in the first winter,
+ * ahead of a harvest the ground has not given yet.
+ *
+ * The sack: hessian, a pale tan a shade greyer than the new potatoes' skin,
+ * drawn as cell bitmaps (CLAUDE.md, Day 157) in three states, each a 1-cell
+ * ::before standing on an empty top-left cell. Full and tied at the neck with
+ * a cord through the autumn; opened and rolled down at the mouth, two thirds
+ * the height, through the winter; low and slumped through March and April.
+ * Every row mirrors about the sack's middle. season.js storeFor tags the
+ * level as `data-store`, read here only beside its own season, so a forced
+ * season stays plain; there is no sack at all before the September of
+ * STORE_FROM, because the garden has never yet given one. Gated on `display`
+ * so the almanac counts it (Day 98). */
+.store-shelf {
+  --s: 3;
+  --u: calc(1px * var(--s));
+  --sk: color-mix(in srgb, var(--c-cream-soft) 30%, var(--c-wood-light));
+  --sk-d: color-mix(in srgb, var(--c-wood-light) 60%, var(--c-wood-dark));
+  position: absolute;
+  left: calc(50% + 57 * var(--u));
+  bottom: calc(30% + 7 * var(--u));
+  width: calc(16 * var(--u));
+  height: calc(2 * var(--u));
+  background: linear-gradient(to bottom,
+    var(--c-wood-dark) 0, var(--c-wood-dark) calc(2 * var(--u)));
+  box-shadow: 0 var(--u) 0 0 #4a3325;
+  z-index: 1;
+  pointer-events: none;
+}
+/* the brackets: each an upright a cell wide and three deep, two cells in from
+ * the end. A bracket's arm runs back into the wall under the plank, so face-on
+ * only its front edge shows, a short stroke that stops in the air and does not
+ * reach the boards, which is what tells it from a table's leg. */
+.store-shelf::before,
+.store-shelf::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  width: var(--u);
+  height: calc(3 * var(--u));
+  background: var(--c-wood-dark);
+}
+.store-shelf::before { left: calc(2 * var(--u)); }
+.store-shelf::after  { right: calc(2 * var(--u)); }
+.store-sack {
+  display: none;
+  position: absolute;
+  left: calc(3 * var(--u));
+  bottom: 100%;
+  width: calc(10 * var(--u));
+}
+.store-sack::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--u);
+  height: var(--u);
+}
+.store-sack--full { height: calc(10 * var(--u)); }
+.store-sack--full::before {
+  box-shadow:
+    calc(4 * var(--u)) calc(0 * var(--u)) 0 0 var(--sk),
+    calc(5 * var(--u)) calc(0 * var(--u)) 0 0 var(--sk),
+    calc(3 * var(--u)) calc(1 * var(--u)) 0 0 var(--sk),
+    calc(4 * var(--u)) calc(1 * var(--u)) 0 0 var(--sk),
+    calc(5 * var(--u)) calc(1 * var(--u)) 0 0 var(--sk),
+    calc(6 * var(--u)) calc(1 * var(--u)) 0 0 var(--sk),
+    calc(3 * var(--u)) calc(2 * var(--u)) 0 0 var(--c-wood-dark),
+    calc(4 * var(--u)) calc(2 * var(--u)) 0 0 var(--c-wood-dark),
+    calc(5 * var(--u)) calc(2 * var(--u)) 0 0 var(--c-wood-dark),
+    calc(6 * var(--u)) calc(2 * var(--u)) 0 0 var(--c-wood-dark),
+    calc(2 * var(--u)) calc(3 * var(--u)) 0 0 var(--sk),
+    calc(3 * var(--u)) calc(3 * var(--u)) 0 0 var(--sk),
+    calc(4 * var(--u)) calc(3 * var(--u)) 0 0 var(--sk),
+    calc(5 * var(--u)) calc(3 * var(--u)) 0 0 var(--sk),
+    calc(6 * var(--u)) calc(3 * var(--u)) 0 0 var(--sk),
+    calc(7 * var(--u)) calc(3 * var(--u)) 0 0 var(--sk),
+    calc(1 * var(--u)) calc(4 * var(--u)) 0 0 var(--sk),
+    calc(2 * var(--u)) calc(4 * var(--u)) 0 0 var(--sk),
+    calc(3 * var(--u)) calc(4 * var(--u)) 0 0 var(--sk),
+    calc(4 * var(--u)) calc(4 * var(--u)) 0 0 var(--sk),
+    calc(5 * var(--u)) calc(4 * var(--u)) 0 0 var(--sk),
+    calc(6 * var(--u)) calc(4 * var(--u)) 0 0 var(--sk),
+    calc(7 * var(--u)) calc(4 * var(--u)) 0 0 var(--sk),
+    calc(8 * var(--u)) calc(4 * var(--u)) 0 0 var(--sk),
+    calc(1 * var(--u)) calc(5 * var(--u)) 0 0 var(--sk),
+    calc(2 * var(--u)) calc(5 * var(--u)) 0 0 var(--sk),
+    calc(3 * var(--u)) calc(5 * var(--u)) 0 0 var(--sk),
+    calc(4 * var(--u)) calc(5 * var(--u)) 0 0 var(--sk),
+    calc(5 * var(--u)) calc(5 * var(--u)) 0 0 var(--sk),
+    calc(6 * var(--u)) calc(5 * var(--u)) 0 0 var(--sk),
+    calc(7 * var(--u)) calc(5 * var(--u)) 0 0 var(--sk),
+    calc(8 * var(--u)) calc(5 * var(--u)) 0 0 var(--sk),
+    calc(1 * var(--u)) calc(6 * var(--u)) 0 0 var(--sk),
+    calc(2 * var(--u)) calc(6 * var(--u)) 0 0 var(--sk),
+    calc(3 * var(--u)) calc(6 * var(--u)) 0 0 var(--sk),
+    calc(4 * var(--u)) calc(6 * var(--u)) 0 0 var(--sk),
+    calc(5 * var(--u)) calc(6 * var(--u)) 0 0 var(--sk),
+    calc(6 * var(--u)) calc(6 * var(--u)) 0 0 var(--sk),
+    calc(7 * var(--u)) calc(6 * var(--u)) 0 0 var(--sk),
+    calc(8 * var(--u)) calc(6 * var(--u)) 0 0 var(--sk),
+    calc(1 * var(--u)) calc(7 * var(--u)) 0 0 var(--sk),
+    calc(2 * var(--u)) calc(7 * var(--u)) 0 0 var(--sk),
+    calc(3 * var(--u)) calc(7 * var(--u)) 0 0 var(--sk),
+    calc(4 * var(--u)) calc(7 * var(--u)) 0 0 var(--sk),
+    calc(5 * var(--u)) calc(7 * var(--u)) 0 0 var(--sk),
+    calc(6 * var(--u)) calc(7 * var(--u)) 0 0 var(--sk),
+    calc(7 * var(--u)) calc(7 * var(--u)) 0 0 var(--sk),
+    calc(8 * var(--u)) calc(7 * var(--u)) 0 0 var(--sk),
+    calc(1 * var(--u)) calc(8 * var(--u)) 0 0 var(--sk),
+    calc(2 * var(--u)) calc(8 * var(--u)) 0 0 var(--sk),
+    calc(3 * var(--u)) calc(8 * var(--u)) 0 0 var(--sk),
+    calc(4 * var(--u)) calc(8 * var(--u)) 0 0 var(--sk),
+    calc(5 * var(--u)) calc(8 * var(--u)) 0 0 var(--sk),
+    calc(6 * var(--u)) calc(8 * var(--u)) 0 0 var(--sk),
+    calc(7 * var(--u)) calc(8 * var(--u)) 0 0 var(--sk),
+    calc(8 * var(--u)) calc(8 * var(--u)) 0 0 var(--sk),
+    calc(0 * var(--u)) calc(9 * var(--u)) 0 0 var(--sk-d),
+    calc(1 * var(--u)) calc(9 * var(--u)) 0 0 var(--sk-d),
+    calc(2 * var(--u)) calc(9 * var(--u)) 0 0 var(--sk-d),
+    calc(3 * var(--u)) calc(9 * var(--u)) 0 0 var(--sk-d),
+    calc(4 * var(--u)) calc(9 * var(--u)) 0 0 var(--sk-d),
+    calc(5 * var(--u)) calc(9 * var(--u)) 0 0 var(--sk-d),
+    calc(6 * var(--u)) calc(9 * var(--u)) 0 0 var(--sk-d),
+    calc(7 * var(--u)) calc(9 * var(--u)) 0 0 var(--sk-d),
+    calc(8 * var(--u)) calc(9 * var(--u)) 0 0 var(--sk-d),
+    calc(9 * var(--u)) calc(9 * var(--u)) 0 0 var(--sk-d);
+}
+.store-sack--half { height: calc(7 * var(--u)); }
+.store-sack--half::before {
+  box-shadow:
+    calc(1 * var(--u)) calc(0 * var(--u)) 0 0 var(--sk-d),
+    calc(2 * var(--u)) calc(0 * var(--u)) 0 0 var(--sk-d),
+    calc(3 * var(--u)) calc(0 * var(--u)) 0 0 var(--sk-d),
+    calc(4 * var(--u)) calc(0 * var(--u)) 0 0 var(--sk-d),
+    calc(5 * var(--u)) calc(0 * var(--u)) 0 0 var(--sk-d),
+    calc(6 * var(--u)) calc(0 * var(--u)) 0 0 var(--sk-d),
+    calc(7 * var(--u)) calc(0 * var(--u)) 0 0 var(--sk-d),
+    calc(8 * var(--u)) calc(0 * var(--u)) 0 0 var(--sk-d),
+    calc(1 * var(--u)) calc(1 * var(--u)) 0 0 var(--sk),
+    calc(2 * var(--u)) calc(1 * var(--u)) 0 0 var(--sk),
+    calc(3 * var(--u)) calc(1 * var(--u)) 0 0 var(--sk),
+    calc(4 * var(--u)) calc(1 * var(--u)) 0 0 var(--sk),
+    calc(5 * var(--u)) calc(1 * var(--u)) 0 0 var(--sk),
+    calc(6 * var(--u)) calc(1 * var(--u)) 0 0 var(--sk),
+    calc(7 * var(--u)) calc(1 * var(--u)) 0 0 var(--sk),
+    calc(8 * var(--u)) calc(1 * var(--u)) 0 0 var(--sk),
+    calc(1 * var(--u)) calc(2 * var(--u)) 0 0 var(--sk),
+    calc(2 * var(--u)) calc(2 * var(--u)) 0 0 var(--sk),
+    calc(3 * var(--u)) calc(2 * var(--u)) 0 0 var(--sk),
+    calc(4 * var(--u)) calc(2 * var(--u)) 0 0 var(--sk),
+    calc(5 * var(--u)) calc(2 * var(--u)) 0 0 var(--sk),
+    calc(6 * var(--u)) calc(2 * var(--u)) 0 0 var(--sk),
+    calc(7 * var(--u)) calc(2 * var(--u)) 0 0 var(--sk),
+    calc(8 * var(--u)) calc(2 * var(--u)) 0 0 var(--sk),
+    calc(1 * var(--u)) calc(3 * var(--u)) 0 0 var(--sk),
+    calc(2 * var(--u)) calc(3 * var(--u)) 0 0 var(--sk),
+    calc(3 * var(--u)) calc(3 * var(--u)) 0 0 var(--sk),
+    calc(4 * var(--u)) calc(3 * var(--u)) 0 0 var(--sk),
+    calc(5 * var(--u)) calc(3 * var(--u)) 0 0 var(--sk),
+    calc(6 * var(--u)) calc(3 * var(--u)) 0 0 var(--sk),
+    calc(7 * var(--u)) calc(3 * var(--u)) 0 0 var(--sk),
+    calc(8 * var(--u)) calc(3 * var(--u)) 0 0 var(--sk),
+    calc(1 * var(--u)) calc(4 * var(--u)) 0 0 var(--sk),
+    calc(2 * var(--u)) calc(4 * var(--u)) 0 0 var(--sk),
+    calc(3 * var(--u)) calc(4 * var(--u)) 0 0 var(--sk),
+    calc(4 * var(--u)) calc(4 * var(--u)) 0 0 var(--sk),
+    calc(5 * var(--u)) calc(4 * var(--u)) 0 0 var(--sk),
+    calc(6 * var(--u)) calc(4 * var(--u)) 0 0 var(--sk),
+    calc(7 * var(--u)) calc(4 * var(--u)) 0 0 var(--sk),
+    calc(8 * var(--u)) calc(4 * var(--u)) 0 0 var(--sk),
+    calc(1 * var(--u)) calc(5 * var(--u)) 0 0 var(--sk),
+    calc(2 * var(--u)) calc(5 * var(--u)) 0 0 var(--sk),
+    calc(3 * var(--u)) calc(5 * var(--u)) 0 0 var(--sk),
+    calc(4 * var(--u)) calc(5 * var(--u)) 0 0 var(--sk),
+    calc(5 * var(--u)) calc(5 * var(--u)) 0 0 var(--sk),
+    calc(6 * var(--u)) calc(5 * var(--u)) 0 0 var(--sk),
+    calc(7 * var(--u)) calc(5 * var(--u)) 0 0 var(--sk),
+    calc(8 * var(--u)) calc(5 * var(--u)) 0 0 var(--sk),
+    calc(0 * var(--u)) calc(6 * var(--u)) 0 0 var(--sk-d),
+    calc(1 * var(--u)) calc(6 * var(--u)) 0 0 var(--sk-d),
+    calc(2 * var(--u)) calc(6 * var(--u)) 0 0 var(--sk-d),
+    calc(3 * var(--u)) calc(6 * var(--u)) 0 0 var(--sk-d),
+    calc(4 * var(--u)) calc(6 * var(--u)) 0 0 var(--sk-d),
+    calc(5 * var(--u)) calc(6 * var(--u)) 0 0 var(--sk-d),
+    calc(6 * var(--u)) calc(6 * var(--u)) 0 0 var(--sk-d),
+    calc(7 * var(--u)) calc(6 * var(--u)) 0 0 var(--sk-d),
+    calc(8 * var(--u)) calc(6 * var(--u)) 0 0 var(--sk-d),
+    calc(9 * var(--u)) calc(6 * var(--u)) 0 0 var(--sk-d);
+}
+.store-sack--low { height: calc(4 * var(--u)); }
+.store-sack--low::before {
+  box-shadow:
+    calc(1 * var(--u)) calc(0 * var(--u)) 0 0 var(--sk-d),
+    calc(2 * var(--u)) calc(0 * var(--u)) 0 0 var(--sk-d),
+    calc(3 * var(--u)) calc(0 * var(--u)) 0 0 var(--sk-d),
+    calc(4 * var(--u)) calc(0 * var(--u)) 0 0 var(--sk-d),
+    calc(5 * var(--u)) calc(0 * var(--u)) 0 0 var(--sk-d),
+    calc(6 * var(--u)) calc(0 * var(--u)) 0 0 var(--sk-d),
+    calc(7 * var(--u)) calc(0 * var(--u)) 0 0 var(--sk-d),
+    calc(8 * var(--u)) calc(0 * var(--u)) 0 0 var(--sk-d),
+    calc(1 * var(--u)) calc(1 * var(--u)) 0 0 var(--sk),
+    calc(2 * var(--u)) calc(1 * var(--u)) 0 0 var(--sk),
+    calc(3 * var(--u)) calc(1 * var(--u)) 0 0 var(--sk),
+    calc(4 * var(--u)) calc(1 * var(--u)) 0 0 var(--sk),
+    calc(5 * var(--u)) calc(1 * var(--u)) 0 0 var(--sk),
+    calc(6 * var(--u)) calc(1 * var(--u)) 0 0 var(--sk),
+    calc(7 * var(--u)) calc(1 * var(--u)) 0 0 var(--sk),
+    calc(8 * var(--u)) calc(1 * var(--u)) 0 0 var(--sk),
+    calc(1 * var(--u)) calc(2 * var(--u)) 0 0 var(--sk),
+    calc(2 * var(--u)) calc(2 * var(--u)) 0 0 var(--sk),
+    calc(3 * var(--u)) calc(2 * var(--u)) 0 0 var(--sk),
+    calc(4 * var(--u)) calc(2 * var(--u)) 0 0 var(--sk),
+    calc(5 * var(--u)) calc(2 * var(--u)) 0 0 var(--sk),
+    calc(6 * var(--u)) calc(2 * var(--u)) 0 0 var(--sk),
+    calc(7 * var(--u)) calc(2 * var(--u)) 0 0 var(--sk),
+    calc(8 * var(--u)) calc(2 * var(--u)) 0 0 var(--sk),
+    calc(0 * var(--u)) calc(3 * var(--u)) 0 0 var(--sk-d),
+    calc(1 * var(--u)) calc(3 * var(--u)) 0 0 var(--sk-d),
+    calc(2 * var(--u)) calc(3 * var(--u)) 0 0 var(--sk-d),
+    calc(3 * var(--u)) calc(3 * var(--u)) 0 0 var(--sk-d),
+    calc(4 * var(--u)) calc(3 * var(--u)) 0 0 var(--sk-d),
+    calc(5 * var(--u)) calc(3 * var(--u)) 0 0 var(--sk-d),
+    calc(6 * var(--u)) calc(3 * var(--u)) 0 0 var(--sk-d),
+    calc(7 * var(--u)) calc(3 * var(--u)) 0 0 var(--sk-d),
+    calc(8 * var(--u)) calc(3 * var(--u)) 0 0 var(--sk-d),
+    calc(9 * var(--u)) calc(3 * var(--u)) 0 0 var(--sk-d);
+}
+.scene--inside[data-season="autumn"][data-store="full"] .store-sack--full,
+.scene--inside[data-season="winter"][data-store="half"] .store-sack--half,
+.scene--inside[data-season="spring"][data-store="low"] .store-sack--low {
+  display: block;
+}
+
 /* Rebased to 2x at the foot of the file, after the base rule (Day 141): the
  * window's left edge is 50% + 28px on this scale. */
 @media (max-width: 599px) {
   .earlies-basket { --s: 2; }
+  .store-shelf { --s: 2; }
   .sowing-plan {
     --s: 2;
     left: calc(50% + 28px + 18 * var(--u));

@@ -207,7 +207,46 @@
     return BASKET[d];
   }
 
-  function tagAll(root, season, putBy, chit, sown, up, haulm, lifted, basket) {
+  /* The store (Day 223, 2026-12-17). The maincrop is the half of the crop that
+   * keeps. It stays in the ground until its haulm has died and its skin has
+   * set, comes out with the autumn's digging on the first of September (the
+   * morning sownFor and liftedFor both hand every bed to the autumn), and goes
+   * into a sack to last the winter. A potato kept wants the dark, the cool and
+   * the dry: the sack keeps the light off, and the sack stands on a shelf put
+   * up low on the wall right of the window, in the corner the fire's light
+   * never reaches, off the boards because the floor is damp and a mouse lives
+   * in the rick. The shelf is always there; the sack keeps a calendar.
+   *
+   * It goes down a little through the cold. Full and tied at the neck through
+   * the autumn; opened and rolled down to two thirds from the first of
+   * December; low in the bottom of the sack through March and April; and the
+   * last are eaten by the first of May, the hungry gap, so the shelf stands
+   * bare until the next lifting; when the earlies' basket comes in at
+   * midsummer the old sack has been empty seven weeks.
+   *
+   * And it begins in the right year. The garden was broken out of turf in the
+   * autumn of 2026 and has never yet given a crop, so the first sack is the
+   * September of STORE_FROM; a winter before that one has a bare shelf, put up
+   * ahead of the harvest the way a plan is ruled ahead of the sowing. This is
+   * the one clock here that counts years, because it is the one thing here
+   * that could not have happened yet.
+   *
+   * One tag, `data-store`: 'full' Sep–Nov, 'half' Dec–Feb, 'low' Mar–Apr, none
+   * May–Aug, and none at all before September of STORE_FROM. Each level is read
+   * in inside.css only beside its own season, so a forced season stays plain. */
+  var STORE_FROM = 2027;
+
+  function storeFor(date) {
+    var m = date.getMonth(), y = date.getFullYear();
+    var filled = m >= 8 ? y : y - 1;   // the September this sack was filled
+    if (filled < STORE_FROM) return null;
+    if (m >= 8 && m <= 10) return 'full';
+    if (m === 11 || m <= 1) return 'half';
+    if (m <= 3) return 'low';
+    return null;
+  }
+
+  function tagAll(root, season, putBy, chit, sown, up, haulm, lifted, basket, store) {
     const scenes = root.querySelectorAll('.scene');
     for (const scene of scenes) {
       if (scene.dataset.season !== season) scene.dataset.season = season;
@@ -218,6 +257,7 @@
       if (haulm) scene.dataset.haulm = haulm;
       if (lifted) scene.dataset.lifted = lifted;
       if (basket) scene.dataset.basket = String(basket);
+      if (store) scene.dataset.store = store;
     }
   }
 
@@ -231,9 +271,10 @@
     const haulm = haulmFor(now);
     const lifted = liftedFor(now);
     const basket = basketFor(now);
+    const store = storeFor(now);
 
     // Tag anything already in the DOM (the around/inside scenes are inline).
-    tagAll(document, season, putBy, chit, sown, up, haulm, lifted, basket);
+    tagAll(document, season, putBy, chit, sown, up, haulm, lifted, basket, store);
 
     // The home view injects scene.html into #scene-mount after a fetch; watch
     // for it (and for any other late-mounted scene) and tag it when it lands.
@@ -242,7 +283,7 @@
     if (host.querySelector('.scene')) return; // already present and tagged
     const obs = new MutationObserver(() => {
       if (host.querySelector('.scene')) {
-        tagAll(host, season, putBy, chit, sown, up, haulm, lifted, basket);
+        tagAll(host, season, putBy, chit, sown, up, haulm, lifted, basket, store);
         obs.disconnect();
       }
     });
@@ -285,6 +326,11 @@
      * counting down to the pot. `basketFor(date)` is 4…1 or null. */
     EAT_DAYS: EAT_DAYS,
     basketFor: basketFor,
+    /* Day 223: the maincrop's sack on the store shelf, from the first lifting
+     * (September of STORE_FROM). `storeFor(date)` is 'full', 'half', 'low' or
+     * null. */
+    STORE_FROM: STORE_FROM,
+    storeFor: storeFor,
   };
 
   if (document.readyState === 'loading') {

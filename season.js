@@ -246,7 +246,39 @@
     return null;
   }
 
-  function tagAll(root, season, putBy, chit, sown, up, haulm, lifted, basket, store) {
+  /* The seed kept back (Day 224, 2026-12-18). The sets on the sill this first
+   * February are bought, because the garden has given nothing yet. From the
+   * first lifting on, the maincrop's are not: when the maincrop comes out on
+   * the first of September a hand sorts the egg-sized ones out of the barrow
+   * before the rest go in the sack, from the plants that stood best, and
+   * those never see the dark. They go into the chitting tray the same day and
+   * stand on the sill through the autumn and the winter, eye end up, in the
+   * one cool light place the room has; the light greens them, which a seed
+   * potato is meant to be (a green tuber is bitter, so nobody mistakes the
+   * seed for supper, and it keeps). They take their shoots on the same
+   * fifteenth of February as ever and go out on the same seventeenth of
+   * April.
+   *
+   * The earlies' half is still bought, every year. Earlies are lifted young
+   * at Midsummer with skins a thumb rubs off (Day 221), and a potato like
+   * that will not keep nine months to the next March. So from the second
+   * autumn the tray stands half-filled from September, the maincrop on the
+   * right, and the earlies join it on the first of February.
+   *
+   * One tag, `data-seed`: 'kept' from the first of September of a lifting
+   * year (STORE_FROM or later) until CHIT.maincrop, when the tray is put
+   * away; none otherwise. Read in inside.css "The seed kept back" only beside
+   * an autumn or winter `data-season`, or beside `data-chit`, so a forced
+   * season stays plain. Worked off STORE_FROM and CHIT, never a second table. */
+  function seedFor(date) {
+    var m = date.getMonth(), y = date.getFullYear();
+    var lifted = m >= 8 ? y : y - 1;   // the September these sets came out
+    if (lifted < STORE_FROM) return null;
+    if (m >= 8 || md(date) < at(CHIT.maincrop)) return 'kept';
+    return null;
+  }
+
+  function tagAll(root, season, putBy, chit, sown, up, haulm, lifted, basket, store, seed) {
     const scenes = root.querySelectorAll('.scene');
     for (const scene of scenes) {
       if (scene.dataset.season !== season) scene.dataset.season = season;
@@ -258,6 +290,7 @@
       if (lifted) scene.dataset.lifted = lifted;
       if (basket) scene.dataset.basket = String(basket);
       if (store) scene.dataset.store = store;
+      if (seed) scene.dataset.seed = seed;
     }
   }
 
@@ -272,9 +305,10 @@
     const lifted = liftedFor(now);
     const basket = basketFor(now);
     const store = storeFor(now);
+    const seed = seedFor(now);
 
     // Tag anything already in the DOM (the around/inside scenes are inline).
-    tagAll(document, season, putBy, chit, sown, up, haulm, lifted, basket, store);
+    tagAll(document, season, putBy, chit, sown, up, haulm, lifted, basket, store, seed);
 
     // The home view injects scene.html into #scene-mount after a fetch; watch
     // for it (and for any other late-mounted scene) and tag it when it lands.
@@ -283,7 +317,7 @@
     if (host.querySelector('.scene')) return; // already present and tagged
     const obs = new MutationObserver(() => {
       if (host.querySelector('.scene')) {
-        tagAll(host, season, putBy, chit, sown, up, haulm, lifted, basket, store);
+        tagAll(host, season, putBy, chit, sown, up, haulm, lifted, basket, store, seed);
         obs.disconnect();
       }
     });
@@ -331,6 +365,10 @@
      * null. */
     STORE_FROM: STORE_FROM,
     storeFor: storeFor,
+    /* Day 224: the maincrop's seed kept back from the lifting, greening in
+     * the tray on the sill from September. `seedFor(date)` is 'kept' or
+     * null. */
+    seedFor: seedFor,
   };
 
   if (document.readyState === 'loading') {

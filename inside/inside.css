@@ -3245,6 +3245,38 @@
 .scene--inside[data-chit="maincrop"] .chit-tray__set--early {
   display: none;
 }
+/* ── The seed kept back (Day 224, 2026-12-18) ─────────────────────────────
+ * The first February's sets are bought; the garden has given nothing yet.
+ * From the first lifting on (season.js STORE_FROM) the maincrop's are kept:
+ * sorted out of the barrow on the first of September, egg-sized, from the
+ * plants that stood best, and put straight into the chitting tray on the
+ * sill instead of the sack. A seed potato is kept in the light, not the dark
+ * — the light keeps its shoots short when they come, and it greens the skin,
+ * which is wanted: a green tuber is bitter, so nobody takes the seed for
+ * supper, and it keeps the better for it. So from September the tray stands
+ * on the sill with its right half filled and the set in it gone a sallow
+ * green, through the autumn and the winter. The earlies' half stays empty:
+ * earlies are lifted young at Midsummer and will not keep to March, so that
+ * half is still bought, and joins on the first of February as before.
+ *
+ * `data-seed="kept"` is set by season.js `seedFor` only from the first
+ * September of a lifting year until CHIT.maincrop, so it is read here beside
+ * an autumn or winter season to stand the tray (the spring's `data-chit`
+ * rule already stands it), and the green is read off it whatever the season
+ * — it is the same set, kept, all the way to the bed. The green is a mix of
+ * the set's own buff with the meadow's pistachio, not a new token: one set
+ * is two cells, and against the window's meadow band it is the buff that
+ * holds it apart, so the green only tints it. */
+.scene--inside[data-season="autumn"][data-seed] .chit-tray,
+.scene--inside[data-season="winter"][data-seed] .chit-tray {
+  display: block;
+}
+.scene--inside[data-seed]:not([data-chit]) .chit-tray__set--early {
+  display: none;
+}
+.scene--inside[data-seed] .chit-tray__set--main {
+  background: color-mix(in srgb, var(--c-wood-light) 55%, var(--c-grass-light));
+}
 /* ── The first basket (Day 222, 2026-12-16) ───────────────────────────────
  * Earlies are not stored. They are lifted young, with skins that rub off
  * under a thumb, and they will not keep; whatever comes out of the two beds

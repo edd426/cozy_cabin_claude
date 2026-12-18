@@ -341,6 +341,8 @@ const GALLERY_STATES = [
   // the window keeps its own calendar and counts years (season.js storeFor,
   // STORE_FROM 2027), so no forced season can find it and this first winter's
   // shelf is bare. One clock frame in the first October, the sack full and tied.
+  // Since Day 224 the same frame also keeps the seed kept back (season.js
+  // seedFor): the maincrop's set alone and greened in the tray on the sill.
   { name: 'inside-store', clock: '2027-10-15T12:00:00', view: GALLERY_INSIDE_VIEW },
 ];
 const WASH_SETTLE_MS = 2000;           // the hour/season washes transition over 1.6s

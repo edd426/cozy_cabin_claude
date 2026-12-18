@@ -159,6 +159,7 @@
         'the four beds behind the house dug rough and left in clods, the way a plot is left in the back end of the year, so the frost can get into them',
         'a robin on the second fence post on the left from the garden, facing the dug beds — turned ground is where a robin comes, and in the back end of the year he keeps a garden to himself. He cocks his tail and now and then turns round on the post. He never sings unasked, since nothing here sounds on its own; a hand near him is someone come into his garden, and gets one phrase, ten notes at dawn and dusk and four through the day, his beak lifted and his throat swelling on each. By day only: at night he roosts in the small tree, the nearest thick cover to his post, and the post is bare. Nobody sees him there. Shake that crown after dark, from the bench, the door or the garden itself, and he gives his alarm from inside the leaves, three dry tics, and settles; a robin woken on his roost does not fly',
         'indoors, from the first of September, the maincrop dug with the autumn’s digging and kept: a hessian sack of it, full and tied at the neck, on a shelf on two brackets low on the wall right of the window, in the corner the fire’s light never reaches — dark in the sack, cool low down, off the damp boards and out of a mouse’s way. The shelf went up in the first winter, ahead of the harvest; the first sack is the September after, because before that the garden had never given one',
+        'and not all of the maincrop goes in the sack: the egg-sized ones off the plants that stood best are sorted out of the barrow the same morning and kept back for seed, in the chitting tray on the window’s sill, the right half of it, where the light greens them and keeps them — a green potato is bitter, so nobody takes the seed for supper. The left half stands empty, because the earlies are lifted young at midsummer and will not keep to March, so their sets are still bought. In the first autumn, before the garden had given anything, the sill has only its glass',
         'and in its last week, from the twenty-fourth of November, the yard put by ahead of the frost: the butt let down and its pipe swung off the rim, and the spade out of the near bed and hung on its peg by the door. A hand does those before the cold comes, not on the morning it does, so they keep a date of their own rather than the winter’s; the rime itself waits for the first of December, since a first hard frost comes in one night',
       ],
     },
@@ -181,7 +182,7 @@
         'the frost in those beds: half of each ridge slumped, what stands of it rimed pale along the top, and every dark lump of clod opened by the ice — the frost doing the digging the spade has gone in from',
         'the robin still on his post by day, through the frost as through the autumn, on a cap gone white under his feet',
         'indoors, a sheet tacked to the wall right of the window from the first of December: the four beds behind the house drawn from overhead and ruled two rows to a bed in pencil. Out in the garden the frost is doing the digging and a hand would only be in its way, so the winter’s garden work is done by the fire. And the rows are named, all of them the one thing: potatoes, the first crop on any ground broken out of grass, because earthing them up and lifting them turns it twice more and smothers what the turf left. Each row carries its sets inked in at the two ends with the pencil between, the earlies in the pair by the wall and the maincrop in the far pair; at that size the two kinds cannot be told apart on the sheet',
-        'and from the first of February, on the window’s sill beside the glass, a shallow tray of seed potatoes stood eye end up for the light, the earlies at the left and the maincrop at the right, each with a short dark shoot from the fifteenth — sprouted in the light, a chit comes stubby and dark and does not snap when it goes in',
+        'and from the first of February, on the window’s sill beside the glass, a shallow tray of seed potatoes stood eye end up for the light, the earlies at the left and the maincrop at the right, each with a short dark shoot from the fifteenth — sprouted in the light, a chit comes stubby and dark and does not snap when it goes in. The first February all of them are bought; from the second, the maincrop’s half has stood there since the September lifting, kept back from the sack and gone a sallow green, and only the earlies are bought to join it',
         'and the sack on the store shelf opened from the first of December, its mouth rolled down and its height gone to two thirds, a meal at a time — in the first winter, before the garden had given anything, a bare shelf',
         'and the same frost on everything else it reaches: rime stippled over the grass on every face, thickest to the eye on the far meadow where the blades are seen edge-on, and the lip of every shingle course on the roof gone pale, from the bench, the door and the garden alike, and indoors on the band of meadow the window shows under its crossbar, the same grass seen through glass; and along the top of everything wooden that stands out in it — the cap of every fence post, the upper edge of every rail and the gate’s, and the crest of the bench’s back, and from the door the top of its seat as well, open to the sky south of the back, which the front sees only past the back’s ends; the bench is not carried in: a plank on two legs takes no harm a spring will not dry out of it, and the house has one room and no shed; and the bark along the top of the stack of wood, crown and shoulders of every log nothing lies on, from the bench and from the door, thickest in the gap the spent log left. How hard it lies is the hour’s — see the hour, below',
       ],
@@ -1609,6 +1610,25 @@
       },
       expect: { 'the first of February': 2, 'the eve of the earlies': 2, 'the earlies out': 1, 'the eve of the maincrop': 1, 'the maincrop out': 0 },
       guards: '“leaving the maincrop alone in the tray”: both sets in the near row until the seventeenth of March, one from then, none from the seventeenth of April. It counts sets, not which one is left, so the earlies staying behind in place of the maincrop would read green',
+    },
+    /* Day 224. The maincrop's seed kept back from the lifting (season.js
+     * seedFor, off STORE_FROM and CHIT), so this is asked on frozen dates
+     * across two years: the first, when every set is bought, and the second,
+     * when the maincrop's half has stood on the sill since September. */
+    {
+      probe: 'room-chit-sets',
+      on: {
+        'this first autumn': '2026-10-15T12:00',
+        'this first winter': '2026-12-18T12:00',
+        'the eve of the first lifting': '2027-08-31T12:00',
+        'the first lifting': '2027-09-01T12:00',
+        'the turn of the year': '2028-01-01T12:00',
+        'the first of February after': '2028-02-01T12:00',
+        'the earlies out after': '2028-03-17T12:00',
+        'the maincrop out after': '2028-04-17T12:00',
+      },
+      expect: { 'this first autumn': 0, 'this first winter': 0, 'the eve of the first lifting': 0, 'the first lifting': 1, 'the turn of the year': 1, 'the first of February after': 2, 'the earlies out after': 1, 'the maincrop out after': 0 },
+      guards: '“kept back for seed, in the chitting tray on the window’s sill, the right half of it” and “only the earlies are bought to join it”: no set on the sill before the first lifting, one from the first of September of the year the garden first gives, two once the bought earlies join on the first of February, and back to the old dates from there. It counts sets, not which one or what colour, so the kept set standing on the left, or staying buff, would read green; those rest on inside.css “The seed kept back” and the kept inside-store frame',
     },
     /* Day 222. The basket keeps the lifting's own day plus a week (season.js
      * basketFor, off liftedFor's sum), so it is asked on frozen dates too. */

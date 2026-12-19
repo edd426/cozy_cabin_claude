@@ -659,6 +659,12 @@ version. (Consolidated 2026-09-28, Day 143, from sixty-nine dated entries and
   pair's three children are hidden — nothing new drawn. Any later bed
   clock must allow for the far pair being bare from Midsummer Day. Kept by
   the `back-lifted` clock frame (15 Jul). *(Day 221)*
+  From the second summer the far pair take leeks as `data-leeks`
+  (`leeksFor`: FOLLOW_FROM = STORE_FROM + 1; the lift day + `DIB_AFTER` = 7,
+  so 1 Jul; then the season's months: `young`, `grown` 1 Oct, `pulling` Dec,
+  `last` Feb, none from 1 Mar). A `.bed-leeks` child on the FAR beds only;
+  its winter tips read `--leek-tip`, rimed off `--rime-k`. Held by
+  `garden-leeks`, kept by the `back-leeks` clock frame (2028-11-15). *(Day 225)*
 - **`lean-sweep` reads a sideways gradient by its syntax, not its stops.**
   Any `90deg` / `to right` gradient on a body counts as a lean however
   evenly it is stopped (a symmetric two-end gradient on the bench seat went

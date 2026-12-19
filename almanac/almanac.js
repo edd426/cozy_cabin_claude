@@ -139,6 +139,7 @@
         'the four beds behind the house still ridged in their potato rows as the spring set them, a peg at each row’s end, the spade standing among them a cell deeper in the tilth than it stood among the clods — the first leaves up along every ridge since the spring, a small dark tuft at each station, and from the fifth of May by the wall and the fifth of June nearer the gate grown into the haulm, a low bank of leaf along each ridge, one mound to a station and the mounds touching — until the twenty-fourth of June, Midsummer Day, when the earlies by the wall are lifted, a fork under every plant and the whole bed turned to find them, so from then the two beds by the wall lie dug rough in clods as the autumn will leave all four, ridges, pegs and leaf gone with the crop, and only the maincrop’s pair nearer the gate stand in leaf to the end of the summer',
         'and indoors from that same morning a basket of the earlies on the boards against the wall right of the window, the coolest corner of the room and out past the fire’s light, because earlies are not stored: they go to the pot inside the week, and the heap above the rim goes down a meal or two a day, four, then three, then two, then one, until on the first of July the basket is empty and put away',
         'and in the same cool corner, a hand higher, the store shelf standing bare: the old crop eaten by the first of May, and the new maincrop still in the ground under its leaf',
+        'from the second summer, a week after the lifting, leeks dibbed into the two beds by the wall: two lines to a bed, a young leek dropped pencil-thick into each hole and the hole watered and never filled, so the shank grows long and white in the dark of it. In the first summer those beds stand empty from Midsummer; that is the year the ground is being broken',
       ],
     },
     autumn: {
@@ -157,6 +158,7 @@
         'the sprig in the mantle jar gone the same amber as the crowns outside; and after sundown no sparks and no stars — the autumn dark keeps no light of its own, only the leaves still coming down in it',
         'the skein of five crossing west high over the clearing — geese on passage, going over to wherever they winter. At every hour, the dark included: a skein on its road does not put down for the night',
         'the four beds behind the house dug rough and left in clods, the way a plot is left in the back end of the year, so the frost can get into them',
+        'and from the second year, the two beds by the wall not dug at all but standing in leeks, put in behind the earlies at midsummer and grown by the first of October: a pale shank and a fan of blue-green leaf over it at each station, the same either side',
         'a robin on the second fence post on the left from the garden, facing the dug beds — turned ground is where a robin comes, and in the back end of the year he keeps a garden to himself. He cocks his tail and now and then turns round on the post. He never sings unasked, since nothing here sounds on its own; a hand near him is someone come into his garden, and gets one phrase, ten notes at dawn and dusk and four through the day, his beak lifted and his throat swelling on each. By day only: at night he roosts in the small tree, the nearest thick cover to his post, and the post is bare. Nobody sees him there. Shake that crown after dark, from the bench, the door or the garden itself, and he gives his alarm from inside the leaves, three dry tics, and settles; a robin woken on his roost does not fly',
         'indoors, from the first of September, the maincrop dug with the autumn’s digging and kept: a hessian sack of it, full and tied at the neck, on a shelf on two brackets low on the wall right of the window, in the corner the fire’s light never reaches — dark in the sack, cool low down, off the damp boards and out of a mouse’s way. The shelf went up in the first winter, ahead of the harvest; the first sack is the September after, because before that the garden had never given one',
         'and not all of the maincrop goes in the sack: the egg-sized ones off the plants that stood best are sorted out of the barrow the same morning and kept back for seed, in the chitting tray on the window’s sill, the right half of it, where the light greens them and keeps them — a green potato is bitter, so nobody takes the seed for supper. The left half stands empty, because the earlies are lifted young at midsummer and will not keep to March, so their sets are still bought. In the first autumn, before the garden had given anything, the sill has only its glass',
@@ -180,6 +182,7 @@
         'the water butt let down for the frosts and its downpipe’s foot swung off the rim, so the winter’s rain runs out past the cask onto the grass — past the left corner from the bench, past the right from the garden. The spring swings it back',
         'the spade out of the near bed, cleaned and hung on a peg on the door side’s wall under the east eave, between the corner and the boots — a tool left in wet ground through the frosts rusts at the blade. The spring takes it back to the bed',
         'the frost in those beds: half of each ridge slumped, what stands of it rimed pale along the top, and every dark lump of clod opened by the ice — the frost doing the digging the spade has gone in from',
+        'and from the second winter, the leeks standing in the frost in the two beds by the wall, their leaf tips rimed the way a rail’s top is, and pulled as they are wanted from the end of each row a hand can reach off the path: two left in each row from December, one in February at the row’s outer end, and the last gone before the first of March, when the spade goes back in for the earlies',
         'the robin still on his post by day, through the frost as through the autumn, on a cap gone white under his feet',
         'indoors, a sheet tacked to the wall right of the window from the first of December: the four beds behind the house drawn from overhead and ruled two rows to a bed in pencil. Out in the garden the frost is doing the digging and a hand would only be in its way, so the winter’s garden work is done by the fire. And the rows are named, all of them the one thing: potatoes, the first crop on any ground broken out of grass, because earthing them up and lifting them turns it twice more and smothers what the turf left. Each row carries its sets inked in at the two ends with the pencil between, the earlies in the pair by the wall and the maincrop in the far pair; at that size the two kinds cannot be told apart on the sheet',
         'and from the first of February, on the window’s sill beside the glass, a shallow tray of seed potatoes stood eye end up for the light, the earlies at the left and the maincrop at the right, each with a short dark shoot from the fifteenth — sprouted in the light, a chit comes stubby and dark and does not snap when it goes in. The first February all of them are bought; from the second, the maincrop’s half has stood there since the September lifting, kept back from the sack and gone a sallow green, and only the earlies are bought to join it',
@@ -1157,6 +1160,11 @@
       view: 'back', kind: 'visible-count', selector: '.bed-haulm',
       reads: 'how many of the garden’s four beds have their potato rows grown into a bank of leaf',
     },
+    /* Day 225. Leeks in the far pair behind the earlies, from the second summer. */
+    'garden-leeks': {
+      view: 'back', kind: 'visible-count', selector: '.bed-leeks',
+      reads: 'how many of the garden’s four beds have leeks standing in them',
+    },
     'door-rime': {
       view: 'around', kind: 'visible-count', selector: '.rime',
       reads: 'how many of the door side’s surfaces carry rime — the grass and the roof',
@@ -1740,6 +1748,25 @@
       },
       expect: { 'the earlies’ leaves': 0, 'the eve of the earlies’ haulm': 0, 'the earlies’ haulm': 2, 'the maincrop’s leaves': 2, 'the eve of the maincrop’s haulm': 2, 'the maincrop’s haulm': 4, 'the eve of the lifting': 4, 'the earlies lifted': 2, 'the last of August': 2, 'the first of September': 0, 'midwinter': 0 },
       guards: '“about four weeks after the first leaves … a low bank of leaf along each ridge”: the two beds by the wall in haulm from the fifth of May and all four from the fifth of June; “the earlies by the wall are lifted” on the twenty-fourth of June, so two again from Midsummer Day, and none once the autumn digs the rest over. It counts beds, not mounds, so a plant missing from a row would read green; that rests on four box-shadow lists in back.css “The haulm” and the kept back-haulm frame',
+    },
+    /* Day 225. Leeks dibbed into the far pair a week after the earlies are
+     * lifted, from the second summer only (season.js leeksFor, FOLLOW_FROM),
+     * and pulled through the winter: asked on frozen dates across two years. */
+    {
+      probe: 'garden-leeks',
+      on: {
+        'the first lifting': '2027-07-15T12:00',
+        'the first winter': '2027-12-21T12:00',
+        'the second lifting': '2028-06-30T12:00',
+        'the dibbing': '2028-07-01T12:00',
+        'the leeks grown': '2028-11-15T12:00',
+        'the pulling': '2028-12-21T12:00',
+        'the last leek': '2029-02-28T12:00',
+        'the first of March': '2029-03-01T12:00',
+        'the earlies’ haulm': '2029-05-05T12:00',
+      },
+      expect: { 'the first lifting': 0, 'the first winter': 0, 'the second lifting': 0, 'the dibbing': 2, 'the leeks grown': 2, 'the pulling': 2, 'the last leek': 2, 'the first of March': 0, 'the earlies’ haulm': 0 },
+      guards: '“from the second summer, a week after the lifting, leeks dibbed into the two beds by the wall” and “the last gone before the first of March, when the spade goes back in for the earlies”: no leeks behind the first year’s earlies, which leave those beds empty, both far beds in leeks from the first of July of the second, through the autumn and the winter, and none from the first of March. It counts beds, not leeks, so the pulling (two to a row, then one, from the end nearest the path) would read green with every leek still standing; that rests on back.css “What follows the earlies” and the kept back-leeks frame',
     },
     {
       probe: 'room-sowing-sets', axis: 'season', at: { tod: 'day' },

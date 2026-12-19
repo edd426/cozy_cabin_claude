@@ -332,6 +332,10 @@ const GALLERY_STATES = [
   // is the last day all four stand in haulm, and the lifting gets its own.
   { name: 'back-haulm', clock: '2027-06-21T12:00:00', view: GALLERY_BACK_VIEW },  // Day 220: all four rows in haulm
   { name: 'back-lifted', clock: '2027-07-15T12:00:00', view: GALLERY_BACK_VIEW }, // Day 221: the earlies lifted, the far pair dug rough
+  // what follows the earlies (Day 225): leeks in the far pair from the second
+  // summer (season.js leeksFor), grown by the first of October and standing
+  // full until the pulling begins in December; dated, so no forced season finds them.
+  { name: 'back-leeks', clock: '2028-11-15T12:00:00', view: GALLERY_BACK_VIEW },
   // the first basket (Day 222, 2026-12-16). The earlies come indoors on the
   // lifting day and are eaten inside the week (season.js basketFor), so the
   // basket stands on the room's floor seven mornings a year and no forced

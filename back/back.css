@@ -5972,6 +5972,287 @@
     calc(21 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-grass-shadow);
 }
 
+/* ── What follows the earlies (Day 225) ──────────────────────────────────
+ * From Midsummer the far pair stand dug and empty, and in the first year they
+ * are left so. From the second summer (season.js leeksFor, `data-leeks`,
+ * FOLLOW_FROM) leeks go in behind the earlies a week after the lifting, on the
+ * first of July: dibbed a hand deep down the same two lines in each bed, one
+ * to a hole, the hole watered and never filled. Young through the summer, a
+ * pencil of leaf at each station. Grown from the first of October: a pale
+ * shank and over it the fan of blue-green leaf, drawn as a V, the same either
+ * side of the shank (no lit side). They stand through the frost, which is
+ * what a leek is for, and their leaf tips take the rime the way a rail's top
+ * does (`--leek-tip`, mixed with the hour's `--rime-k`). From the first of
+ * December they are pulled as wanted, from the end of each row a hand can
+ * reach off the path between the beds, so the far pair thin from the middle
+ * outward, mirrored: two left in each row through the dead of winter, one in
+ * February at the row's outer end, and none from the first of March, when the
+ * spade goes back in for the earlies.
+ *
+ * Over each far bed's own season list, like the rows (which are hidden by
+ * then): the near row listed first so it paints over the foot of the far
+ * row's leaves. Stations: the far row at the potatoes' own 4, 9, 14, 19, the
+ * near row between them at 2, 7, 12, 17, 22, so no leaf lands on a shank. The
+ * east bed is the west bed's list mirrored (x → 23 − x). Generated from the
+ * stations (Day-225 log); the stations are the source. */
+.garden { --leek: #6a9a86; --leek-tip: var(--leek); }
+.scene[data-season="winter"] .garden {
+  --leek-tip: color-mix(in srgb, #d9dbd6 var(--rime-k), var(--leek));
+}
+.bed-leeks {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--u);
+  height: var(--u);
+}
+.scene[data-season="summer"][data-leeks="young"] .bed--far > .bed-leeks,
+.scene[data-season="autumn"][data-leeks="young"] .bed--far > .bed-leeks,
+.scene[data-season="autumn"][data-leeks="grown"] .bed--far > .bed-leeks,
+.scene[data-season="winter"][data-leeks="pulling"] .bed--far > .bed-leeks,
+.scene[data-season="winter"][data-leeks="last"] .bed--far > .bed-leeks { display: block; }
+.scene[data-leeks="young"] .bed--far-w > .bed-leeks {
+  box-shadow:
+    calc(2 * var(--u)) calc(3 * var(--u)) 0 0 var(--leek),
+    calc(2 * var(--u)) calc(4 * var(--u)) 0 0 var(--leek),
+    calc(7 * var(--u)) calc(3 * var(--u)) 0 0 var(--leek),
+    calc(7 * var(--u)) calc(4 * var(--u)) 0 0 var(--leek),
+    calc(12 * var(--u)) calc(3 * var(--u)) 0 0 var(--leek),
+    calc(12 * var(--u)) calc(4 * var(--u)) 0 0 var(--leek),
+    calc(17 * var(--u)) calc(3 * var(--u)) 0 0 var(--leek),
+    calc(17 * var(--u)) calc(4 * var(--u)) 0 0 var(--leek),
+    calc(22 * var(--u)) calc(3 * var(--u)) 0 0 var(--leek),
+    calc(22 * var(--u)) calc(4 * var(--u)) 0 0 var(--leek),
+    calc(4 * var(--u)) calc(0 * var(--u)) 0 0 var(--leek),
+    calc(4 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek),
+    calc(9 * var(--u)) calc(0 * var(--u)) 0 0 var(--leek),
+    calc(9 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek),
+    calc(14 * var(--u)) calc(0 * var(--u)) 0 0 var(--leek),
+    calc(14 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek),
+    calc(19 * var(--u)) calc(0 * var(--u)) 0 0 var(--leek),
+    calc(19 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek);
+}
+.scene[data-leeks="young"] .bed--far-e > .bed-leeks {
+  box-shadow:
+    calc(21 * var(--u)) calc(3 * var(--u)) 0 0 var(--leek),
+    calc(21 * var(--u)) calc(4 * var(--u)) 0 0 var(--leek),
+    calc(16 * var(--u)) calc(3 * var(--u)) 0 0 var(--leek),
+    calc(16 * var(--u)) calc(4 * var(--u)) 0 0 var(--leek),
+    calc(11 * var(--u)) calc(3 * var(--u)) 0 0 var(--leek),
+    calc(11 * var(--u)) calc(4 * var(--u)) 0 0 var(--leek),
+    calc(6 * var(--u)) calc(3 * var(--u)) 0 0 var(--leek),
+    calc(6 * var(--u)) calc(4 * var(--u)) 0 0 var(--leek),
+    calc(1 * var(--u)) calc(3 * var(--u)) 0 0 var(--leek),
+    calc(1 * var(--u)) calc(4 * var(--u)) 0 0 var(--leek),
+    calc(19 * var(--u)) calc(0 * var(--u)) 0 0 var(--leek),
+    calc(19 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek),
+    calc(14 * var(--u)) calc(0 * var(--u)) 0 0 var(--leek),
+    calc(14 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek),
+    calc(9 * var(--u)) calc(0 * var(--u)) 0 0 var(--leek),
+    calc(9 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek),
+    calc(4 * var(--u)) calc(0 * var(--u)) 0 0 var(--leek),
+    calc(4 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek);
+}
+.scene[data-leeks="grown"] .bed--far-w > .bed-leeks {
+  box-shadow:
+    calc(1 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek-tip),
+    calc(3 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek-tip),
+    calc(1 * var(--u)) calc(2 * var(--u)) 0 0 var(--leek),
+    calc(3 * var(--u)) calc(2 * var(--u)) 0 0 var(--leek),
+    calc(2 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(2 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(6 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek-tip),
+    calc(8 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek-tip),
+    calc(6 * var(--u)) calc(2 * var(--u)) 0 0 var(--leek),
+    calc(8 * var(--u)) calc(2 * var(--u)) 0 0 var(--leek),
+    calc(7 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(7 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(11 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek-tip),
+    calc(13 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek-tip),
+    calc(11 * var(--u)) calc(2 * var(--u)) 0 0 var(--leek),
+    calc(13 * var(--u)) calc(2 * var(--u)) 0 0 var(--leek),
+    calc(12 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(12 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(16 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek-tip),
+    calc(18 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek-tip),
+    calc(16 * var(--u)) calc(2 * var(--u)) 0 0 var(--leek),
+    calc(18 * var(--u)) calc(2 * var(--u)) 0 0 var(--leek),
+    calc(17 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(17 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(21 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek-tip),
+    calc(23 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek-tip),
+    calc(21 * var(--u)) calc(2 * var(--u)) 0 0 var(--leek),
+    calc(23 * var(--u)) calc(2 * var(--u)) 0 0 var(--leek),
+    calc(22 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(22 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(3 * var(--u)) calc(-2 * var(--u)) 0 0 var(--leek-tip),
+    calc(5 * var(--u)) calc(-2 * var(--u)) 0 0 var(--leek-tip),
+    calc(3 * var(--u)) calc(-1 * var(--u)) 0 0 var(--leek),
+    calc(5 * var(--u)) calc(-1 * var(--u)) 0 0 var(--leek),
+    calc(4 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(4 * var(--u)) calc(1 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(8 * var(--u)) calc(-2 * var(--u)) 0 0 var(--leek-tip),
+    calc(10 * var(--u)) calc(-2 * var(--u)) 0 0 var(--leek-tip),
+    calc(8 * var(--u)) calc(-1 * var(--u)) 0 0 var(--leek),
+    calc(10 * var(--u)) calc(-1 * var(--u)) 0 0 var(--leek),
+    calc(9 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(9 * var(--u)) calc(1 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(13 * var(--u)) calc(-2 * var(--u)) 0 0 var(--leek-tip),
+    calc(15 * var(--u)) calc(-2 * var(--u)) 0 0 var(--leek-tip),
+    calc(13 * var(--u)) calc(-1 * var(--u)) 0 0 var(--leek),
+    calc(15 * var(--u)) calc(-1 * var(--u)) 0 0 var(--leek),
+    calc(14 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(14 * var(--u)) calc(1 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(18 * var(--u)) calc(-2 * var(--u)) 0 0 var(--leek-tip),
+    calc(20 * var(--u)) calc(-2 * var(--u)) 0 0 var(--leek-tip),
+    calc(18 * var(--u)) calc(-1 * var(--u)) 0 0 var(--leek),
+    calc(20 * var(--u)) calc(-1 * var(--u)) 0 0 var(--leek),
+    calc(19 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(19 * var(--u)) calc(1 * var(--u)) 0 0 var(--c-cream-soft);
+}
+.scene[data-leeks="grown"] .bed--far-e > .bed-leeks {
+  box-shadow:
+    calc(22 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek-tip),
+    calc(20 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek-tip),
+    calc(22 * var(--u)) calc(2 * var(--u)) 0 0 var(--leek),
+    calc(20 * var(--u)) calc(2 * var(--u)) 0 0 var(--leek),
+    calc(21 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(21 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(17 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek-tip),
+    calc(15 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek-tip),
+    calc(17 * var(--u)) calc(2 * var(--u)) 0 0 var(--leek),
+    calc(15 * var(--u)) calc(2 * var(--u)) 0 0 var(--leek),
+    calc(16 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(16 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(12 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek-tip),
+    calc(10 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek-tip),
+    calc(12 * var(--u)) calc(2 * var(--u)) 0 0 var(--leek),
+    calc(10 * var(--u)) calc(2 * var(--u)) 0 0 var(--leek),
+    calc(11 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(11 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(7 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek-tip),
+    calc(5 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek-tip),
+    calc(7 * var(--u)) calc(2 * var(--u)) 0 0 var(--leek),
+    calc(5 * var(--u)) calc(2 * var(--u)) 0 0 var(--leek),
+    calc(6 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(6 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(2 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek-tip),
+    calc(0 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek-tip),
+    calc(2 * var(--u)) calc(2 * var(--u)) 0 0 var(--leek),
+    calc(0 * var(--u)) calc(2 * var(--u)) 0 0 var(--leek),
+    calc(1 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(1 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(20 * var(--u)) calc(-2 * var(--u)) 0 0 var(--leek-tip),
+    calc(18 * var(--u)) calc(-2 * var(--u)) 0 0 var(--leek-tip),
+    calc(20 * var(--u)) calc(-1 * var(--u)) 0 0 var(--leek),
+    calc(18 * var(--u)) calc(-1 * var(--u)) 0 0 var(--leek),
+    calc(19 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(19 * var(--u)) calc(1 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(15 * var(--u)) calc(-2 * var(--u)) 0 0 var(--leek-tip),
+    calc(13 * var(--u)) calc(-2 * var(--u)) 0 0 var(--leek-tip),
+    calc(15 * var(--u)) calc(-1 * var(--u)) 0 0 var(--leek),
+    calc(13 * var(--u)) calc(-1 * var(--u)) 0 0 var(--leek),
+    calc(14 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(14 * var(--u)) calc(1 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(10 * var(--u)) calc(-2 * var(--u)) 0 0 var(--leek-tip),
+    calc(8 * var(--u)) calc(-2 * var(--u)) 0 0 var(--leek-tip),
+    calc(10 * var(--u)) calc(-1 * var(--u)) 0 0 var(--leek),
+    calc(8 * var(--u)) calc(-1 * var(--u)) 0 0 var(--leek),
+    calc(9 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(9 * var(--u)) calc(1 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(5 * var(--u)) calc(-2 * var(--u)) 0 0 var(--leek-tip),
+    calc(3 * var(--u)) calc(-2 * var(--u)) 0 0 var(--leek-tip),
+    calc(5 * var(--u)) calc(-1 * var(--u)) 0 0 var(--leek),
+    calc(3 * var(--u)) calc(-1 * var(--u)) 0 0 var(--leek),
+    calc(4 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(4 * var(--u)) calc(1 * var(--u)) 0 0 var(--c-cream-soft);
+}
+.scene[data-leeks="pulling"] .bed--far-w > .bed-leeks {
+  box-shadow:
+    calc(16 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek-tip),
+    calc(18 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek-tip),
+    calc(16 * var(--u)) calc(2 * var(--u)) 0 0 var(--leek),
+    calc(18 * var(--u)) calc(2 * var(--u)) 0 0 var(--leek),
+    calc(17 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(17 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(21 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek-tip),
+    calc(23 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek-tip),
+    calc(21 * var(--u)) calc(2 * var(--u)) 0 0 var(--leek),
+    calc(23 * var(--u)) calc(2 * var(--u)) 0 0 var(--leek),
+    calc(22 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(22 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(13 * var(--u)) calc(-2 * var(--u)) 0 0 var(--leek-tip),
+    calc(15 * var(--u)) calc(-2 * var(--u)) 0 0 var(--leek-tip),
+    calc(13 * var(--u)) calc(-1 * var(--u)) 0 0 var(--leek),
+    calc(15 * var(--u)) calc(-1 * var(--u)) 0 0 var(--leek),
+    calc(14 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(14 * var(--u)) calc(1 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(18 * var(--u)) calc(-2 * var(--u)) 0 0 var(--leek-tip),
+    calc(20 * var(--u)) calc(-2 * var(--u)) 0 0 var(--leek-tip),
+    calc(18 * var(--u)) calc(-1 * var(--u)) 0 0 var(--leek),
+    calc(20 * var(--u)) calc(-1 * var(--u)) 0 0 var(--leek),
+    calc(19 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(19 * var(--u)) calc(1 * var(--u)) 0 0 var(--c-cream-soft);
+}
+.scene[data-leeks="pulling"] .bed--far-e > .bed-leeks {
+  box-shadow:
+    calc(7 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek-tip),
+    calc(5 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek-tip),
+    calc(7 * var(--u)) calc(2 * var(--u)) 0 0 var(--leek),
+    calc(5 * var(--u)) calc(2 * var(--u)) 0 0 var(--leek),
+    calc(6 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(6 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(2 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek-tip),
+    calc(0 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek-tip),
+    calc(2 * var(--u)) calc(2 * var(--u)) 0 0 var(--leek),
+    calc(0 * var(--u)) calc(2 * var(--u)) 0 0 var(--leek),
+    calc(1 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(1 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(10 * var(--u)) calc(-2 * var(--u)) 0 0 var(--leek-tip),
+    calc(8 * var(--u)) calc(-2 * var(--u)) 0 0 var(--leek-tip),
+    calc(10 * var(--u)) calc(-1 * var(--u)) 0 0 var(--leek),
+    calc(8 * var(--u)) calc(-1 * var(--u)) 0 0 var(--leek),
+    calc(9 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(9 * var(--u)) calc(1 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(5 * var(--u)) calc(-2 * var(--u)) 0 0 var(--leek-tip),
+    calc(3 * var(--u)) calc(-2 * var(--u)) 0 0 var(--leek-tip),
+    calc(5 * var(--u)) calc(-1 * var(--u)) 0 0 var(--leek),
+    calc(3 * var(--u)) calc(-1 * var(--u)) 0 0 var(--leek),
+    calc(4 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(4 * var(--u)) calc(1 * var(--u)) 0 0 var(--c-cream-soft);
+}
+.scene[data-leeks="last"] .bed--far-w > .bed-leeks {
+  box-shadow:
+    calc(21 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek-tip),
+    calc(23 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek-tip),
+    calc(21 * var(--u)) calc(2 * var(--u)) 0 0 var(--leek),
+    calc(23 * var(--u)) calc(2 * var(--u)) 0 0 var(--leek),
+    calc(22 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(22 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(18 * var(--u)) calc(-2 * var(--u)) 0 0 var(--leek-tip),
+    calc(20 * var(--u)) calc(-2 * var(--u)) 0 0 var(--leek-tip),
+    calc(18 * var(--u)) calc(-1 * var(--u)) 0 0 var(--leek),
+    calc(20 * var(--u)) calc(-1 * var(--u)) 0 0 var(--leek),
+    calc(19 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(19 * var(--u)) calc(1 * var(--u)) 0 0 var(--c-cream-soft);
+}
+.scene[data-leeks="last"] .bed--far-e > .bed-leeks {
+  box-shadow:
+    calc(2 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek-tip),
+    calc(0 * var(--u)) calc(1 * var(--u)) 0 0 var(--leek-tip),
+    calc(2 * var(--u)) calc(2 * var(--u)) 0 0 var(--leek),
+    calc(0 * var(--u)) calc(2 * var(--u)) 0 0 var(--leek),
+    calc(1 * var(--u)) calc(3 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(1 * var(--u)) calc(4 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(5 * var(--u)) calc(-2 * var(--u)) 0 0 var(--leek-tip),
+    calc(3 * var(--u)) calc(-2 * var(--u)) 0 0 var(--leek-tip),
+    calc(5 * var(--u)) calc(-1 * var(--u)) 0 0 var(--leek),
+    calc(3 * var(--u)) calc(-1 * var(--u)) 0 0 var(--leek),
+    calc(4 * var(--u)) calc(0 * var(--u)) 0 0 var(--c-cream-soft),
+    calc(4 * var(--u)) calc(1 * var(--u)) 0 0 var(--c-cream-soft);
+}
+
 /* ── 2x, at the foot of the file ──────────────────────────────────────── */
 @media (max-width: 599px) {
   .back-cabin                    { --s: 2; bottom: 16%; }

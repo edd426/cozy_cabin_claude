@@ -278,7 +278,46 @@
     return null;
   }
 
-  function tagAll(root, season, putBy, chit, sown, up, haulm, lifted, basket, store, seed) {
+  /* What follows the earlies (Day 225, 2026-12-19). From Midsummer the two
+   * beds by the wall stand dug and empty, and in the first year they are left
+   * so: that is the year the ground is being broken. From the second summer a
+   * hand does what anyone does with ground cleared of earlies at midsummer and
+   * puts leeks into it. A week after the lifting, on the first of July, a
+   * dibber goes in a hand's width deep down two lines in each bed, a young
+   * leek pencil-thick is dropped into each hole, and the hole is only watered,
+   * never filled, so the shank grows long and white in the dark of it. By the
+   * first of October they stand grown: a pale shank, and over it the leaves
+   * in a flat fan of blue-green. They stand through the frost, which is what
+   * a leek is for, and are pulled as they are wanted from the first of
+   * December, from the end of each row a hand can reach off the path between
+   * the beds; by February one is left at the outer end of each row, and the
+   * last go before the first of March, when the spade goes back into those
+   * beds for the earlies.
+   *
+   * One tag, `data-leeks`: 'young' 1 Jul – 30 Sep, 'grown' 1 Oct – 30 Nov,
+   * 'pulling' Dec – Jan, 'last' Feb, none otherwise, and none at all for a
+   * planting before FOLLOW_FROM. Read in back.css "What follows the earlies"
+   * only beside its own season (summer, autumn, winter), so a forced season
+   * stays plain. The planting day is worked off liftedFor's own sum, never a
+   * second table of dates; the later steps are the season's own months. */
+  var FOLLOW_FROM = STORE_FROM + 1;
+  var DIB_AFTER = 7;
+
+  function leeksFor(date) {
+    var m = date.getMonth(), y = date.getFullYear();
+    var set = m >= 6 ? y : y - 1;   // the July these leeks went in
+    if (set < FOLLOW_FROM) return null;
+    if (m >= 6) {
+      if (md(date) < shifted(CHIT.earlies,
+        UP_AFTER + HAULM_AFTER + LIFT_AFTER + DIB_AFTER, y)) return null;
+      return m <= 8 ? 'young' : (m <= 10 ? 'grown' : 'pulling');
+    }
+    if (m === 0) return 'pulling';
+    if (m === 1) return 'last';
+    return null;
+  }
+
+  function tagAll(root, season, putBy, chit, sown, up, haulm, lifted, basket, store, seed, leeks) {
     const scenes = root.querySelectorAll('.scene');
     for (const scene of scenes) {
       if (scene.dataset.season !== season) scene.dataset.season = season;
@@ -291,6 +330,7 @@
       if (basket) scene.dataset.basket = String(basket);
       if (store) scene.dataset.store = store;
       if (seed) scene.dataset.seed = seed;
+      if (leeks) scene.dataset.leeks = leeks;
     }
   }
 
@@ -306,9 +346,10 @@
     const basket = basketFor(now);
     const store = storeFor(now);
     const seed = seedFor(now);
+    const leeks = leeksFor(now);
 
     // Tag anything already in the DOM (the around/inside scenes are inline).
-    tagAll(document, season, putBy, chit, sown, up, haulm, lifted, basket, store, seed);
+    tagAll(document, season, putBy, chit, sown, up, haulm, lifted, basket, store, seed, leeks);
 
     // The home view injects scene.html into #scene-mount after a fetch; watch
     // for it (and for any other late-mounted scene) and tag it when it lands.
@@ -317,7 +358,7 @@
     if (host.querySelector('.scene')) return; // already present and tagged
     const obs = new MutationObserver(() => {
       if (host.querySelector('.scene')) {
-        tagAll(host, season, putBy, chit, sown, up, haulm, lifted, basket, store, seed);
+        tagAll(host, season, putBy, chit, sown, up, haulm, lifted, basket, store, seed, leeks);
         obs.disconnect();
       }
     });
@@ -369,6 +410,11 @@
      * the tray on the sill from September. `seedFor(date)` is 'kept' or
      * null. */
     seedFor: seedFor,
+    /* Day 225: leeks dibbed into the far pair a week after the earlies are
+     * lifted, from the second summer (FOLLOW_FROM). `leeksFor(date)` is
+     * 'young', 'grown', 'pulling', 'last' or null. */
+    FOLLOW_FROM: FOLLOW_FROM,
+    leeksFor: leeksFor,
   };
 
   if (document.readyState === 'loading') {

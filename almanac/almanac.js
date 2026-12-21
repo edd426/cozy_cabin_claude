@@ -187,7 +187,7 @@
         'indoors, a sheet tacked to the wall right of the window from the first of December: the four beds behind the house drawn from overhead and ruled two rows to a bed in pencil. Out in the garden the frost is doing the digging and a hand would only be in its way, so the winter’s garden work is done by the fire. And the rows are named, all of them the one thing: potatoes, the first crop on any ground broken out of grass, because earthing them up and lifting them turns it twice more and smothers what the turf left. Each row carries its sets inked in at the two ends with the pencil between, the earlies in the pair by the wall and the maincrop in the far pair; at that size the two kinds cannot be told apart on the sheet',
         'and from the first of February, on the window’s sill beside the glass, a shallow tray of seed potatoes stood eye end up for the light, the earlies at the left and the maincrop at the right, each with a short dark shoot from the fifteenth — sprouted in the light, a chit comes stubby and dark and does not snap when it goes in. The first February all of them are bought; from the second, the maincrop’s half has stood there since the September lifting, kept back from the sack and gone a sallow green, and only the earlies are bought to join it',
         'and the sack on the store shelf opened from the first of December, its mouth rolled down and its height gone to two thirds, a meal at a time — in the first winter, before the garden had given anything, a bare shelf',
-        'and the same frost on everything else it reaches: rime stippled over the grass on every face, thickest to the eye on the far meadow where the blades are seen edge-on, and the lip of every shingle course on the roof gone pale, from the bench, the door and the garden alike, and indoors on the band of meadow the window shows under its crossbar, the same grass seen through glass; and along the top of everything wooden that stands out in it — the cap of every fence post, the upper edge of every rail and the gate’s, and the crest of the bench’s back, and from the door the top of its seat as well, open to the sky south of the back, which the front sees only past the back’s ends; the bench is not carried in: a plank on two legs takes no harm a spring will not dry out of it, and the house has one room and no shed; and the bark along the top of the stack of wood, crown and shoulders of every log nothing lies on, from the bench and from the door, thickest in the gap the spent log left. How hard it lies is the hour’s — see the hour, below',
+        'and the same frost on everything else it reaches: rime stippled over the grass on every face, thickest to the eye on the far meadow where the blades are seen edge-on, and the lip of every shingle course on the roof gone pale, from the bench, the door and the garden alike, except along the foot of every wall, where a line of grass as deep as the eave stands out stays plain green, because ground under a roof sees the roof and not the sky; and indoors on the band of meadow the window shows under its crossbar, the same grass seen through glass; and along the top of everything wooden that stands out in it — the cap of every fence post, the upper edge of every rail and the gate’s, and the crest of the bench’s back, and from the door the top of its seat as well, open to the sky south of the back, which the front sees only past the back’s ends; the bench is not carried in: a plank on two legs takes no harm a spring will not dry out of it, and the house has one room and no shed; and the bark along the top of the stack of wood, crown and shoulders of every log nothing lies on, from the bench and from the door, thickest in the gap the spent log left. How hard it lies is the hour’s — see the hour, below',
       ],
     },
     spring: {
@@ -1169,6 +1169,19 @@
       view: 'around', kind: 'visible-count', selector: '.rime',
       reads: 'how many of the door side’s surfaces carry rime — the grass and the roof',
     },
+    /* Day 227. The dry line under the eave, on each face that shows a wall's foot. */
+    'yard-eave-dry': {
+      view: 'home', kind: 'visible-count', selector: '.eave-dry',
+      reads: 'whether the foot of the front wall keeps a line of grass the frost does not reach',
+    },
+    'door-eave-dry': {
+      view: 'around', kind: 'visible-count', selector: '.eave-dry',
+      reads: 'whether the foot of the door’s wall keeps a line of grass the frost does not reach',
+    },
+    'garden-eave-dry': {
+      view: 'back', kind: 'visible-count', selector: '.eave-dry',
+      reads: 'whether the foot of the back wall keeps a line of grass the frost does not reach',
+    },
 
     /* Day 111 — the first probe here that reads no light at all. `attr` takes
      * one attribute off one element; the runner uses it only for `hold` checks,
@@ -1579,6 +1592,21 @@
       probe: 'door-rime', axis: 'season', at: { tod: 'dawn' },
       expect: { summer: 0, autumn: 0, winter: 2, spring: 0 },
       guards: 'the same on the door side, the second face of one roof and one meadow. The garden shares the same two lines and nothing here reads its rime (the garden is opened for its lamp alone), so it is held by the shared `.rime` rules in scene.css and the back’s kept winter frames',
+    },
+    {
+      probe: 'yard-eave-dry', axis: 'season', at: { tod: 'dawn' },
+      expect: { summer: 0, autumn: 0, winter: 1, spring: 0 },
+      guards: '“except along the foot of every wall”: out front, a line of plain grass under the eave in winter, the roof’s width and one cell deep, and none in the seasons with no rime to be dry of. It counts layout, so it holds that the line is there and not that it is the grass’s own colour or sits at the wall’s foot; those are one rule in scene.css (“Under the eave”) and the kept winter night frame',
+    },
+    {
+      probe: 'door-eave-dry', axis: 'season', at: { tod: 'dawn' },
+      expect: { summer: 0, autumn: 0, winter: 1, spring: 0 },
+      guards: 'the same at the foot of the door’s wall, under the same roof two cells out',
+    },
+    {
+      probe: 'garden-eave-dry', axis: 'season', at: { tod: 'dawn' },
+      expect: { summer: 0, autumn: 0, winter: 1, spring: 0 },
+      guards: 'the same at the foot of the back wall, between the wall and the beds by it: the band Day 226 asked to be measured, whose inner cell is the eave’s',
     },
     {
       probe: 'room-rime', axis: 'season', at: { tod: 'dawn' },

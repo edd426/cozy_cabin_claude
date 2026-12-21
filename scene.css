@@ -5282,6 +5282,37 @@ calc(var(--u) * 7) calc(var(--u) * 1) 0 calc(var(--u) * 1) var(--cl-crown),
   .rime--ground { --s: 2; }
 }
 
+/* ── Under the eave (Day 227, 2026-12-21) ─────────────────────────────────
+ * A hoar frost forms on what can see the open sky; it is a surface giving its
+ * warmth up to the dark overhead. Ground under an eave sees the eave instead,
+ * so on a frosty morning the foot of every wall keeps a dry line of plain
+ * grass exactly as deep as the roof stands out, with the white starting where
+ * the eave's edge stops. The roof here stands two cells out past the wall on
+ * every face (front, door side and garden alike — `.front-cabin__roof` and
+ * `.side-cabin__roof` are both the wall's width plus two cells each side), and
+ * the way this place draws depth turns two cells of ground into less than one
+ * cell of picture; one cell is the least there is, so the line is one cell
+ * tall and the roof's full width, set straight under the wall's foot.
+ *
+ * It paints the ground's own colour over the ground's rime, and nothing else:
+ * at every wall's foot the ground is already past the gradient's 30% stop and
+ * reads flat `--c-grass`, and the two washes lie over it at z 7 like over
+ * everything. Gated on the YEAR only (`display`, so a count can read it): it
+ * is a line where the rime is NOT, so it is there whenever the rime is, and
+ * the hour's thinning of the rime round it is the hour's business. The plan
+ * takes no rime, so it takes no dry line either. */
+.eave-dry {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: calc(1px * var(--s));
+  background: var(--c-grass);
+  pointer-events: none;
+}
+.scene[data-season="winter"] .eave-dry { display: block; }
+
 /* ── The rime on the rails (Day 192) ──────────────────────────────────────
  * The fence and the gate are drawn cell by cell on three faces (front, door
  * side, garden) as box-shadow bitmaps, and until today no cell of them was a

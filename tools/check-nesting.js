@@ -115,6 +115,19 @@ const FRAMES = ['.scene'];
  * argue with. */
 const DECLARED = [
   {
+    rel: 'inside', inner: '.eave-dry', outer: '.front-cabin', where: ['home'],
+    why: 'Day 227: the dry line under the eave is the roof\'s, so it is a child of the ' +
+         'house and stands the roof\'s width under the wall\'s foot wherever the house ' +
+         'stands. `yard-eave-dry` is a visible-count that hides nothing; `home-paint-lean` ' +
+         'reads the house as one body, and the line is one flat colour the roof\'s full ' +
+         'width, centred on the house, so it adds to neither side of that reading.',
+  },
+  {
+    rel: 'inside', inner: '.eave-dry', outer: '.side-cabin', where: ['around'],
+    why: 'Day 227: the same line at the foot of the door\'s wall, under the same roof, ' +
+         'for the reason above (`door-eave-dry`, `door-paint-lean`).',
+  },
+  {
     rel: 'inside', inner: '.store-sack', outer: '.store-shelf', where: ['inside'],
     why: 'Day 223: the maincrop’s sack stands on the store shelf, so its three drawings ' +
          'are the shelf’s children and stand where it stands. `room-store-shelf` and ' +

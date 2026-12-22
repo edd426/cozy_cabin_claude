@@ -90,18 +90,54 @@
     return 'dusk';
   }
 
-  function tagAll(root, tod) {
+  /* The turn (Day 228, 2026-12-22). This place has no sun, but its light has
+   * a length, and the length has a least: the day of December on which
+   * yearSwing above is lowest, when dawn comes latest and dusk soonest. That
+   * day is found here by asking yearSwing, never written down as a date, so
+   * the yard's shortest day and the green that marks it cannot disagree. (In
+   * a common year it falls on the twenty-second; in a leap year the
+   * twenty-first.)
+   *
+   * On it a hand brings green in off the small tree, whose crown never goes
+   * bare, and hangs it along the mantle; it stays up through the twelve days
+   * and comes down on Twelfth Night, the fifth of January, so from the sixth
+   * the shelf is plain. `greenFor(date)` is true from the shortest day to the
+   * fifth of January, both counted, and false otherwise. Tagged as
+   * `data-green`, read in inside.css "The green brought in" only beside a
+   * winter `data-season`, so a forced summer this week stays plain. */
+  var GREEN_DOWN = { month: 0, day: 6 };   // getMonth() is 0-indexed: 0 = January
+
+  function shortestDay(year) {
+    var best = 1, least = Infinity;
+    for (var d = 1; d <= 31; d++) {
+      var w = yearSwing(new Date(year, 11, d));
+      if (w < least) { least = w; best = d; }
+    }
+    return best;
+  }
+
+  function greenFor(date) {
+    var m = date.getMonth(), d = date.getDate();
+    if (m === 11) return d >= shortestDay(date.getFullYear());
+    if (m === GREEN_DOWN.month) return d < GREEN_DOWN.day;
+    return false;
+  }
+
+  function tagAll(root, tod, green) {
     const scenes = root.querySelectorAll('.scene');
     for (const scene of scenes) {
       if (scene.dataset.tod !== tod) scene.dataset.tod = tod;
+      if (green) scene.dataset.green = '';
     }
   }
 
   function init() {
-    const tod = phaseFor(new Date());
+    const now = new Date();
+    const tod = phaseFor(now);
+    const green = greenFor(now);
 
     // Tag anything already in the DOM (the around view's scene is inline).
-    tagAll(document, tod);
+    tagAll(document, tod, green);
 
     // The home view injects scene.html into #scene-mount after a fetch; watch
     // for it (and for any other late-mounted scene) and tag it when it lands.
@@ -110,7 +146,7 @@
     if (host.querySelector('.scene')) return; // already present and tagged
     const obs = new MutationObserver(() => {
       if (host.querySelector('.scene')) {
-        tagAll(host, tod);
+        tagAll(host, tod, green);
         obs.disconnect();
       }
     });
@@ -131,6 +167,11 @@
     yearSwing: yearSwing,
     edgesFor: edgesFor,
     phaseFor: phaseFor,
+    /* Day 228: the shortest day of a year's December, found off yearSwing,
+     * and whether the green is up on the mantle (that day to 5 Jan). */
+    shortestDay: shortestDay,
+    GREEN_DOWN: { month: GREEN_DOWN.month, day: GREEN_DOWN.day },
+    greenFor: greenFor,
   };
 
   if (document.readyState === 'loading') {

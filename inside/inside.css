@@ -3641,3 +3641,120 @@
     left: calc(50% + 28px + 18 * var(--u));
   }
 }
+
+/* ── The green brought in (Day 228, 2026-12-22) ───────────────────────────
+ * This place has no sun, but its light has a length, and on the shortest day
+ * of the year (sky.js `shortestDay`, found off the same yearSwing that slides
+ * dawn and dusk, never written down as a date) a hand marks the turn the way
+ * people have always marked it: green brought indoors at the darkest of the
+ * year. It is cut off the small tree, whose crown never goes bare, from the
+ * outside of it, well away from the middle where the robin roosts, and hung
+ * along the front of the mantle in two loops from three nails, one at each end
+ * and one in the middle, where the two loops are tied and their ends hang.
+ * It stays up through the twelve days and comes down on Twelfth Night, the
+ * fifth of January, so from the sixth the shelf is plain again.
+ *
+ * One 1-cell element standing on an empty cell below the middle tie, every
+ * leaf a box-shadow cell (CLAUDE.md, Day 157): the rope two cells deep, on
+ * the shelf's face at the nails and sagging two cells below its underside at
+ * the middle of each loop. The flecks are paired about the middle of each
+ * loop, so nothing in it claims a side. Indoors a lit side would be legal,
+ * but at two cells deep there is no side to light; the grass's shadow green
+ * reads against the mantle's dark wood and against the brick under it.
+ *
+ * `data-green` is tagged by sky.js only between the shortest day and the
+ * fifth of January, and read only beside a winter season, so a forced summer
+ * photographed this week stays plain. Gated on `display` so the almanac
+ * counts it (Day 98). Native px x --s inside .hearth, so the 2x swap carries
+ * it. Painted after the mantle and its things (DOM order), at their z. */
+.mantle-green {
+  --u: calc(1px * var(--s));
+  --mg-leaf: var(--c-grass-shadow);
+  --mg-light: var(--c-grass);
+  display: none;
+  position: absolute;
+  left: calc(12 * var(--u));
+  bottom: calc(42 * var(--u));
+  width: var(--u);
+  height: var(--u);
+  z-index: 2;
+  pointer-events: none;
+  box-shadow:
+    calc(-16 * var(--u)) calc(-4 * var(--u)) 0 0 var(--mg-leaf),
+    calc(-16 * var(--u)) calc(-5 * var(--u)) 0 0 var(--mg-leaf),
+    calc(-15 * var(--u)) calc(-4 * var(--u)) 0 0 var(--mg-leaf),
+    calc(-15 * var(--u)) calc(-5 * var(--u)) 0 0 var(--mg-leaf),
+    calc(-14 * var(--u)) calc(-3 * var(--u)) 0 0 var(--mg-leaf),
+    calc(-14 * var(--u)) calc(-4 * var(--u)) 0 0 var(--mg-light),
+    calc(-13 * var(--u)) calc(-3 * var(--u)) 0 0 var(--mg-leaf),
+    calc(-13 * var(--u)) calc(-4 * var(--u)) 0 0 var(--mg-leaf),
+    calc(-12 * var(--u)) calc(-2 * var(--u)) 0 0 var(--mg-leaf),
+    calc(-12 * var(--u)) calc(-3 * var(--u)) 0 0 var(--mg-leaf),
+    calc(-11 * var(--u)) calc(-2 * var(--u)) 0 0 var(--mg-leaf),
+    calc(-11 * var(--u)) calc(-3 * var(--u)) 0 0 var(--mg-light),
+    calc(-10 * var(--u)) calc(-2 * var(--u)) 0 0 var(--mg-leaf),
+    calc(-10 * var(--u)) calc(-3 * var(--u)) 0 0 var(--mg-leaf),
+    calc(-9 * var(--u)) calc(-2 * var(--u)) 0 0 var(--mg-leaf),
+    calc(-9 * var(--u)) calc(-3 * var(--u)) 0 0 var(--mg-leaf),
+    calc(-8 * var(--u)) calc(-2 * var(--u)) 0 0 var(--mg-leaf),
+    calc(-8 * var(--u)) calc(-3 * var(--u)) 0 0 var(--mg-leaf),
+    calc(-7 * var(--u)) calc(-2 * var(--u)) 0 0 var(--mg-leaf),
+    calc(-7 * var(--u)) calc(-3 * var(--u)) 0 0 var(--mg-leaf),
+    calc(-6 * var(--u)) calc(-2 * var(--u)) 0 0 var(--mg-leaf),
+    calc(-6 * var(--u)) calc(-3 * var(--u)) 0 0 var(--mg-light),
+    calc(-5 * var(--u)) calc(-2 * var(--u)) 0 0 var(--mg-leaf),
+    calc(-5 * var(--u)) calc(-3 * var(--u)) 0 0 var(--mg-leaf),
+    calc(-4 * var(--u)) calc(-3 * var(--u)) 0 0 var(--mg-leaf),
+    calc(-4 * var(--u)) calc(-4 * var(--u)) 0 0 var(--mg-leaf),
+    calc(-3 * var(--u)) calc(-3 * var(--u)) 0 0 var(--mg-leaf),
+    calc(-3 * var(--u)) calc(-4 * var(--u)) 0 0 var(--mg-light),
+    calc(-2 * var(--u)) calc(-4 * var(--u)) 0 0 var(--mg-leaf),
+    calc(-2 * var(--u)) calc(-5 * var(--u)) 0 0 var(--mg-leaf),
+    calc(-1 * var(--u)) calc(-4 * var(--u)) 0 0 var(--mg-leaf),
+    calc(-1 * var(--u)) calc(-5 * var(--u)) 0 0 var(--mg-leaf),
+    calc(0 * var(--u)) calc(-4 * var(--u)) 0 0 var(--mg-leaf),
+    calc(0 * var(--u)) calc(-5 * var(--u)) 0 0 var(--mg-leaf),
+    calc(1 * var(--u)) calc(-4 * var(--u)) 0 0 var(--mg-leaf),
+    calc(1 * var(--u)) calc(-5 * var(--u)) 0 0 var(--mg-leaf),
+    calc(2 * var(--u)) calc(-3 * var(--u)) 0 0 var(--mg-leaf),
+    calc(2 * var(--u)) calc(-4 * var(--u)) 0 0 var(--mg-light),
+    calc(3 * var(--u)) calc(-3 * var(--u)) 0 0 var(--mg-leaf),
+    calc(3 * var(--u)) calc(-4 * var(--u)) 0 0 var(--mg-leaf),
+    calc(4 * var(--u)) calc(-2 * var(--u)) 0 0 var(--mg-leaf),
+    calc(4 * var(--u)) calc(-3 * var(--u)) 0 0 var(--mg-leaf),
+    calc(5 * var(--u)) calc(-2 * var(--u)) 0 0 var(--mg-leaf),
+    calc(5 * var(--u)) calc(-3 * var(--u)) 0 0 var(--mg-light),
+    calc(6 * var(--u)) calc(-2 * var(--u)) 0 0 var(--mg-leaf),
+    calc(6 * var(--u)) calc(-3 * var(--u)) 0 0 var(--mg-leaf),
+    calc(7 * var(--u)) calc(-2 * var(--u)) 0 0 var(--mg-leaf),
+    calc(7 * var(--u)) calc(-3 * var(--u)) 0 0 var(--mg-leaf),
+    calc(8 * var(--u)) calc(-2 * var(--u)) 0 0 var(--mg-leaf),
+    calc(8 * var(--u)) calc(-3 * var(--u)) 0 0 var(--mg-leaf),
+    calc(9 * var(--u)) calc(-2 * var(--u)) 0 0 var(--mg-leaf),
+    calc(9 * var(--u)) calc(-3 * var(--u)) 0 0 var(--mg-leaf),
+    calc(10 * var(--u)) calc(-2 * var(--u)) 0 0 var(--mg-leaf),
+    calc(10 * var(--u)) calc(-3 * var(--u)) 0 0 var(--mg-light),
+    calc(11 * var(--u)) calc(-2 * var(--u)) 0 0 var(--mg-leaf),
+    calc(11 * var(--u)) calc(-3 * var(--u)) 0 0 var(--mg-leaf),
+    calc(12 * var(--u)) calc(-3 * var(--u)) 0 0 var(--mg-leaf),
+    calc(12 * var(--u)) calc(-4 * var(--u)) 0 0 var(--mg-leaf),
+    calc(13 * var(--u)) calc(-3 * var(--u)) 0 0 var(--mg-leaf),
+    calc(13 * var(--u)) calc(-4 * var(--u)) 0 0 var(--mg-light),
+    calc(14 * var(--u)) calc(-4 * var(--u)) 0 0 var(--mg-leaf),
+    calc(14 * var(--u)) calc(-5 * var(--u)) 0 0 var(--mg-leaf),
+    calc(15 * var(--u)) calc(-4 * var(--u)) 0 0 var(--mg-leaf),
+    calc(15 * var(--u)) calc(-5 * var(--u)) 0 0 var(--mg-leaf),
+    calc(-16 * var(--u)) calc(-3 * var(--u)) 0 0 var(--mg-leaf),
+    calc(-16 * var(--u)) calc(-2 * var(--u)) 0 0 var(--mg-leaf),
+    calc(-15 * var(--u)) calc(-3 * var(--u)) 0 0 var(--mg-leaf),
+    calc(15 * var(--u)) calc(-3 * var(--u)) 0 0 var(--mg-leaf),
+    calc(15 * var(--u)) calc(-2 * var(--u)) 0 0 var(--mg-leaf),
+    calc(14 * var(--u)) calc(-3 * var(--u)) 0 0 var(--mg-leaf),
+    calc(-1 * var(--u)) calc(-3 * var(--u)) 0 0 var(--mg-leaf),
+    calc(0 * var(--u)) calc(-3 * var(--u)) 0 0 var(--mg-leaf),
+    calc(-1 * var(--u)) calc(-2 * var(--u)) 0 0 var(--mg-light),
+    calc(0 * var(--u)) calc(-2 * var(--u)) 0 0 var(--mg-light);
+}
+.scene--inside[data-season="winter"][data-green] .mantle-green {
+  display: block;
+}

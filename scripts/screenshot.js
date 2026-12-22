@@ -321,6 +321,10 @@ const GALLERY_STATES = [
   // tray, and without a frame here the record would never once hold it. One
   // clock frame on the first of March, a day the tray is full and shooting.
   { name: 'inside-chitting', clock: '2027-03-01T12:00:00', view: GALLERY_INSIDE_VIEW },
+  // the green brought in (Day 228, 2026-12-22). Up along the mantle from the
+  // shortest day (sky.js shortestDay) to Twelfth Night; a forced winter carries
+  // whatever date CI stands on, so one clock frame inside the twelve days.
+  { name: 'inside-green', clock: '2026-12-28T12:00:00', view: GALLERY_INSIDE_VIEW },
   // the setting (Day 217, 2026-12-11). The same calendar carried out to the
   // garden: the beds by the wall take the earlies on 17 Mar and the near pair
   // the maincrop on 17 Apr (season.js sownFor). Forced seasons never carry the

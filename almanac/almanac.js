@@ -184,6 +184,7 @@
         'the frost in those beds: half of each ridge slumped, what stands of it rimed pale along the top, and every dark lump of clod opened by the ice — the frost doing the digging the spade has gone in from',
         'and from the second winter, the leeks standing in the frost in the two beds by the wall, their leaf tips rimed the way a rail’s top is, and pulled as they are wanted from the end of each row a hand can reach off the path: two left in each row from December, one in February at the row’s outer end, and the last gone before the first of March, when the spade goes back in for the earlies',
         'the robin still on his post by day, through the frost as through the autumn, on a cap gone white under his feet',
+        'and from a fortnight after the shortest day — the fifth of January after a common December, the fourth after a leap one — a second robin on the third post on the right, the hen, come in off her own winter ground to pair with him as the light lengthens. Nobody in the yard sees the days draw out for weeks yet; a robin answers it first. She looks exactly as he does, keeps his hours, and does not sing: a hen goes quiet once she has joined him. The spring takes them both off to nest',
         'and on the shortest day — the day of December when dawn comes latest and dusk soonest, found off the same reckoning that slides them, the twenty-second in a common year and the twenty-first in a leap one — green brought in off the small tree, whose crown never goes bare, and hung along the front of the mantle in two loops tied in the middle. It stays up through the twelve days and comes down on Twelfth Night, the fifth of January',
         'indoors, a sheet tacked to the wall right of the window from the first of December: the four beds behind the house drawn from overhead and ruled two rows to a bed in pencil. Out in the garden the frost is doing the digging and a hand would only be in its way, so the winter’s garden work is done by the fire. And the rows are named, all of them the one thing: potatoes, the first crop on any ground broken out of grass, because earthing them up and lifting them turns it twice more and smothers what the turf left. Each row carries its sets inked in at the two ends with the pencil between, the earlies in the pair by the wall and the maincrop in the far pair; at that size the two kinds cannot be told apart on the sheet',
         'and from the first of February, on the window’s sill beside the glass, a shallow tray of seed potatoes stood eye end up for the light, the earlies at the left and the maincrop at the right, each with a short dark shoot from the fifteenth — sprouted in the light, a chit comes stubby and dark and does not snap when it goes in. The first February all of them are bought; from the second, the maincrop’s half has stood there since the September lifting, kept back from the sack and gone a sallow green, and only the earlies are bought to join it',
@@ -1119,6 +1120,11 @@
       view: 'inside', kind: 'visible-count', selector: '.sowing-plan__sets',
       reads: 'whether the sowing plan’s rows carry their potato sets',
     },
+    /* Day 229. The hen robin, a fortnight after the turn (sky.js pairedFor). */
+    'garden-hen': {
+      view: 'back', kind: 'visible-count', selector: '.robin-perch--hen',
+      reads: 'whether a second robin sits on the third post on the right of the garden',
+    },
     /* Day 228. The green brought in on the shortest day, along the mantle. */
     'room-green': {
       view: 'inside', kind: 'visible-count', selector: '.mantle-green',
@@ -1640,6 +1646,24 @@
       },
       expect: { 'the eve of the shortest day': 0, 'the shortest day': 1, 'the turn of the year': 1, 'Twelfth Night': 1, 'the morning after': 0, 'a leap year’s eve': 0, 'a leap year’s shortest day': 1, midsummer: 0 },
       guards: '“on the shortest day … green brought in off the small tree” and “comes down on Twelfth Night, the fifth of January”: the green up from the day of December the reckoning makes shortest to the fifth of January and not a day either side, in a common year and a leap one. It counts layout, so it cannot see the loops’ shape or colour; those rest on one box-shadow list in inside.css and the kept inside-green frame',
+    },
+    /* Day 229. The hen comes a fortnight after the shortest day (sky.js
+     * pairedFrom, off shortestDay) and keeps the robin's own gates, so she is
+     * asked on frozen dates across a common and a leap year. */
+    {
+      probe: 'garden-hen',
+      on: {
+        'the turn': '2026-12-22T12:00',
+        'Twelfth Night’s eve': '2027-01-04T12:00',
+        'Twelfth Night': '2027-01-05T12:00',
+        'a January night': '2027-01-20T23:30',
+        'the last of February': '2027-02-28T12:00',
+        'the first of March': '2027-03-01T12:00',
+        'a leap year’s eve': '2029-01-03T12:00',
+        'a leap year’s day': '2029-01-04T12:00',
+      },
+      expect: { 'the turn': 0, 'Twelfth Night’s eve': 0, 'Twelfth Night': 1, 'a January night': 0, 'the last of February': 1, 'the first of March': 0, 'a leap year’s eve': 0, 'a leap year’s day': 1 },
+      guards: '“from a fortnight after the shortest day … a second robin on the third post on the right” and “the spring takes them both off to nest”: the hen there from the fourteenth day after the day of December the reckoning makes shortest, in a common year and after a leap one, by day only and gone with the spring. It counts layout, so it cannot see which way she faces or that she is his bitmap; those rest on back.css “The hen” and the kept back-paired frame',
     },
     /* Day 216. The chitting keeps a hand's calendar inside the winter and the
      * spring (season.js CHIT), so like the putting-by it is asked on frozen

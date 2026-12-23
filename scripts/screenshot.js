@@ -325,6 +325,10 @@ const GALLERY_STATES = [
   // shortest day (sky.js shortestDay) to Twelfth Night; a forced winter carries
   // whatever date CI stands on, so one clock frame inside the twelve days.
   { name: 'inside-green', clock: '2026-12-28T12:00:00', view: GALLERY_INSIDE_VIEW },
+  // the hen (Day 229, 2026-12-23). A second robin on the garden's fence from
+  // a fortnight after the shortest day (sky.js pairedFor) to the spring; a
+  // forced winter carries CI's own date, so one clock frame in late January.
+  { name: 'back-paired', clock: '2027-01-20T12:00:00', view: GALLERY_BACK_VIEW },
   // the setting (Day 217, 2026-12-11). The same calendar carried out to the
   // garden: the beds by the wall take the earlies on 17 Mar and the near pair
   // the maincrop on 17 Apr (season.js sownFor). Forced seasons never carry the

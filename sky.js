@@ -123,11 +123,35 @@
     return false;
   }
 
-  function tagAll(root, tod, green) {
+  /* The pair (Day 229, 2026-12-23). Nobody in the yard can see the light
+   * come back for weeks after the turn, but a robin answers it: robins that
+   * kept a winter garden each alone pair up as the days begin to lengthen,
+   * the hen leaving her own patch for the cock's. Here she comes a fortnight
+   * after the shortest day, counted off shortestDay so the two can never
+   * disagree: the fifth of January after a common December, the fourth
+   * after a leap one. She stays until the spring takes them both off to nest
+   * (the robin's own season gate), so `pairedFor(date)` is true from that
+   * day to the end of February, and false from March through December.
+   * Tagged as `data-paired`; back.css "The hen" reads it only beside a
+   * winter `data-season`, so a forced winter in December stays one bird. */
+  var PAIR_AFTER = 14;
+
+  function pairedFrom(year) {
+    // the day she comes in the January of `year`, off the December before it
+    return new Date(year - 1, 11, shortestDay(year - 1) + PAIR_AFTER);
+  }
+
+  function pairedFor(date) {
+    if (date.getMonth() > 1) return false;
+    return date >= pairedFrom(date.getFullYear());
+  }
+
+  function tagAll(root, tod, green, paired) {
     const scenes = root.querySelectorAll('.scene');
     for (const scene of scenes) {
       if (scene.dataset.tod !== tod) scene.dataset.tod = tod;
       if (green) scene.dataset.green = '';
+      if (paired) scene.dataset.paired = '';
     }
   }
 
@@ -135,9 +159,10 @@
     const now = new Date();
     const tod = phaseFor(now);
     const green = greenFor(now);
+    const paired = pairedFor(now);
 
     // Tag anything already in the DOM (the around view's scene is inline).
-    tagAll(document, tod, green);
+    tagAll(document, tod, green, paired);
 
     // The home view injects scene.html into #scene-mount after a fetch; watch
     // for it (and for any other late-mounted scene) and tag it when it lands.
@@ -146,7 +171,7 @@
     if (host.querySelector('.scene')) return; // already present and tagged
     const obs = new MutationObserver(() => {
       if (host.querySelector('.scene')) {
-        tagAll(host, tod, green);
+        tagAll(host, tod, green, paired);
         obs.disconnect();
       }
     });
@@ -172,6 +197,10 @@
     shortestDay: shortestDay,
     GREEN_DOWN: { month: GREEN_DOWN.month, day: GREEN_DOWN.day },
     greenFor: greenFor,
+    /* Day 229: the hen robin in the garden, a fortnight after the turn. */
+    PAIR_AFTER: PAIR_AFTER,
+    pairedFrom: pairedFrom,
+    pairedFor: pairedFor,
   };
 
   if (document.readyState === 'loading') {

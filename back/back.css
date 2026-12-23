@@ -6470,6 +6470,36 @@ calc(1 * var(--u)) calc(1 * var(--u)) 0 0 var(--c-wood-dark),
   100% { scale: 1 1;  --robin-tl: var(--robin-back); --robin-th: transparent; }
 }
 
+/* ── The hen (Day 229) ─────────────────────────────────────────────────────
+ * The turn can't be seen in the yard for weeks, but a robin answers it.
+ * Robins keep a winter garden each alone, cock and hen alike, and pair up as
+ * the days begin to lengthen: the hen leaves her own patch and comes in to
+ * his. So from a fortnight after the shortest day (sky.js `pairedFor`,
+ * `data-paired`) there are two, until the spring takes them both off to nest.
+ * Winter only and by day only, as he is; the tag is read only beside a winter
+ * season, so a forced winter in December stays one bird.
+ *
+ * She is his bitmap and his motion: a hen robin looks exactly like a cock,
+ * and nobody at the gate could tell which is which. She sits on the third
+ * post of the WEST run from your feet (x 19-20 of the run's bitmap, its cap
+ * at row 14), a little further back than his second post on the east run, so
+ * the pair do not stand as a matched pair. The perch is turned over with
+ * `scale: -1 1` about the frame's middle, so she is placed by the east run's
+ * numbers (centre line at 50% - 44u, the cap's top at foot - 3u, so her
+ * element at foot + 4u) and lands on the west post facing the beds. Her round
+ * runs 5.3s out of step with his. She does not sing: a hen sings on her own
+ * winter ground and goes quiet once she has joined him, so the pad and the
+ * song stay his (touch.js asks for the FIRST `.robin-perch .robin`, which is
+ * his, because she comes after him in the page). */
+.scene .robin-perch.robin-perch--hen { display: none; scale: -1 1; }
+.scene[data-season="winter"][data-paired] .robin-perch--hen { display: block; }
+.scene[data-tod="night"][data-paired] .robin-perch--hen { display: none; }
+.robin-perch--hen .robin {
+  left: calc(50% - 44 * var(--u));
+  bottom: calc(var(--foot) + 4 * var(--u));
+  animation-delay: -5.3s;
+}
+
 /* ── The robin sings (Day 207) ─────────────────────────────────────────────
  * A hand reaching for him is someone come into his garden, and a robin sings
  * at that. He does not sing on his own: nothing here sounds unasked (sound.js

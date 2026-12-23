@@ -665,6 +665,12 @@ version. (Consolidated 2026-09-28, Day 143, from sixty-nine dated entries and
   `last` Feb, none from 1 Mar). A `.bed-leeks` child on the FAR beds only;
   its winter tips read `--leek-tip`, rimed off `--rime-k`. Held by
   `garden-leeks`, kept by the `back-leeks` clock frame (2028-11-15). *(Day 225)*
+  The hen robin follows the turn as `data-paired` (sky.js `pairedFor`:
+  `shortestDay` + `PAIR_AFTER` = 14, so 5 Jan after a common December,
+  4 Jan after a leap one, to the end of February), a second
+  `.robin-perch--hen` AFTER his in `back/index.html` — touch.js sings the
+  FIRST `.robin-perch .robin`, so the order is load-bearing. Held by
+  `garden-hen`, kept by the `back-paired` clock frame (2027-01-20). *(Day 229)*
 - **`lean-sweep` reads a sideways gradient by its syntax, not its stops.**
   Any `90deg` / `to right` gradient on a body counts as a lean however
   evenly it is stopped (a symmetric two-end gradient on the bench seat went

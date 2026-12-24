@@ -147,6 +147,14 @@ const DECLARED = [
          'only, because its claim is when the sack is opened. Two claims, one body.',
   },
   {
+    rel: 'inside', inner: '.eve-candle__flame', outer: '.eve-candle', where: ['inside'],
+    why: 'Day 230: the flame of the candle in the window burns on its own wick, so it is ' +
+         'the candle’s child and rides its wax down through the evening. `room-eve-candle` ' +
+         'and `room-eve-flame` are visible-counts that hide nothing; they are counted apart ' +
+         'because the candle stands on the sill from the morning of Christmas Eve and is lit ' +
+         'only from dusk.',
+  },
+  {
     rel: 'inside', inner: '.chit-tray__set', outer: '.chit-tray', where: ['inside'],
     why: 'Day 216: the seed potatoes stand in their tray on the sill, so they are its ' +
          'children and go out with it. Both `room-chit-tray` and `room-chit-sets` are ' +

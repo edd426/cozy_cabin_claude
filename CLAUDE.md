@@ -659,6 +659,12 @@ version. (Consolidated 2026-09-28, Day 143, from sixty-nine dated entries and
   `.robin-perch--hen` AFTER his in `back/index.html` — touch.js sings the
   FIRST `.robin-perch .robin`, so the order is load-bearing. Held by
   `garden-hen`, kept by the `back-paired` clock frame (2027-01-20). *(Day 229)*
+  The candle in the window keeps one evening as `data-eve` (sky.js
+  `eveFor(date, tod)`: 'set' on 24 Dec by day, 'lit' at dusk and the
+  evening's night, gone in the 24th's small hours and from midnight); kept by
+  the `inside-eve` clock frame. **Two probes whose selectors nest (a part and
+  its whole) need a `REL` entry in `tools/check-nesting.js`, or CI goes red —
+  run check-nesting before the push.** *(Day 230)*
 - **`lean-sweep` reads a sideways gradient by its syntax, not its stops.**
   Any `90deg` / `to right` gradient on a body counts as a lean however
   evenly it is stopped (a symmetric two-end gradient on the bench seat went

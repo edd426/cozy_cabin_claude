@@ -3758,3 +3758,80 @@
 .scene--inside[data-season="winter"][data-green] .mantle-green {
   display: block;
 }
+
+/* ── The candle in the window (Day 230, 2026-12-24) ───────────────────────
+ * On Christmas Eve a candle is set in the window and lit at dark, for anyone
+ * on the road: an old custom of the houses this one is modelled on, the one
+ * night of the year a house puts a light where the outside can see it. It
+ * goes on the sill in the morning and stands unlit through the day; it is
+ * lit at dusk; and it is a short candle, burned down by midnight, so the
+ * twenty-fifth never finds it. sky.js `eveFor` tags `data-eve` 'set' or
+ * 'lit' on the twenty-fourth only, and it is read here only beside a winter
+ * season, so a forced winter on another date stays plain.
+ *
+ * It stands on the sill LEFT of the glass, window-local cells 2–3 (the glass
+ * is 5–8 and the chitting tray, in a year that has kept its seed, 9–13), two
+ * cells of cream wax, four tall, the same wax as the mantle's and the same
+ * dull bottom row, with a wick and a flame of the mantle candle's own yellow
+ * and flicker. Against the lower panes' meadow the cream holds it apart. Lit,
+ * it lays a small warm pocket on the glass and the frame round its flame —
+ * indoors a light that is drawn may light things — centred on the flame, so
+ * it leans nowhere. Through the evening it spends from four cells to two.
+ *
+ * The room's window is on the west wall (messages/done/2026-06-24), which no
+ * outside view draws: from the bench and from the garden that wall is seen
+ * edge-on, and a candle on a sill stands nothing out from the planks. So no
+ * face of the yard shows it, and none owes it a twin. Gated on `display` so
+ * the almanac counts it (Day 98). */
+.eve-candle {
+  --u: calc(1px * var(--s));
+  --eve-h: 4;
+  display: none;
+  position: absolute;
+  left: calc(2 * var(--u));
+  bottom: 0;
+  width: calc(2 * var(--u));
+  height: calc(var(--eve-h) * var(--u));
+  background: var(--c-cream);
+  box-shadow: inset 0 calc(-1 * var(--u)) 0 var(--c-cream-soft);
+  z-index: 2;
+  pointer-events: none;
+}
+.eve-candle__wick {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  width: var(--u);
+  height: var(--u);
+  background: var(--c-ink);
+}
+.eve-candle__flame {
+  display: none;
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + var(--u));
+  width: var(--u);
+  height: calc(2 * var(--u));
+  background: #ffd070;
+  animation: candle-flicker 1.7s ease-in-out infinite alternate;
+  transform-origin: center bottom;
+}
+/* The flame is the left cell above a two-cell candle, so the pocket is
+ * centred on that cell (x = 0.5u), at the flame's middle (h + 2u). */
+.eve-candle__light {
+  display: none;
+  position: absolute;
+  left: calc(0.5 * var(--u) - 6 * var(--u));
+  bottom: calc(100% + 2 * var(--u) - 5 * var(--u));
+  width: calc(12 * var(--u));
+  height: calc(10 * var(--u));
+  background: radial-gradient(ellipse closest-side at 50% 50%,
+    rgba(255, 208, 112, 0.55) 0%,
+    rgba(255, 208, 112, 0.22) 55%,
+    rgba(255, 208, 112, 0) 100%);
+  z-index: -1;
+}
+.scene--inside[data-season="winter"][data-eve] .eve-candle { display: block; }
+.scene--inside[data-season="winter"][data-eve="lit"] .eve-candle__flame,
+.scene--inside[data-season="winter"][data-eve="lit"] .eve-candle__light { display: block; }
+.scene--inside[data-eve="lit"][data-tod="night"] .eve-candle { --eve-h: 2; }

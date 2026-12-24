@@ -325,6 +325,10 @@ const GALLERY_STATES = [
   // shortest day (sky.js shortestDay) to Twelfth Night; a forced winter carries
   // whatever date CI stands on, so one clock frame inside the twelve days.
   { name: 'inside-green', clock: '2026-12-28T12:00:00', view: GALLERY_INSIDE_VIEW },
+  // the candle in the window (Day 230, 2026-12-24). One night a year (sky.js
+  // eveFor): set on the sill on Christmas Eve, lit at dusk, burned down by
+  // midnight. No forced state carries the date, so one clock frame that evening.
+  { name: 'inside-eve', clock: '2026-12-24T20:00:00', view: GALLERY_INSIDE_VIEW },
   // the hen (Day 229, 2026-12-23). A second robin on the garden's fence from
   // a fortnight after the shortest day (sky.js pairedFor) to the spring; a
   // forced winter carries CI's own date, so one clock frame in late January.

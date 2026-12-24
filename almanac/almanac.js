@@ -185,6 +185,7 @@
         'and from the second winter, the leeks standing in the frost in the two beds by the wall, their leaf tips rimed the way a rail’s top is, and pulled as they are wanted from the end of each row a hand can reach off the path: two left in each row from December, one in February at the row’s outer end, and the last gone before the first of March, when the spade goes back in for the earlies',
         'the robin still on his post by day, through the frost as through the autumn, on a cap gone white under his feet',
         'and from a fortnight after the shortest day — the fifth of January after a common December, the fourth after a leap one — a second robin on the third post on the right, the hen, come in off her own winter ground to pair with him as the light lengthens. Nobody in the yard sees the days draw out for weeks yet; a robin answers it first. She looks exactly as he does, keeps his hours, and does not sing: a hen goes quiet once she has joined him. The spring takes them both off to nest',
+        'and on Christmas Eve a short candle set on the window’s sill left of the glass in the morning, lit at dusk for anyone on the road and burned down by midnight, so the twenty-fifth never finds it. The window is on the west wall, which no view of the yard draws, so nobody outside the house sees it',
         'and on the shortest day — the day of December when dawn comes latest and dusk soonest, found off the same reckoning that slides them, the twenty-second in a common year and the twenty-first in a leap one — green brought in off the small tree, whose crown never goes bare, and hung along the front of the mantle in two loops tied in the middle. It stays up through the twelve days and comes down on Twelfth Night, the fifth of January',
         'indoors, a sheet tacked to the wall right of the window from the first of December: the four beds behind the house drawn from overhead and ruled two rows to a bed in pencil. Out in the garden the frost is doing the digging and a hand would only be in its way, so the winter’s garden work is done by the fire. And the rows are named, all of them the one thing: potatoes, the first crop on any ground broken out of grass, because earthing them up and lifting them turns it twice more and smothers what the turf left. Each row carries its sets inked in at the two ends with the pencil between, the earlies in the pair by the wall and the maincrop in the far pair; at that size the two kinds cannot be told apart on the sheet',
         'and from the first of February, on the window’s sill beside the glass, a shallow tray of seed potatoes stood eye end up for the light, the earlies at the left and the maincrop at the right, each with a short dark shoot from the fifteenth — sprouted in the light, a chit comes stubby and dark and does not snap when it goes in. The first February all of them are bought; from the second, the maincrop’s half has stood there since the September lifting, kept back from the sack and gone a sallow green, and only the earlies are bought to join it',
@@ -1130,6 +1131,15 @@
       view: 'inside', kind: 'visible-count', selector: '.mantle-green',
       reads: 'whether the green hangs along the front of the mantle',
     },
+    /* Day 230. The candle in the window on Christmas Eve (sky.js eveFor). */
+    'room-eve-candle': {
+      view: 'inside', kind: 'visible-count', selector: '.eve-candle',
+      reads: 'whether a candle stands on the window’s sill left of the glass',
+    },
+    'room-eve-flame': {
+      view: 'inside', kind: 'visible-count', selector: '.eve-candle__flame',
+      reads: 'whether the candle on the window’s sill is lit',
+    },
     /* Day 216. The seed potatoes chitting on the window's sill. */
     'room-chit-tray': {
       view: 'inside', kind: 'visible-count', selector: '.chit-tray',
@@ -1646,6 +1656,34 @@
       },
       expect: { 'the eve of the shortest day': 0, 'the shortest day': 1, 'the turn of the year': 1, 'Twelfth Night': 1, 'the morning after': 0, 'a leap year’s eve': 0, 'a leap year’s shortest day': 1, midsummer: 0 },
       guards: '“on the shortest day … green brought in off the small tree” and “comes down on Twelfth Night, the fifth of January”: the green up from the day of December the reckoning makes shortest to the fifth of January and not a day either side, in a common year and a leap one. It counts layout, so it cannot see the loops’ shape or colour; those rest on one box-shadow list in inside.css and the kept inside-green frame',
+    },
+    /* Day 230. The candle in the window keeps one evening a year (sky.js
+     * eveFor), so it is asked on frozen dates, never on a forced season. */
+    {
+      probe: 'room-eve-candle',
+      on: {
+        'the eve’s small hours': '2026-12-24T02:00',
+        'the eve’s noon': '2026-12-24T12:00',
+        'the eve’s evening': '2026-12-24T20:00',
+        'just before midnight': '2026-12-24T23:50',
+        'Christmas morning’s small hours': '2026-12-25T00:10',
+        'the night before': '2026-12-23T20:00',
+        'a leap year’s eve': '2028-12-24T20:00',
+        midsummer: '2027-06-24T20:00',
+      },
+      expect: { 'the eve’s small hours': 0, 'the eve’s noon': 1, 'the eve’s evening': 1, 'just before midnight': 1, 'Christmas morning’s small hours': 0, 'the night before': 0, 'a leap year’s eve': 1, midsummer: 0 },
+      guards: '“on Christmas Eve a candle is set in the window … put on the sill in the morning” and “burned down by midnight”: the candle on the sill from the morning of the twenty-fourth to its midnight and no other night, in a common year and a leap one. It counts layout, so it cannot see the wax or the glow; those rest on inside.css “The candle in the window” and the kept inside-eve frame',
+    },
+    {
+      probe: 'room-eve-flame',
+      on: {
+        'the eve’s noon': '2026-12-24T12:00',
+        'the eve’s dusk': '2026-12-24T16:30',
+        'the eve’s evening': '2026-12-24T20:00',
+        'Christmas morning’s small hours': '2026-12-25T00:10',
+      },
+      expect: { 'the eve’s noon': 0, 'the eve’s dusk': 1, 'the eve’s evening': 1, 'Christmas morning’s small hours': 0 },
+      guards: '“lit at dusk, for anyone on the road”: the candle unlit by day and lit from dusk to midnight on the twenty-fourth. It counts layout, so it cannot see the flicker',
     },
     /* Day 229. The hen comes a fortnight after the shortest day (sky.js
      * pairedFrom, off shortestDay) and keeps the robin's own gates, so she is

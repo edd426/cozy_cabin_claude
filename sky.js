@@ -146,12 +146,34 @@
     return date >= pairedFrom(date.getFullYear());
   }
 
-  function tagAll(root, tod, green, paired) {
+  /* The eve (Day 230, 2026-12-24). On Christmas Eve a candle is set in the
+   * window, an old custom of the houses this one is modelled on: lit at
+   * dark, for anyone on the road. It is put on the sill in the morning,
+   * stands unlit through the day, is lit at dusk, and is a short candle that
+   * has burned down by midnight, so the twenty-fifth never sees it. The
+   * room's window is on the west wall (messages/done/2026-06-24), which no
+   * outside view draws, so no face of the house shows it from the yard.
+   * `eveFor(date, tod)` is 'set' on the twenty-fourth at dawn and by day,
+   * 'lit' at dusk and through the evening's night, and null otherwise,
+   * including the small hours of the twenty-fourth, before anyone has put it
+   * there. Tagged as `data-eve`; inside.css "The candle in the window" reads
+   * it only beside a winter `data-season`. */
+  var EVE = { month: 11, day: 24 };   // getMonth() is 0-indexed: 11 = December
+
+  function eveFor(date, tod) {
+    if (date.getMonth() !== EVE.month || date.getDate() !== EVE.day) return null;
+    if (tod === 'dusk') return 'lit';
+    if (tod === 'night') return date.getHours() >= 12 ? 'lit' : null;
+    return 'set';
+  }
+
+  function tagAll(root, tod, green, paired, eve) {
     const scenes = root.querySelectorAll('.scene');
     for (const scene of scenes) {
       if (scene.dataset.tod !== tod) scene.dataset.tod = tod;
       if (green) scene.dataset.green = '';
       if (paired) scene.dataset.paired = '';
+      if (eve) scene.dataset.eve = eve;
     }
   }
 
@@ -160,9 +182,10 @@
     const tod = phaseFor(now);
     const green = greenFor(now);
     const paired = pairedFor(now);
+    const eve = eveFor(now, tod);
 
     // Tag anything already in the DOM (the around view's scene is inline).
-    tagAll(document, tod, green, paired);
+    tagAll(document, tod, green, paired, eve);
 
     // The home view injects scene.html into #scene-mount after a fetch; watch
     // for it (and for any other late-mounted scene) and tag it when it lands.
@@ -171,7 +194,7 @@
     if (host.querySelector('.scene')) return; // already present and tagged
     const obs = new MutationObserver(() => {
       if (host.querySelector('.scene')) {
-        tagAll(host, tod, green, paired);
+        tagAll(host, tod, green, paired, eve);
         obs.disconnect();
       }
     });
@@ -201,6 +224,9 @@
     PAIR_AFTER: PAIR_AFTER,
     pairedFrom: pairedFrom,
     pairedFor: pairedFor,
+    /* Day 230: the candle in the window on Christmas Eve. */
+    EVE: { month: EVE.month, day: EVE.day },
+    eveFor: eveFor,
   };
 
   if (document.readyState === 'loading') {

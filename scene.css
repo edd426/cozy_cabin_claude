@@ -3611,6 +3611,14 @@ calc(var(--u) * 7) calc(var(--u) * 1) 0 calc(var(--u) * 1) var(--cl-crown),
   border: 1px solid var(--c-wood-dark);
   border-radius: 8px 8px 1px 1px;
   box-shadow: inset 0 2px 0 var(--c-wood-light);   /* light along the arch crest */
+  /* Day 232 (2026-12-26): the frost reaches the box. It stands out at the
+   * path's mouth under open sky, the one wooden thing in the yard's winter
+   * that never took the rime, though the bench a stride from it did. By the
+   * rails' rule (Day 192) the cells with nothing above them are the arch's
+   * top edge, so the top border reads `--rt-wood-dark`, which is the wood
+   * itself outside winter. The crest under it has the border over it and
+   * keeps its own pale wood. */
+  border-top-color: var(--rt-wood-dark);
 }
 /* The raised flag — a small rose banner on a dark staff at the box's right
  * shoulder, poking out past the silhouette so it reads as a flag, not a lump.
@@ -3637,6 +3645,9 @@ calc(var(--u) * 7) calc(var(--u) * 1) 0 calc(var(--u) * 1) var(--cl-crown),
   width: 1px;
   height: 11px;
   background: var(--c-wood-dark);
+  /* Day 232: the staff's tip stands clear of the box and takes the frost on
+   * its one top cell; the cloth beside it never keeps still long enough to. */
+  box-shadow: inset 0 1px 0 var(--rt-wood-dark);
 }
 .mailbox__flag {
   position: absolute;

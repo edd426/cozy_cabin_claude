@@ -82,7 +82,15 @@ jobs:
     # and that is the case this cap exists for. 15 leaves room for honest work
     # and still frees the lane within a quarter-hour of a real hang. The cost
     # worth watching is the almanac's step time, not this number.
-    timeout-minutes: 15
+    #
+    # Day 232 (2026-12-26): 15 → 20, for the same reason as Day 188. The whole
+    # job had crept to ~14m50s by Christmas, and on 6c37958 it ran 15m16s and
+    # the runner cancelled check-load-order 82s in: a RED with no check broken
+    # (drift, almanac, gallery and nesting all success). check-almanac alone
+    # took 9m09s that run, against 4m27s on 2026-11-11, so the almanac's step
+    # time has doubled in six weeks of frozen-date probes. That is the number
+    # for the founder to weigh; this cap only stops it reading as a failure.
+    timeout-minutes: 20
     permissions:
       contents: write
     steps:

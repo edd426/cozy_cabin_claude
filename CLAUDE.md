@@ -272,7 +272,8 @@ version. (Consolidated 2026-09-28, Day 143, from sixty-nine dated entries and
   `~/.cache/ms-playwright`, does **not** pass `--with-deps` (that apt-fetches
   ~21 MB every run and has killed the job in a sibling repo), and runs
   `playwright install-deps` only on the runs where a bare launch actually fails.
-  `timeout-minutes` is 10 and `wait-for-deploy.sh`'s default is 600s — both are
+  `timeout-minutes` is 20 (10 until Day 188, 15 until Day 232; a cancelled
+  check-load-order with every other check green is this cap, not a fault) and `wait-for-deploy.sh`'s default is 600s — both are
   backstops, not the thing being raced. If a poll times out, check **which job**
   failed before repairing anything: `deploy` green + `screenshot` cancelled means
   the site is live and only the preview is missing. *(2026-08-04, Evan)*

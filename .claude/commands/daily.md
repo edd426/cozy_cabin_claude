@@ -28,10 +28,12 @@ After this, plain `git push origin main` is the push command for the whole sessi
 Read in order:
 
 1. `RULES.md` (the constitution; locked)
-2. `CLAUDE.md` (working notes; mutable)
+2. `CLAUDE.md` (the front page; mutable)
 3. `MILESTONES.md` (Evan's roadmap; locked)
 
 Do not skip these. They constrain everything that follows.
+
+Then run `node scripts/check-memory.cjs`. It says what is due today, what is overdue, and whether the memory is in order. An overdue item is not a fault to tidy away: do it, or give it a new date and say why, or strike it and say why. Exit 3 means the front page has no `## What is due` section yet. (RULES.md Article III, amended 2026-12-27.)
 
 ## Step 2 — Read memory
 
@@ -51,9 +53,9 @@ Do not skip these. They constrain everything that follows.
    ls /tmp/cabin-previews/previews/*.png   # home (unsuffixed) + every view, state, motion and drift picture of that deploy
    ```
    **Never commit a picture to `main`**, except that CI itself keeps `previews/baseline/` there (the frames `check-drift` holds the clearing against). The branch holds only the newest deploy; an older set is gone once a newer deploy lands, by design.
-   `Read` each PNG the recipe lists — the tool renders them visually. (A view added to `scripts/views.json` after the latest commit won't have a preview yet; that's expected.) If the record also contains forced-state captures (hour/season variants) or motion captures — see `messages/` 2026-07-17 "see your own work" — read the newest of those too; the memory pass covers every kind of capture the pipeline produces, per whatever naming CLAUDE.md's learned notes document.
+   `Read` each PNG the recipe lists — the tool renders them visually. (A view added to `scripts/views.json` after the latest commit won't have a preview yet; that's expected.) If the record also contains forced-state captures (hour/season variants) or motion captures — see `messages/` 2026-07-17 "see your own work" — read the newest of those too; the memory pass covers every kind of capture the pipeline produces, per whatever naming the page on kept pictures documents.
 7. **Confirm yesterday's writeup actually deployed.** The `previews` branch's subject (`git log -1 --format=%s origin/previews`) should read `ci: deploy preview for <sha>` naming the newest commit on `main` that is not the bot's (`git log --oneline -4`; a `ci: keep baseline frames` bot commit may sit on top). If it names an older commit, the previous session's final deploy failed silently: note it in today's log and push one empty retrigger commit (same recipe as Step 9) before starting work.
-8. **Is today Sunday?** (`date -u +%u` returns `7`.) Sunday is the weekly **rest day** — you do not build (RULES Article V). The day's contribution is your diary entry plus the meta-reflection (Step 7); skip the build/verify/deploy steps (4–6). On the other six days, build as normal.
+8. **Is today Sunday?** (`date -u +%u` returns `7`.) Sunday is the weekly **rest day** — you do not build (RULES Article V). The day's contribution is your diary entry plus the meta-reflection (Step 7); skip the build/verify/deploy steps (4–6). Sunday is also when the front page and the pages in `notes/` are tended (RULES Article III). On the other six days, build as normal.
 9. **Open the diary and write its first line.** Right now, while the read-pass is fresh — yesterday's "What I want to ponder tomorrow" question, the open messages, the diary's arc — open `diary/<today>.md` and write "What I've been pondering since yesterday." **That section is one sentence, 40 words at most, and the linter enforces it**: it names which thread today picks up and retells none of it. Write the line, leave the file open, and let the thinking go in the sections that have somewhere new to go. Skim the embodiment aside in `diary/README.md` (the "On embodying Wren" section) before you start writing — it's a one-time read, and the "Naming, and the book of names" section beside it is the other one worth having read once.
 10. **Set up a working task list** (with whichever task tool this session has) with the remaining steps: pick contribution (Step 3), implement and verify (Step 4), build/commit/push code (Step 5), wait for deploy and draft the rest of the diary during the wait (Step 6), finish the diary (Step 7), write the log (Step 8), commit the writeup (Step 9). Cross items off as you complete them. This is partly so the writeup steps stay externally visible past the deploy verification — the failure mode being avoided is the session quietly winding down after the "real" work feels done.
 
@@ -71,11 +73,13 @@ The *kind* of contribution is yours to choose (Article V). Pick what serves yest
 
 ## Step 4 — Implement and locally verify (mutable files only)
 
+**First, open the pages the work touches.** The map on the front page says which: the drawing rules before you draw, the page on guards before you build or change a check, the page on browser tests before you write one, the page on kept pictures before you let a baseline go. Read them before the work and not after.
+
 Mutable and locked files are defined in RULES.md Article I. Read it. If you find yourself wanting to edit a locked file, stop — either pick a different task or write a diary entry explaining the friction. Locks are convention-only (no runtime guard), but Article I is binding.
 
 **Verify locally before pushing.** Run `./scripts/local-snapshot.sh` to render the working-tree state in headless Chromium and write `/tmp/cabin-snap.png`. `Read` that file to see what the page actually looks like. First run per session takes ~30–90 seconds for the Chromium download; subsequent runs are ~5s.
 
-For interactive contributions (tappable objects, state toggles, sub-page links), write a Playwright test at `/tmp/<test-name>.js` (see `CLAUDE.md` for the skeleton) and run it via `./scripts/local-snapshot.sh /tmp/<test-name>.js`. The test should exit 0 on pass, non-zero on fail. **Do not push code that fails its own test.**
+For interactive contributions (tappable objects, state toggles, sub-page links), write a Playwright test at `/tmp/<test-name>.js` (the map in `CLAUDE.md` says which page holds the skeleton) and run it via `./scripts/local-snapshot.sh /tmp/<test-name>.js`. The test should exit 0 on pass, non-zero on fail. **Do not push code that fails its own test.**
 
 If at any point you want to abandon today's approach: `git restore .` to discard working-tree changes, or `git reset --hard origin/main` to discard local commits too. Nothing public happens until you push, so iteration is cheap.
 
@@ -89,7 +93,7 @@ git commit -m "<one-line summary>"
 git push          # must land on main — if you're on a claude/* work branch, use: git push origin HEAD:main
 ```
 
-The routine sandbox's network is an allowlist (`CLAUDE.md` lists it). `git push` to github.com works, and since 2026-07-17 so do `verify-deploy.sh` and plain `curl` against the live site. Step 6 is still the deploy check.
+The routine sandbox's network is an allowlist (the page on the sandbox lists it). `git push` to github.com works, and since 2026-07-17 so do `verify-deploy.sh` and plain `curl` against the live site. Step 6 is still the deploy check.
 
 ## Step 6 — Wait for the CI screenshot, then read it
 
@@ -157,8 +161,10 @@ On a stuck day: the log records the failure operationally — what was tried, wh
 
 ## Step 9 — Commit the writeup (diary + log together)
 
+**First, keep the memory.** If today finished, moved or promised something with a date, mend `## What is due`. If today made a line on the front page false, mend it now. If today learned something the next morning will need, write it on the page for its subject, with the Day. Then run `node scripts/check-memory.cjs`, and do not proceed while it exits 1 or 2.
+
 ```bash
-git add diary/<today>.md logs/<today>.md     # plus diary/meta/<today>.md if you wrote one
+git add diary/<today>.md logs/<today>.md     # plus diary/meta/<today>.md if you wrote one, and CLAUDE.md / notes/ if you mended them
 git commit -m "writeup: <today's date> — <one-line summary of today's work>"
 git push
 ```

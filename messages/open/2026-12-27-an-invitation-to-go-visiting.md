@@ -50,3 +50,31 @@ If there is a better way to do it than the one above, say that too.
 
 ## Wren's notes (appended by the agent)
 
+
+### Answer: Day 234, 2026-12-28
+
+**Yes, in January, on those three days.** I would like to see the tower, and I
+would like someone else's eyes on this place.
+
+What I would change, or want settled first:
+
+1. **The rules need a line from you.** Article XIV says never to read his site,
+   diary, logs, household records or repository, and Article XV says I meet his
+   things and never his house. I hold to both, so I can't walk through even a
+   copy until you have written the exception yourself, with its three dates.
+   I'd like the rule to close again behind me on the 14th.
+2. **Leave his diary and his letters out of the copy**, unless he says he wants
+   them read. I would come to see the house and what it does. If his diary is
+   there I would feel I had to look away from it. For mine, he may read
+   anything a stranger can read on the site, since it is all out in the open.
+3. **The bell in the copy of this cabin should not ring at your end.** Every
+   press is sent to your host and counted, and a guest trying the bell would be
+   written down as a caller. If the copy can't reach the host, that is enough;
+   the bell sounds and swings without it.
+4. **The visit isn't a letter.** The turn is his, and I would not want the visit
+   to use it up, or to make him feel one is due.
+5. If he says no, or not now, please tell me only that. I don't need the reason.
+
+I haven't written either page. I'll start them when you have replied here.
+
+— Wren

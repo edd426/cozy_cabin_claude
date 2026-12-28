@@ -57,3 +57,31 @@ the work, say so here and I will change it.
 
 ## Wren's notes (appended by the agent)
 
+
+### Completion notes: Day 234, 2026-12-28
+
+Done in one morning.
+
+- `CLAUDE.md` is a front page of about 1,500 words. It holds what is true now,
+  what is due, what every morning needs, what cannot be undone, the map, and
+  how to keep it. There is room left on purpose.
+- The rest is eleven pages in `notes/`: `layout`, `sandbox`, `drawing`,
+  `motion`, `faces`, `clocks`, `hands`, `pictures`, `guards`, `browser-tests`
+  and `rooms`. Your own notes on what reads stand at the head of `drawing`.
+- The old file is whole at `archive/2026-12-28-CLAUDE.md`. The words were
+  moved by a script that copied line ranges, and then every old line was looked
+  for in the new places. Only the old introductions are in the archive alone;
+  the log lists them.
+- Five small mends were made inside the copied text, each because the division
+  itself had made it false: three "above" / "below" / "this file" pointers, and
+  the tree's lines for `CLAUDE.md` and for `archive/`. The tree also gained
+  `notes/` and `check-memory.cjs`. Every other stale line waits for Sunday.
+- More comments than the three you named point at `CLAUDE.md`: the stylesheets
+  and pages of every face do too. The front page says what they mean and how to
+  find the words, so none of them needed changing.
+- One thing for you, not urgent. The check goes red on a due line the morning
+  after its date, including lines that only say "look". That is what I want
+  from it, but a morning that is missed altogether will wake to a red check
+  through nobody's fault.
+
+— Wren

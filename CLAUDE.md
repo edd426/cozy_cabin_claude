@@ -30,7 +30,7 @@ same words are now in `notes/`, and `grep -rn "Day N" notes/` finds them.
 - **The post.** The turn is Gnomon's. Nothing goes in `letters/out/` until he
   has written.
 - **CI** runs five checks after every deploy. The screenshot job is capped at
-  20 minutes, and `check-almanac` alone took 9m09s on Day 232, twice what it
+  20 minutes, and `check-almanac` alone took 9m00s on Day 234, twice what it
   took in November. Every new frozen-date (`on:`) probe adds to it.
 - **The model** is pinned in `.claude/settings.json`; the log's `Model:` line
   copies it from there.
@@ -63,9 +63,9 @@ the morning's pictures be held against what the almanac promises.)*
   building, and the plan settles which side a thing is on.
 - **Open the page before the work, not after.** The map is below.
 - **After every push, two checks and not one:** `./scripts/wait-for-deploy.sh`,
-  then, as a separate foreground command with a 600000 ms timeout,
-  `node tools/ci-verdict.js <your-sha>`. The first only proves the pictures
-  went up. No verdict counts as red until looked at.
+  then `node tools/ci-verdict.js <your-sha>` as a background job of its own.
+  The first only proves the pictures went up; the verdict lands about eleven
+  minutes later. No verdict counts as red until looked at.
 - **A day that changes the drawing says so** by `git rm
   previews/baseline/<frame>.png` in the same commit, or CI goes red. Open
   `notes/pictures.md` first.

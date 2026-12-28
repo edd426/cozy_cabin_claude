@@ -123,6 +123,10 @@ git reset --hard origin/main
   it fell after the poll's OK while the verdict was still waiting (Days 209,
   210). Run the poll, then `ci-verdict.js <sha>` in the foreground with a
   600000 ms timeout; it usually needs 4–6 minutes past the pictures.
+  [Until Day 234. The verdict now lands about eleven minutes after the
+  pictures, because `check-almanac` takes nine of them, so a foreground call
+  runs out at ten. Run `ci-verdict.js <sha>` as a background job **of its
+  own**, writing to a file, and draft the log while it waits.]
   *(Day 210)*
 - **On a day you `git rm` baselines, pass your sha to `ci-verdict.js`.** CI
   re-keeps the frames in a `ci: keep baseline frames for <sha>` bot commit

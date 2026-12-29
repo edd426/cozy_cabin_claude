@@ -4469,7 +4469,7 @@ calc(var(--u) * 7) calc(var(--u) * 1) 0 calc(var(--u) * 1) var(--cl-crown),
  * now ends exactly where that token steps, and the whole 380–599 band gets
  * the layout that was designed to fit it. See
  * messages/done/2026-06-10-phone-breakpoint-blind-spot.md. */
-@media (max-width: 599px) {
+@media all {
   /* Front cabin: drop to 2x by overriding --s; everything else recomputes via
    * the var. bottom moves to 8% to match the other sprites' mobile baseline. */
   .front-cabin         { --s: 2; bottom: 8%; }
@@ -4551,7 +4551,7 @@ calc(var(--u) * 7) calc(var(--u) * 1) 0 calc(var(--u) * 1) var(--cl-crown),
   .sprite--birds       { left: 50%; bottom: calc(8% + 168px); }
 }
 
-@media (max-width: 599px) {
+@media all {
   /* The same foraging round at the 2x patch — same shape, same two blooms,
    * offsets recomputed against the smaller layout (flower--1's head sits 7px
    * left and 1px below the bee's rest here, flower--2's 13px left and 3px
@@ -4594,7 +4594,7 @@ calc(var(--u) * 7) calc(var(--u) * 1) 0 calc(var(--u) * 1) var(--cl-crown),
 /* Day 172: the blossom at the 2x scale. At the foot of the file, after the rule
  * it rebases, because a media query adds no specificity and an earlier one
  * loses (Day 141). Both crowns stand at 2 css px a native cell here. */
-@media (max-width: 599px) {
+@media all {
   .sprite--blossom { --u: 2px; }
 }
 
@@ -4607,7 +4607,7 @@ calc(var(--u) * 7) calc(var(--u) * 1) 0 calc(var(--u) * 1) var(--cl-crown),
  * own 42 (it was 58), and the rick's starts at 50% + 15px. Three pads, edge to
  * edge, sharing no pixel. At the foot of the file, after every rule it
  * rebases (Day 141). */
-@media (max-width: 599px) {
+@media all {
   .bench-touch             { margin-left: -29px; }
   .rick-touch              { left: calc(50% + 15px); bottom: 8%; }
   .sprite--mailbox::before { inset: -6px -1px; }
@@ -4830,7 +4830,7 @@ calc(var(--u) * 7) calc(var(--u) * 1) 0 calc(var(--u) * 1) var(--cl-crown),
     1px 12px 0 0 var(--c-wood-dark),
     2px 12px 0 0 var(--c-wood-dark);
 }
-@media (max-width: 599px) {
+@media all {
   .yard-fence__gate { left: calc(50% + 43px);
   box-shadow:
     17px 1px 0 0 var(--rt-wood-dark),
@@ -5039,7 +5039,7 @@ calc(var(--u) * 7) calc(var(--u) * 1) 0 calc(var(--u) * 1) var(--cl-crown),
     25px 12px 0 0 var(--c-wood-dark),
     26px 12px 0 0 var(--c-wood-dark);
 }
-@media (max-width: 599px) {
+@media all {
   [data-gate="open"] .yard-fence__gate {
     box-shadow:
       17px 1px 0 0 var(--rt-wood-dark),
@@ -5184,7 +5184,7 @@ calc(var(--u) * 7) calc(var(--u) * 1) 0 calc(var(--u) * 1) var(--cl-crown),
   height: calc(111px - 10%); background: var(--c-ink); }
 .yard-butt__gutter { left: calc(50% - 71px); bottom: calc(6% + 119px); width: 3px; height: 1px;
   background: var(--c-ink); }
-@media (max-width: 599px) {
+@media all {
   .yard-butt__cask   { left: calc(50% - 52px); }
   .yard-butt__pipe   { left: calc(50% - 48px); height: calc(71px - 8%); }
   .yard-butt__gutter { left: calc(50% - 49px); bottom: calc(8% + 79px); }
@@ -5213,7 +5213,7 @@ calc(var(--u) * 7) calc(var(--u) * 1) 0 calc(var(--u) * 1) var(--cl-crown),
 .scene[data-season="autumn"][data-put-by] .yard-butt__shoe { display: block; }
 .scene[data-season="winter"] .yard-butt__pipe,
 .scene[data-season="autumn"][data-put-by] .yard-butt__pipe { bottom: calc(16% + 12px); height: calc(107px - 10%); }
-@media (max-width: 599px) {
+@media all {
   .yard-butt__shoe { left: calc(50% - 48px); }
   .scene[data-season="winter"] .yard-butt__pipe,
   .scene[data-season="autumn"][data-put-by] .yard-butt__pipe { height: calc(67px - 8%); }
@@ -5289,7 +5289,7 @@ calc(var(--u) * 7) calc(var(--u) * 1) 0 calc(var(--u) * 1) var(--cl-crown),
   background-position: 0 calc(-1px * var(--s));
 }
 
-@media (max-width: 599px) {
+@media all {
   .rime--ground { --s: 2; }
 }
 
@@ -5717,7 +5717,7 @@ calc(var(--u) * 7) calc(var(--u) * 1) 0 calc(var(--u) * 1) var(--cl-crown),
 .scene[data-season="spring"] .yard-east__leaf {
   filter: brightness(1.08) saturate(1.14) hue-rotate(-6deg);
 }
-@media (max-width: 599px) {
+@media all {
   .yard-east { --s: 2; --near: 8%; --band: 8%; }
 }
 

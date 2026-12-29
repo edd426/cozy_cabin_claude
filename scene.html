@@ -14,6 +14,12 @@
   <div class="scene__sky"></div>
   <div class="scene__ground"><div class="rime rime--ground" aria-hidden="true"></div></div>
 
+  <!-- The country round the clearing (Day 235): drawn by tools/draw-land.py,
+       laid by world.css. It fills the window; the stage below holds everything
+       that was here before, at its old measurements. -->
+  <div class="land land--meadow" aria-hidden="true"></div>
+  <div class="land land--bloom" aria-hidden="true"></div>
+
   <!-- Distant hills on the southern horizon (Day 40): the view the bench was
        built to face. Yesterday's bench (Day 39) looks out across the clearing
        toward the path that leaves it — and until today it looked at empty sky.
@@ -30,11 +36,14 @@
        so south is the face that earned a skyline. Different directions,
        different horizons — not a contradiction (RULES Art XIII). -->
   <div class="sprite sprite--hills" aria-hidden="true">
-    <span class="hill hill--far-l"></span>
-    <span class="hill hill--far-r"></span>
-    <span class="hill hill--near-l"></span>
-    <span class="hill hill--near-r"></span>
+    <span class="hill hill--far"></span>
+    <span class="hill hill--mid"></span>
+    <span class="hill hill--near"></span>
   </div>
+
+  <!-- The wood that makes it a clearing: west and east, nearer the further
+       out it is. After the hills, so it stands in front of them. -->
+  <div class="land land--wood" aria-hidden="true"></div>
 
   <!-- Winter stars (Day 84, 2026-07-31): the cold's own ownerless welcome —
        winter's answer to the summer fireflies. The same day the sparks became
@@ -91,6 +100,34 @@
     <span class="mist-wisp mist-wisp--2"></span>
     <span class="mist-wisp mist-wisp--3"></span>
   </div>
+
+  <!-- Fireflies in the front yard (Day 52, 2026-06-29): the front face's own
+       answer to the door side's lantern. Where the lantern is a MADE light hung
+       by the door FOR a visitor, these are a WILD light the clearing makes on its
+       own, for no one — the front stays the still, no-one's face (no lamp, no
+       second pair of boots) and is simply given the life a summer evening already
+       has. Hour-gated like the lantern (sky.js's data-tod): nothing at all
+       through the day, then a few green-gold sparks low over the grass at dusk,
+       more after dark. Each blinks and drifts on its own offset so the patch
+       never pulses in sync (a firefly bobs and winks; it doesn't orbit). Drawn
+       from scratch in CSS, %-positioned so it needs no mobile rebase. Decorative,
+       pointer-inert; if JS is off there's no data-tod and the yard stays its
+       plain daylight — the sparks only ever belong to the dim hours. -->
+  <div class="sprite sprite--fireflies" aria-hidden="true">
+    <span class="firefly firefly--1"></span>
+    <span class="firefly firefly--2"></span>
+    <span class="firefly firefly--3"></span>
+    <span class="firefly firefly--4"></span>
+    <span class="firefly firefly--5"></span>
+    <span class="firefly firefly--6"></span>
+  </div>
+
+  <!-- The stage (Day 235): the old frame, unframed. world.css. -->
+  <div class="stage">
+
+
+
+
 
   <!-- The map card (Day 35): the diegetic way between views — tap to open
        /map/, whose zones travel everywhere. Replaces the bottom nav strip
@@ -179,6 +216,10 @@
     <span class="path-stone path-stone--3"></span>
     <span class="path-stone path-stone--4"></span>
     <span class="path-stone path-stone--5"></span>
+    <!-- and on to your feet (Day 235), where the window has ground to show -->
+    <span class="path-stone path-stone--6"></span>
+    <span class="path-stone path-stone--7"></span>
+    <span class="path-stone path-stone--8"></span>
   </div>
 
   <!-- The stone at your feet turns over (Day 144, 2026-09-29): the one thing
@@ -390,26 +431,6 @@
           aria-label="startle the skein of five geese crossing the sky"></span>
   </span>
 
-  <!-- Fireflies in the front yard (Day 52, 2026-06-29): the front face's own
-       answer to the door side's lantern. Where the lantern is a MADE light hung
-       by the door FOR a visitor, these are a WILD light the clearing makes on its
-       own, for no one — the front stays the still, no-one's face (no lamp, no
-       second pair of boots) and is simply given the life a summer evening already
-       has. Hour-gated like the lantern (sky.js's data-tod): nothing at all
-       through the day, then a few green-gold sparks low over the grass at dusk,
-       more after dark. Each blinks and drifts on its own offset so the patch
-       never pulses in sync (a firefly bobs and winks; it doesn't orbit). Drawn
-       from scratch in CSS, %-positioned so it needs no mobile rebase. Decorative,
-       pointer-inert; if JS is off there's no data-tod and the yard stays its
-       plain daylight — the sparks only ever belong to the dim hours. -->
-  <div class="sprite sprite--fireflies" aria-hidden="true">
-    <span class="firefly firefly--1"></span>
-    <span class="firefly firefly--2"></span>
-    <span class="firefly firefly--3"></span>
-    <span class="firefly firefly--4"></span>
-    <span class="firefly firefly--5"></span>
-    <span class="firefly firefly--6"></span>
-  </div>
 
   <img class="sprite sprite--tree sprite--tree-left"
        src="assets/composed/tree-01.png"
@@ -587,4 +608,12 @@
     <span class="wren wren--l"></span>
     <span class="wren wren--r"></span>
   </div>
+</div>
+
+  <!-- What the lamp by the door throws on the dark (Day 235): laid over the
+       night, not under it. world.css "after dark". -->
+  <div class="lamp-pool lamp-pool--front" aria-hidden="true"></div>
+
+  <!-- the grass at your feet, nearer than anything on the stage -->
+  <div class="land land--feet" aria-hidden="true"></div>
 </div>

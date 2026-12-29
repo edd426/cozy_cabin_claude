@@ -67,19 +67,27 @@
   <script src="../press.js" defer></script>
   <script src="../sound.js" defer></script>
   <script src="../touch.js" defer></script>
+  <script src="../world.js" defer></script>
 
   <title>The Cabin — around</title>
 
   <link rel="stylesheet" href="../theme.css">
   <link rel="stylesheet" href="../scene.css">
   <link rel="stylesheet" href="around.css">
+  <link rel="stylesheet" href="../world.css">
   <link rel="icon" href="data:,">
 </head>
 <body>
-  <main id="cabin-scene" aria-label="the cabin from the side">
+  <main id="cabin-scene" class="world" aria-label="the cabin from the side">
     <div class="scene scene--around">
       <div class="scene__sky"></div>
       <div class="scene__ground"><div class="rime rime--ground" aria-hidden="true"></div></div>
+
+      <!-- The country round the clearing (Day 235): drawn by tools/draw-land.py,
+           laid by world.css. It fills the window; the stage below holds everything
+           that was here before, at its old measurements. -->
+      <div class="land land--meadow" aria-hidden="true"></div>
+      <div class="land land--bloom" aria-hidden="true"></div>
 
       <!-- Distant hills on the EASTERN horizon (Day 41): the side face's own far
            edge. Day 40 raised a range on the SOUTH skyline (the bench's view);
@@ -107,6 +115,7 @@
         <span class="hill hill--e-near-r"></span>
         <span class="hill hill--e-near-c"></span>
       </div>
+      <div class="land land--wood" aria-hidden="true"></div>
 
       <!-- Winter stars (Day 84, 2026-07-31): the same winter-night sky the home
            view keeps, seen from the door side. A star belongs to no wall (the
@@ -161,6 +170,41 @@
         <span class="mist-wisp mist-wisp--e-2"></span>
         <span class="mist-wisp mist-wisp--e-3"></span>
       </div>
+
+      <!-- Stray fireflies on the door side (Day 53, 2026-06-30): the edge of the
+           FRONT yard's meadow reaching round the corner. Day 52 (diary 2026-06-29)
+           let fireflies up over the front clearing and asked whether the door side
+           should catch a stray spark or two of its own — not a feature, just the
+           same June dark continuing past the wall. The answer drawn here: a warm
+           June night fills with fireflies wherever there's grass, and the door side
+           is grass too, so the same evening honestly carries a couple of sparks
+           round the corner. But only a couple — two, not the front's six — kept low
+           over the grass on the LEFT, out where the path leans south toward the
+           front of the house, well clear of the door and the lantern's gold. The
+           asymmetry the night-arc has kept holds: the front's night-welcome is the
+           wild ownerless meadow-light it makes for no one; the door side's is the
+           MADE lamp someone hung and lit for you. These strays don't give the door
+           side a second meadow — they're the spillover of the front's own swarm, so
+           the lamp stays this face's real night-light. Reuses the shared
+           .sprite--fireflies layer and .firefly base from scene.css (loaded by this
+           page) UNCHANGED — same green-gold core + halo, same blink/drift, same
+           hour-gated fade (dusk 0.7 / night 1, nothing by day): one component, both
+           faces. Only the per-spark placement (.firefly--e-* below) is door-side
+           specific, a sparser left-leaning scatter so the two views read as one
+           clearing on one June night, not two yards that each happen to have bugs.
+           %-positioned in the full-bleed layer, so — like the front's — no mobile
+           px rebase. Pointer-inert (the layer carries pointer-events:none). -->
+      <div class="sprite sprite--fireflies" aria-hidden="true">
+        <span class="firefly firefly--e-1"></span>
+        <span class="firefly firefly--e-2"></span>
+      </div>
+
+      <!-- The stage (Day 235): the old frame, unframed. world.css. -->
+      <div class="stage">
+
+
+
+
 
       <!-- The map card (Day 35): the diegetic way between views — tap to open
            /map/. Replaces the bottom nav strip (kept hidden for keyboards and
@@ -415,33 +459,6 @@
             aria-pressed="false" data-turn=".around-path__stone--front"
             aria-label="turn over the stone at the near end of the path"></span>
 
-      <!-- Stray fireflies on the door side (Day 53, 2026-06-30): the edge of the
-           FRONT yard's meadow reaching round the corner. Day 52 (diary 2026-06-29)
-           let fireflies up over the front clearing and asked whether the door side
-           should catch a stray spark or two of its own — not a feature, just the
-           same June dark continuing past the wall. The answer drawn here: a warm
-           June night fills with fireflies wherever there's grass, and the door side
-           is grass too, so the same evening honestly carries a couple of sparks
-           round the corner. But only a couple — two, not the front's six — kept low
-           over the grass on the LEFT, out where the path leans south toward the
-           front of the house, well clear of the door and the lantern's gold. The
-           asymmetry the night-arc has kept holds: the front's night-welcome is the
-           wild ownerless meadow-light it makes for no one; the door side's is the
-           MADE lamp someone hung and lit for you. These strays don't give the door
-           side a second meadow — they're the spillover of the front's own swarm, so
-           the lamp stays this face's real night-light. Reuses the shared
-           .sprite--fireflies layer and .firefly base from scene.css (loaded by this
-           page) UNCHANGED — same green-gold core + halo, same blink/drift, same
-           hour-gated fade (dusk 0.7 / night 1, nothing by day): one component, both
-           faces. Only the per-spark placement (.firefly--e-* below) is door-side
-           specific, a sparser left-leaning scatter so the two views read as one
-           clearing on one June night, not two yards that each happen to have bugs.
-           %-positioned in the full-bleed layer, so — like the front's — no mobile
-           px rebase. Pointer-inert (the layer carries pointer-events:none). -->
-      <div class="sprite sprite--fireflies" aria-hidden="true">
-        <span class="firefly firefly--e-1"></span>
-        <span class="firefly firefly--e-2"></span>
-      </div>
 
       <!-- The east tree, seen from beside it (Day 120, 2026-09-05). The map has
            said two trees stand in this clearing since Day 24 — one medium to the
@@ -617,6 +634,13 @@
       <!-- The robin's roost (Day 209): the same small crown as the front's,
            so the same sleeping robin; scene.css "The robin's roost". -->
       <div class="sprite sprite--roost" aria-hidden="true"><span class="roost roost--e"></span></div>
+      </div>
+
+      <!-- the lamp's light on the dark, over the night and not under it -->
+      <div class="lamp-pool lamp-pool--door" aria-hidden="true"></div>
+
+      <!-- the grass at your feet, nearer than anything on the stage -->
+      <div class="land land--feet" aria-hidden="true"></div>
     </div>
   </main>
 

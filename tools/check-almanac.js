@@ -213,11 +213,24 @@ const VIEW_PATH = { home: '', around: 'around/', inside: 'inside/', map: 'map/',
  * transitions (all 1.6s) to have finished moving. Same figure the gallery uses. */
 const SETTLE_MS = 2000;
 
-/* Phone-band viewport, so what gets measured is the layout a visitor actually
- * stands in (RULES Art VIII). Every check compares readings against each other
- * or against a count, so nothing here depends on which breakpoint is active —
- * but if one ever did, this is the one it should be true at. */
-const VIEWPORT = { width: 375, height: 800 };
+/* Day 235. The one window size at which the whole stage is on the glass and the
+ * zoom is 1 (world.css: 600 wide or more and under 500 tall), so a reading in px
+ * is a reading in the px the drawing is written in. It was 375x800 until the
+ * clearing became wider than a phone: the readings taken off pictures then
+ * found both trees NOT FOUND, because they were standing off the glass. There is
+ * one layout now, so no other size has different rules to be true at. */
+const VIEWPORT = { width: 640, height: 300 };
+
+/* Day 235. Visits run a few at a time. Each has a browser context of its own and
+ * shares nothing, and waiting for one page to settle is no reason for the next
+ * not to start. One after another they took nine minutes of CI's twenty. */
+const AT_ONCE = Math.max(1, Number(process.env.ALMANAC_AT_ONCE || 3));
+
+async function together(jobs) {
+  const queue = jobs.slice();
+  const hand = async () => { while (queue.length) await queue.shift()(); };
+  await Promise.all(Array.from({ length: AT_ONCE }, hand));
+}
 
 function launchOpts() {
   const exe = process.env.COZY_CABIN_CHROMIUM_PATH;
@@ -2378,6 +2391,7 @@ async function main() {
 
     // 2. Visit each state, on each view that state owes a reading.
     const readings = {};
+    const visits = [];
     for (const { state, views, probeNames } of workNeeded(CHECKS, PROBES)) {
       const key = keyOf(state);
       readings[key] = {};
@@ -2386,10 +2400,12 @@ async function main() {
           Object.entries(PROBES).filter(
             ([name, p]) => p.view === view && probeNames.has(name))
         );
-        Object.assign(readings[key],
-                      await readState(browser, base, view, state, forView));
+        visits.push(async () => {
+          const got = await readState(browser, base, view, state, forView);
+          Object.assign(readings[key], got);
+          console.log(`check-almanac: read ${key} (${view})`);
+        });
       }
-      console.log(`check-almanac: read ${key} (${views.join(', ')})`);
     }
 
     // 2a. The `on` checks (Day 113) name dates rather than tags. Each distinct
@@ -2412,10 +2428,13 @@ async function main() {
         Object.entries(PROBES).filter(([, p]) => p.view === view)
       );
       const key = dateKeyOf(iso);
-      readings[key] = Object.assign(readings[key] || {},
-                                    await readOn(browser, base, view, iso, forView));
-      console.log(`check-almanac: read ${view} on a clock frozen to ${iso}`);
+      visits.push(async () => {
+        const got = await readOn(browser, base, view, iso, forView);
+        readings[key] = Object.assign(readings[key] || {}, got);
+        console.log(`check-almanac: read ${view} on a clock frozen to ${iso}`);
+      });
     }
+    await together(visits);
 
     // 2c. The derives checks (Day 134) force no state either, and read no
     // element — each asks the reckoning on a page of its own. Two checks, two

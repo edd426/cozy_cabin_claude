@@ -6260,7 +6260,7 @@
 }
 
 /* ── 2x, at the foot of the file ──────────────────────────────────────── */
-@media (max-width: 599px) {
+@media all {
   .back-cabin                    { --s: 2; bottom: 16%; }
   .scene--back .sprite--smoke    { bottom: calc(16% + 152px); }
   .back-tree--w                  { bottom: 18%; }
@@ -6343,7 +6343,7 @@ calc(1 * var(--u)) calc(1 * var(--u)) 0 0 var(--c-wood-dark),
   width: var(--u); height: calc(32 * var(--u)); background: var(--c-ink); }
 .butt__gutter { left: calc(50% + 23 * var(--u)); bottom: calc(var(--foot) + 39 * var(--u));
   width: calc(2 * var(--u)); height: var(--u); background: var(--c-ink); }
-@media (max-width: 599px) {
+@media all {
   .butt { --s: 2; --foot: 16%; }
 }
 /* The butt in winter (Day 185; scene.css "The butt in winter" has the why):
@@ -6597,7 +6597,7 @@ calc(1 * var(--u)) calc(1 * var(--u)) 0 0 var(--c-wood-dark),
   outline: 2px solid var(--c-rose);
   outline-offset: 2px;
 }
-@media (max-width: 599px) {
+@media all {
   .robin-perch { --s: 2; --foot: 16%; }
   .robin-touch { --s: 2; --foot: 16%; }
 }
@@ -6624,7 +6624,7 @@ calc(1 * var(--u)) calc(1 * var(--u)) 0 0 var(--c-wood-dark),
   width: calc(15px * 3);
   height: calc(24px * 3);
 }
-@media (max-width: 599px) {
+@media all {
   .back-crown-touch--w { bottom: 18%; width: calc(28px * 2); height: calc(33px * 2); }
   .back-crown-touch--e { bottom: calc(13% + 9px * 2); width: calc(15px * 2); height: calc(24px * 2); }
 }
@@ -6675,7 +6675,7 @@ calc(1 * var(--u)) calc(1 * var(--u)) 0 0 var(--c-wood-dark),
 }
 .back-crowns--w { z-index: 1; translate: 0 -8%; }
 .back-crowns--e { z-index: 3; translate: 0 1%; }
-@media (max-width: 599px) {
+@media all {
   .back-crowns--w { translate: 0 -4%; }
   .back-crowns--e { translate: 0 5%; }
 }

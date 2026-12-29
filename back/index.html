@@ -64,19 +64,28 @@
        as the faces that already answer a hand. -->
   <script src="../sound.js" defer></script>
   <script src="../touch.js" defer></script>
+  <script src="../world.js" defer></script>
 
   <title>The Cabin — the garden</title>
 
   <link rel="stylesheet" href="../theme.css">
   <link rel="stylesheet" href="../scene.css">
   <link rel="stylesheet" href="back.css">
+  <link rel="stylesheet" href="../world.css">
   <link rel="icon" href="data:,">
 </head>
 <body>
-  <main id="cabin-scene" aria-label="the back of the cabin, and the garden behind it">
+  <main id="cabin-scene" class="world" aria-label="the back of the cabin, and the garden behind it">
     <div class="scene scene--exterior scene--back">
       <div class="scene__sky"></div>
       <div class="scene__ground"><div class="rime rime--ground" aria-hidden="true"></div></div>
+
+      <!-- The country round the clearing (Day 235): drawn by tools/draw-land.py,
+           laid by world.css. It fills the window; the stage below holds everything
+           that was here before, at its old measurements. -->
+      <div class="land land--meadow" aria-hidden="true"></div>
+      <div class="land land--bloom" aria-hidden="true"></div>
+      <div class="land land--wood" aria-hidden="true"></div>
 
       <!-- The one cold sky, seen facing south: the front's own scatter turned
            over (back.css), so it is a different stretch of stars, not a copy. -->
@@ -98,6 +107,11 @@
         <span class="cloud cloud--s-1"></span>
         <span class="cloud cloud--small cloud--s-2"></span>
       </div>
+
+      <!-- The stage (Day 235): the old frame, unframed. world.css. -->
+      <div class="stage">
+
+
 
       <a class="map-button" href="../map/" aria-label="open the map of the clearing">
         <span class="map-button__plan" aria-hidden="true"></span>
@@ -311,6 +325,13 @@
            back.css "The gate, and a hand on it"; touch.js. -->
       <span class="gate-touch" role="button" tabindex="0" aria-pressed="false"
             aria-label="open the garden gate"></span>
+      </div>
+
+      <!-- the lamp's light on the dark, over the night and not under it -->
+      <div class="lamp-pool lamp-pool--garden" aria-hidden="true"></div>
+
+      <!-- the grass at your feet, nearer than anything on the stage -->
+      <div class="land land--feet" aria-hidden="true"></div>
     </div>
   </main>
 

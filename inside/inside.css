@@ -2636,7 +2636,7 @@
 /* Phone-and-narrow: scale 3x → 2x below 600px, mirroring scene.css and
  * around.css (Day 34: threshold widened from 379px so real 390–430px phones
  * stop landing in the desktop branch — see scene.css's breakpoint note). */
-@media (max-width: 599px) {
+@media all {
   .inside__wall {
     background:
       repeating-linear-gradient(
@@ -3020,7 +3020,7 @@
  * does not scale with --s, so unlike the firebox it needs both lines: the
  * cloak's middle sits 40px left of centre on a phone (its right edge at 34, its
  * width 12) where it sits 59px left at the desktop scale. */
-@media (max-width: 599px) {
+@media all {
   .fire-touch { --s: 2; }
   .coat-touch {
     --s: 2;
@@ -3633,7 +3633,7 @@
 
 /* Rebased to 2x at the foot of the file, after the base rule (Day 141): the
  * window's left edge is 50% + 28px on this scale. */
-@media (max-width: 599px) {
+@media all {
   .earlies-basket { --s: 2; }
   .store-shelf { --s: 2; }
   .sowing-plan {

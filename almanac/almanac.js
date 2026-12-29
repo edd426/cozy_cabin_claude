@@ -237,7 +237,7 @@
     },
     day: function (season) {
       return [
-        'no wash at all — the plain cream clearing this place was born in, the long neutral middle of the day',
+        'no wash at all — cream low down over the hills and a thin blue-green overhead, the long neutral middle of the day',
         'no fog, no lantern, nothing lit; the lamp by the door is only a fixture waiting',
         'the candle full on the mantle, and the sprig at its fullest lean toward the glass around midday',
         'the hearth standing its full three tiers, the tip licking the lintel — whatever size the season has made of it, this is the hour it is up',
@@ -266,8 +266,8 @@
     },
     night: function (season) {
       return [
-        'a quiet dusk-blue over the frame, deep but never black',
-        'the lantern by the door burning with its soft halo — the one warm point on a blue-washed wall, and from the bench the same lamp seen side-on just past the house’s right corner, and from the garden past its left',
+        'a blue dark over the frame, sky and grass both, deep but never black',
+        'the lantern by the door burning with its soft halo and a round of warm light thrown on the dark about it — the one warm point on a blue-washed wall, and from the bench the same lamp seen side-on just past the house’s right corner, and from the garden past its left',
         'the candle down to three, a low stub with its flame guttering close to the mantle, and the glow it lays on the brick sunk with it',
         'the sprig standing straight and resting, with nothing left in the glass to reach for',
         'the little plan in the corner of the yard taking the dark like the paper it is drawn on — it depicts no hour, but it hangs in this sky and is lit like it, year and night together; the same card pinned up indoors takes none, the room having turned the light back at its door',

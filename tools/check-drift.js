@@ -172,7 +172,7 @@ const BASELINE_DIR = path.join(__dirname, '..', 'previews', 'baseline');
  * `viewport` instead; the last of FRAMES does, because the yard is laid out
  * twice and a narrow-only guard defends only half of it (see blind note 4). */
 const VIEWPORT = { width: 375, height: 800 };
-const WIDE_VIEWPORT = { width: 900, height: 900 };
+const WIDE_VIEWPORT = { width: 1200, height: 750 };
 
 /* The washes transition over 1.6s; the same 2s screenshot.js waits. */
 const WASH_SETTLE_MS = 2000;
@@ -249,10 +249,9 @@ const FRAMES = [
    * 129: it holds no animation whatever, which is why it was the one frame the
    * new pin did not move and the only kept picture that survived that day. */
   { name: 'map-summer-day', view: 'map/', clock: '2026-06-15T12:00' },
-  /* and the same front yard at the 3x layout's own width, where a different
-   * set of rules is in force. Below 600px theme.css caps the column and the
-   * `max-width: 599px` block takes over, so a change made only in a base rule
-   * lands here and nowhere in the five frames above. */
+  /* and the same front yard on a wide window (Day 235), which is the same layout
+   * at world.css's next zoom. What it holds that the narrow frames cannot is the
+   * country past the stage: the wood on both sides, and both yard trees. */
   {
     name: 'home-summer-day-wide',
     view: '',
@@ -373,6 +372,9 @@ async function captureFrame(browser, base, frame) {
     await page.waitForTimeout(WASH_SETTLE_MS);
     const pin = await page.evaluate(pinAnimations, PIN_AT_MS);
     await page.waitForTimeout(PIN_SETTLE_MS);
+    /* Day 235. The label lies over the picture now, and it carries the day's own
+     * number and sha, so every frame would drift every morning. */
+    await page.addStyleTag({ content: '.world ~ #day-marker { visibility: hidden }' });
     const clip = await page.evaluate(measureSceneClip, INSET);
     if (!clip || clip.width < 1 || clip.height < 1) {
       throw new Error(`no measurable .scene on ${url}`);

@@ -160,6 +160,12 @@ const fs = require('fs');
 const path = require('path');
 
 const NARROW_VIEWPORT = { width: 375, height: 800 };
+// Day 235: the faces fill whatever window they are given, so the record needs a
+// wide one too. Scale 1: it is already the largest picture kept.
+const WIDE_VIEWPORT = { width: 1440, height: 900 };
+// And the films need the whole stage at zoom 1 (world.css), or a crown stands off
+// the glass. This is the old frame's own shape, so a strip is the size it was.
+const MOTION_VIEWPORT = { width: 336, height: 260 };
 const PHONE_VIEWPORT  = { width: 390, height: 844 };
 
 // --gallery mode config. Each state forces both gated attributes so the OTHER
@@ -557,10 +563,10 @@ const MOTION_CROSS_ROWS = [
 // to spare; the row labels still identify which face is which.
 const MOTION_CROSS_KEEP_FRAC = 0.62;
 
-async function capture(browser, fullUrl, outPath, viewport = NARROW_VIEWPORT, fullPage = true) {
+async function capture(browser, fullUrl, outPath, viewport = NARROW_VIEWPORT, fullPage = true, scale = 2) {
   const context = await browser.newContext({
     viewport,
-    deviceScaleFactor: 2,
+    deviceScaleFactor: scale,
   });
   const page = await context.newPage();
   console.log(`screenshot: navigating to ${fullUrl}`);
@@ -632,6 +638,8 @@ async function manifestRun(manifestPath, baseUrl, outDir, dateTag, shaShort) {
       // Real-phone-width sibling capture — the 380–440px band guard.
       const phonePath = path.join(outDir, `${dateTag}-${shaShort}${suffix}-phone.png`);
       await capture(browser, fullUrl, phonePath, PHONE_VIEWPORT);
+      const widePath = path.join(outDir, `${dateTag}-${shaShort}${suffix}-wide.png`);
+      await capture(browser, fullUrl, widePath, WIDE_VIEWPORT, true, 1);
     }
   } finally {
     await browser.close();
@@ -639,7 +647,7 @@ async function manifestRun(manifestPath, baseUrl, outDir, dateTag, shaShort) {
   const scenes  = views.filter(v => (v.kind || 'scene') === 'scene').length;
   const records = views.length - scenes;
   console.log(
-    `screenshot: done — ${scenes} scene view(s) at 2 widths` +
+    `screenshot: done — ${scenes} scene view(s) at 3 widths` +
     (records ? `, ${records} record room(s) at 1 width, viewport only` : '')
   );
 }
@@ -849,7 +857,7 @@ async function measureCropWindow(page, around, margin) {
 async function captureMotion(browser, fullUrl, outPath, clip) {
   const viewLabel = MOTION_VIEW_LABEL[clip.view || MOTION_VIEW] || (clip.view || 'home');
   const shotContext = await browser.newContext({
-    viewport: NARROW_VIEWPORT,
+    viewport: MOTION_VIEWPORT,
     deviceScaleFactor: 1,
   });
   const frames = [];
@@ -871,6 +879,8 @@ async function captureMotion(browser, fullUrl, outPath, clip) {
       }
     }, clip);
     await page.waitForTimeout(WASH_SETTLE_MS);
+    // The day label lies over the picture since Day 235; a film is of the yard.
+    await page.addStyleTag({ content: '#day-marker { visibility: hidden }' });
     const sceneEl = page.locator('.scene').first();
 
     if (clip.seek) {
@@ -968,7 +978,7 @@ async function motionRun(baseUrl, outDir, dateTag, shaShort) {
 // cross-view strip can reuse it per face. Returns an array of base64 PNG data URLs.
 async function grabSceneFrames(browser, fullUrl, state) {
   const context = await browser.newContext({
-    viewport: NARROW_VIEWPORT,
+    viewport: MOTION_VIEWPORT,
     deviceScaleFactor: 1,
   });
   const frames = [];
@@ -987,6 +997,8 @@ async function grabSceneFrames(browser, fullUrl, state) {
       }
     }, state);
     await page.waitForTimeout(WASH_SETTLE_MS);
+    // The day label lies over the picture since Day 235; a film is of the yard.
+    await page.addStyleTag({ content: '#day-marker { visibility: hidden }' });
     const sceneEl = page.locator('.scene').first();
     for (let f = 0; f < MOTION_FRAMES; f++) {
       const buf = await sceneEl.screenshot();

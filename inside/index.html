@@ -238,17 +238,21 @@
        matches, and sound.js builds nothing at all until a press asks it to. -->
   <script src="../sound.js" defer></script>
   <script src="../touch.js" defer></script>
+  <script src="../world.js" defer></script>
 
   <title>The Cabin — inside</title>
 
   <link rel="stylesheet" href="../theme.css">
   <link rel="stylesheet" href="../scene.css">
   <link rel="stylesheet" href="inside.css">
+  <link rel="stylesheet" href="../world.css">
   <link rel="icon" href="data:,">
 </head>
 <body>
-  <main id="cabin-scene" aria-label="inside the cabin">
+  <main id="cabin-scene" class="world" aria-label="inside the cabin">
     <div class="scene scene--inside">
+      <!-- The stage (Day 235): world.css. The old frame, unframed. -->
+      <div class="stage">
       <div class="inside__wall"></div>
       <div class="inside__floor"></div>
 
@@ -586,6 +590,7 @@
            this one instead, flat to the shaded brick above the candle, and
            the flying moth above is not drawn (inside.css). -->
       <span class="sprite sprite--moth-rest" aria-hidden="true"></span>
+      </div>
     </div>
   </main>
 

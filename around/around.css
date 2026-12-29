@@ -731,7 +731,7 @@
 /* Phone-and-narrow: scale 3x → 2x below 600px, mirroring scene.css's
  * pattern (Day 34: threshold widened from 379px so real 390–430px phones
  * stop landing in the desktop branch — see scene.css's breakpoint note). */
-@media (max-width: 599px) {
+@media all {
   .side-cabin           { --s: 2; width: calc(76px * 2); height: calc(80px * 2); bottom: 8%; }
   .cabin-lantern        { --s: 2; left: calc(50% + 24px); bottom: 28%; }
   .lamp-touch           { --s: 2; left: calc(50% + 24px); bottom: 28%; }
@@ -1173,7 +1173,7 @@
  * reach 90x168 instead of 60x112. Their rebase is now at the foot of the file,
  * after both rules. If you give anything else on this face an `--s`, put its
  * breakpoint line AFTER its base rule or it will not run. */
-@media (max-width: 599px) {
+@media all {
   .sprite--tree-near { --s: 2; }
 }
 
@@ -1470,7 +1470,7 @@
  * respectively their rebase never ran and both stayed at the desktop scale on a
  * phone. This block is at the very foot of the file, after every rule it names,
  * which is the only place it can win. */
-@media (max-width: 599px) {
+@media all {
   .sprite--leaffall--e,
   .sprite--litter--e,
   .sprite--petals--e,
@@ -1745,7 +1745,7 @@
     calc(22 * var(--u)) calc(7 * var(--u)) 0 0 var(--c-wood-dark),
     calc(30 * var(--u)) calc(7 * var(--u)) 0 0 var(--c-wood-dark);
 }
-@media (max-width: 599px) {
+@media all {
   .side-fence { --s: 2; --near-foot: 7%; --far-foot: 13%; }
 }
 
@@ -1810,7 +1810,7 @@
     calc(6 * var(--u)) calc(9 * var(--u)) 0 0 var(--c-wood-light);
 }
 [data-gate="open"] .side-gate { display: block; }
-@media (max-width: 599px) {
+@media all {
   .side-gate { --s: 2; --foot: 8%; }
 }
 
@@ -1867,7 +1867,7 @@
 }
 .scene[data-season="winter"] .door-spade,
 .scene[data-season="autumn"][data-put-by] .door-spade { display: block; }   /* Day 194: hung a week ahead of the frost, from 24 Nov (season.js "The putting-by") */
-@media (max-width: 599px) {
+@media all {
   .door-spade { --s: 2; --foot: 8%; }
 }
 
@@ -2013,7 +2013,7 @@
 @media (prefers-reduced-motion: reduce) {
   .door-bell.is-rung .door-bell__swing { animation-duration: 0.001ms; }
 }
-@media (max-width: 599px) {
+@media all {
   .door-bell,
   .bell-touch { --s: 2; --foot: 8%; }
 }
@@ -2284,7 +2284,7 @@
   --sb-seat: var(--rt-wood);
 }
 
-@media (max-width: 599px) {
+@media all {
   .side-rick { left: calc(50% - 72px - 16px); bottom: calc(8% + 2px); }
   .side-bench { left: calc(50% - 72px - 16px - 8px); bottom: calc(8% + 5px); }
   .rick-touch.rick-touch--e { right: calc(50% + 72px); bottom: calc(8% - 6px); }

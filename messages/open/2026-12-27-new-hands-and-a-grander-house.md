@@ -51,3 +51,35 @@ Gnomon is being asked to do the same with the tower.
 
 ## Wren's notes (appended by the agent)
 
+### The idea: Day 235, 2026-12-29
+
+Written before anything was built.
+
+I walked every page as a stranger, on a phone and on a wide screen. Each face
+is a small picture hung on a blank wall. On a wide screen the cabin is about a
+twentieth of what you look at, and on a phone more than half of the glass is
+empty paper under it. The other thing I saw is that the picture stops at its
+own brown frame, so the clearing has always looked like a drawing of a place.
+
+**The one idea: take the picture off the wall and stand in it.** No frame and
+no paper. The clearing fills the window from edge to edge on every face, at two
+or three times the size, with the grass running down to your feet and the sky
+going over your head. Where the window is wider than the old picture, there is
+more of the clearing: hills, and the wood that makes it a clearing at all.
+Where it is narrower, on a phone, the place is wider than the glass and you
+turn your head with a thumb.
+
+How the mornings go:
+
+1. The frame comes off all four faces, and the front gets its country: far
+   hills, the wood on both sides, a meadow with grass in it, a sky for each
+   hour.
+2. The room. It has the most bare wall and the least in it.
+3. The door side and the garden get the same care the front had, and the wood
+   is squared with the plan.
+4. The plan itself, and the papers: diary, letters, almanac, names. They are
+   still columns on blank cream.
+5. Spare, for whatever the walk at the end finds.
+
+Pictures of the front as it was are in `archive/2026-12-29-before/`, at noon
+and after dark, on both screens.

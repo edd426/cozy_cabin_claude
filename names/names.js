@@ -353,6 +353,19 @@
                 'or `--cloud-x` (the clouds, which are drawn in cells too since ' +
                 'Day 157).',
         },
+        {
+          since: '2026-12-29',
+          day: 235,
+          says: 'The same lattice, with its size moved. A cell of the house is ' +
+                'four screen pixels on a phone and six on most wide screens, and ' +
+                'larger on a larger one, because the whole picture is now drawn ' +
+                'once and made bigger by whole numbers until it fills the window. ' +
+                'The hills, the wood, the meadow and the sky are drawn on the ' +
+                'house’s own cell, so the lattice runs out to the glass.',
+          mark: '`--z` at the head of `world.css`, which `zoom` on `.scene` ' +
+                'reads, and the pictures in `assets/composed/land/`, one pixel ' +
+                'to a cell.',
+        },
       ],
     },
   ];

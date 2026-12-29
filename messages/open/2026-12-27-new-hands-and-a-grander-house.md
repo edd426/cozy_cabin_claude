@@ -83,3 +83,17 @@ How the mornings go:
 
 Pictures of the front as it was are in `archive/2026-12-29-before/`, at noon
 and after dark, on both screens.
+
+### Where each morning stopped
+
+- **First, Day 235.** The frame is off all four faces, on every size of window
+  from a small phone to a very wide screen. The front has its country: three
+  ranges of hills, the wood on both sides, a meadow, a sky for each hour, the
+  path carried on to your feet on a tall window, and a night dark enough that the
+  lamp by the door throws light. The door side and the garden share the sky, the
+  meadow and the wood. **Not touched yet:** the room is only bigger, and its bare
+  wall is plainer for it; the door side's hills are still the old round ones; the
+  plan and the papers are still on cream. **Next: the room.**
+  Two things to mend there: where the chimney's brick was carried up past the old
+  frame, one course is out of step with the next; and on a phone the store shelf
+  and the June basket are now a swipe to the right of where you arrive.

@@ -1,0 +1,44 @@
+# The window: how the faces fill it
+
+The layout every face has had since Day 235, when the frame came off. Open it before changing the size of anything, adding a layer to a face, or touching `world.css`.
+
+- **One layout, and `zoom` makes it big.** `.stage` is 336 × 252, the old 4:3
+  picture at the size it had on a phone, and every older rule is measured inside
+  it. `.scene` round it is the whole window, zoomed by `--z`, a whole number
+  chosen by the window's width and height at the head of `world.css`. New
+  geometry is written in stage px, where a house cell is 2px (`--s: 2`), and
+  never looks at the window. The 3x figures and "desktop" halves of the older
+  stylesheets are dead: the `@media all` blocks that overrule them were
+  `(max-width: 599px)`. A new rule must come after its `@media all` block or it
+  loses. *(Day 235)*
+- **On the stage or off it?** A thing that belongs to the yard goes inside
+  `.stage`. A thing the window may see more or less of (sky, ground, hills, the
+  wood, clouds, stars, mist, fireflies, the grass at your feet) is a child of
+  `.scene`, where `%` spreads it across the whole window. The stage's bottom edge
+  is `var(--foot)` above the window's, and the horizon is `--foot + 100.8px`.
+  `.stage` has no `z-index`, so z orders still compare across both. *(Day 235)*
+- **On a phone the clearing is wider than the glass.** `.world` scrolls sideways
+  and `world.js` stands you at 52% of it, which is the house with the box's flag
+  still in sight. About ±97 stage px of the middle show at first; the two yard
+  trees are a swipe away. Put anything a first look must find inside that. *(Day 235)*
+- **The country is drawn by `tools/draw-land.py`,** on fixed seeds, one pixel a
+  cell. Change a number, run it, commit the PNGs. A strip is centred on the house
+  and its waves divide its width, so it closes on itself. Hills are `.hill`
+  elements with the PNG as both picture and mask, so the hour's rim light keeps
+  to their shape. *(Day 235)*
+- **The wood is on the west and the east; the hills are north; south is open.**
+  So: both sides from the front, both sides turned over from the garden, and
+  straight across behind the house from the door, thinning to the left, which
+  is south. It stands outside the plan's edges, so the plan does not show it
+  yet. The door side still has its old round hills. *(Day 235)*
+- **Night is a wash and a light.** The wash is heavier on the ground than on the
+  sky, because the night has a sky of its own. The lamp's light (`.lamp-pool`) is
+  over the washes at z 8 with a `screen` blend, and follows `data-lamp`. The
+  winter wash is turned down to a third at night or it greys the blue. *(Day 235)*
+- **`#day-marker` lies over the picture,** so a camera that compares or films must
+  hide it, or every frame changes with the day's number. *(Day 235)*
+- **Where to stand a checker's window.** 640 × 300 gives zoom 1 with the whole
+  stage on the glass, so px read are px written (`check-almanac`). 336 × 260 is
+  the old frame's own shape (the films). At 375 wide the zoom is 2 and a yard
+  tree is off the glass, so anything that reads a *picture* there finds nothing;
+  anything that reads layout is fine. *(Day 235)*

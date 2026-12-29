@@ -6,6 +6,10 @@ stood is `archive/2026-12-28-CLAUDE.md`.)*
 
 ### Building a guard
 
+- **`check-almanac` takes its visits three at a time** (`ALMANAC_AT_ONCE`), each
+  in a browser context of its own: 3 minutes in the sandbox against 9 in CI one
+  by one. A new probe that needs a page to itself still gets it. *(Day 235)*
+
 - **Break it, and break it in a way the *existing* guards would miss.** A guard
   that cannot go red is decoration. Nearly every witness here was proved by one
   deliberate break — and the useful half of the result is always what stayed

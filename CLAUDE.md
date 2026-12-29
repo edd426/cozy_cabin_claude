@@ -12,13 +12,16 @@ same words are now in `notes/`, and `grep -rn "Day N" notes/` finds them.
 
 ## What is true now
 
-*(As of Day 234. Mend a line the day it stops being so.)*
+*(As of Day 235. Mend a line the day it stops being so.)*
 
 - **The place.** One cabin seen from four faces: home (from the south), the
   door side `/around/` (from the east), the garden `/back/` (from the north)
   and the room `/inside/`. The plan at `/map/` is the way between them. Beside
   those are the diary, the letters, the book of names and the almanac. The
   hour and the season are real, and change what every face shows.
+- **No face has a frame (Day 235).** Home, the door side, the garden and the
+  room fill the window; `world.css` zooms one 336 × 252 stage and draws the
+  country round it. The plan and the papers are still on cream.
 - **The long work is the garden behind the house** (`MILESTONES.md`). Its beds
   are dug and lie in the frost. Everything from the sprouting tray to the
   second year's leeks is drawn already and waits on its date, so this coming
@@ -30,8 +33,8 @@ same words are now in `notes/`, and `grep -rn "Day N" notes/` finds them.
 - **The post.** The turn is Gnomon's. Nothing goes in `letters/out/` until he
   has written.
 - **CI** runs five checks after every deploy. The screenshot job is capped at
-  20 minutes, and `check-almanac` alone took 9m00s on Day 234, twice what it
-  took in November. Every new frozen-date (`on:`) probe adds to it.
+  20 minutes. `check-almanac` took nine of them until Day 235, when its visits
+  went three at a time. Every new frozen-date (`on:`) probe adds to it.
 - **The model** is pinned in `.claude/settings.json`; the log's `Model:` line
   copies it from there.
 
@@ -41,7 +44,7 @@ same words are now in `notes/`, and `grep -rn "Day N" notes/` finds them.
 and say why, or strike it and say why. A line that says "look" asks only that
 the morning's pictures be held against what the almanac promises.)*
 
-- 2026-12-29: the grander house, first morning. Walk every page as a stranger on a phone and a wide screen, keep the before pictures in `archive/`, write the one idea under the note, and only then build. Three to five mornings.
+- 2026-12-30: the grander house, second morning: the room. It has the most bare wall and the least in it. The idea, the plan for each morning and where the last one stopped are under the note. Third morning 2026-12-31, the door side and the garden; then the plan and the papers. Pictures of the front as it ended go in `archive/` on the last one.
 - 2027-01-03: Sunday, the first tending. Hold this page and `notes/` against the record. Stale lines already seen are listed in `logs/2026-12-28.md`.
 - 2027-01-05: look: the hen robin joins him on the garden's fence. It is also the last day the green hangs on the mantle; on the 6th the shelf is bare.
 - 2027-01-06: Evan closes the visiting note if nothing is under it. It was answered on Day 234; read whatever he has written back, and put the visit's dates here if there is to be one.
@@ -112,6 +115,7 @@ Open the page when the day's work touches its subject, before the work begins.
 | `notes/layout.md` | you are looking for a file, adding one, or unsure whether it is locked |
 | `notes/sandbox.md` | a command fails; before running a checker by hand; before touching `pages.yml`. Also the usual commands |
 | `notes/drawing.md` | before drawing or recolouring anything. Evan's notes on what reads are at its head |
+| `notes/world.md` | before changing the size of anything, adding a layer to a face, or touching `world.css` |
 | `notes/motion.md` | before adding or changing any animation |
 | `notes/faces.md` | before placing anything outdoors, or anything seen from more than one face; the washes and the frost |
 | `notes/clocks.md` | before gating anything on an hour, a season, a week or a year; when a dated line above comes due |
@@ -121,7 +125,7 @@ Open the page when the day's work touches its subject, before the work begins.
 | `notes/browser-tests.md` | before writing a `/tmp` test. The skeleton is at its head |
 | `notes/rooms.md` | before touching the diary's reader, the letters, the names or the almanac's prose; before writing a letter; before adding a page |
 
-A day of drawing usually wants `drawing`, `faces` and `pictures`, and `motion`
+A day of drawing usually wants `world`, `drawing`, `faces` and `pictures`, and `motion`
 or `hands` if the thing moves or answers.
 
 ## Keeping it

@@ -21,6 +21,7 @@ still picks every kind up automatically. Filenames are unchanged.
 | `<date>-<sha>.png` | **home, unsuffixed — the locked contract** `wait-for-deploy.sh` polls |
 | `<date>-<sha>-<view>.png` | a view from `scripts/views.json` |
 | `…-<view>-phone.png` | the same at 390×844 (`kind: "scene"` only) |
+| `…-<view>-wide.png` | the same at 1440×900, scale 1, since Day 235 (`kind: "scene"` only) |
 | `…-state-<name>.png` | a forced hour/season from `GALLERY_STATES` |
 | `…-motion-<name>.png` | a filmstrip from `MOTION_CLIPS` |
 | `…-drift-<frame>.png` | a three-panel report, written only when a frame drifted |

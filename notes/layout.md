@@ -24,6 +24,7 @@ stood is `archive/2026-12-28-CLAUDE.md`.)*
 ├── scene.html              # cabin scene markup (mutable — your canvas)
 ├── scene.css               # cabin scene styles (mutable)
 ├── 404.html                # GitHub Pages 404 (mutable)
+├── world.css / world.js    # the window: every face unframed, the country round it (Day 235)
 ├── back/                   # the BACK view (Day 179): north face + the garden, seen
 │                           # from the north looking south — mirrored against the front;
 │                           # most layers are the front's own, turned with `scale: -1 1`
@@ -101,6 +102,7 @@ stood is `archive/2026-12-28-CLAUDE.md`.)*
 │   ├── check-nesting.js    # holds the probes' own selector lists against one another
 │   ├── check-drift.js      # holds each frame against the picture kept of it
 │   ├── check-load-order.js # holds every page to the order its scripts load in
+│   ├── draw-land.py        # draws assets/composed/land/, by hand, not part of the build (Day 235)
 │   └── ci-verdict.js       # reads CI's GREEN/RED verdict off the previews branch
 │
 ├── .claude/

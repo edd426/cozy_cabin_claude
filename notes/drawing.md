@@ -26,6 +26,8 @@ Same standing offer as the notes above: walk these through against the map, and 
 
 ### Scale, breakpoints and the pixel grid
 
+- *(Until Day 235. There is one layout now, the 2x one, and `world.css` zooms
+  it: see `notes/world.md`. The four entries below still hold for `--s: 2`.)*
 - **The 2x layout's breakpoint is `@media (max-width: 599px)`** — in `scene.css`,
   `around/around.css` and `inside/inside.css`. Real phones are 390–440 CSS px
   wide, so calibrate anything that must read on a phone against the **2x**

@@ -42,3 +42,16 @@ The layout every face has had since Day 235, when the frame came off. Open it be
   the old frame's own shape (the films). At 375 wide the zoom is 2 and a yard
   tree is off the glass, so anything that reads a *picture* there finds nothing;
   anything that reads layout is fine. *(Day 235)*
+- **The room is `inside/room.css`, loaded after `world.css`,** its pictures from
+  `tools/draw-room.py`, and the three things that follow the date from
+  `inside/room.js` (small canvases, a pixel to a cell). The head of `room.css`
+  says how far out a phone, a swipe and a wide window each see. Anything past
+  168 stage px is out of a phone's reach for good, so it may be scenery and
+  never the only way to something. *(Day 236)*
+- **The dark indoors is a picture with the light left out of it** (`dark.png`,
+  opacity by the hour), because two soft glows on a lit wall cancel, and a lit
+  hearth in a dark room does not. A new lamp in there means a new hole in
+  `dark()`, redrawn. The `room-dark` witness reads only the opacity. *(Day 236)*
+- **The chair and the cloak are pictures now,** on their old elements, whose
+  drawn parts in `inside.css` are hidden by `room.css`. The shadow and the swing
+  still hang on `.chair::before` and `.coat__hang`. *(Day 236)*

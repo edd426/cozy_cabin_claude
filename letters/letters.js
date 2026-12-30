@@ -201,6 +201,11 @@ const LETTERS = [
   },
 ];
 
+/* Published read-only (Day 236) for the room, whose string over the bed holds
+ * one envelope for each letter that has come in. The room has no
+ * #letters-list, so nothing below this runs there. */
+window.CabinLetters = { LETTERS };
+
 /* Fill an element with one paragraph, letting `**…**` come through as strong
  * emphasis (Day 102) and `*…*` as the gentler kind (Day 110). Built out of text
  * nodes and <strong>/<em> elements rather than markup, so nothing a letter says

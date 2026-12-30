@@ -97,3 +97,14 @@ and after dark, on both screens.
   Two things to mend there: where the chimney's brick was carried up past the old
   frame, one course is out of step with the next; and on a phone the store shelf
   and the June basket are now a swipe to the right of where you arrive.
+- **Second, Day 236.** The room is lived in. A roof beam and rafters overhead,
+  boards that widen as they come toward you, a rug, a bed under a quilt, a
+  dresser, a writing table, a chair and a cloak at a person's size, and bunches
+  drying from the beam. Four things on the wall are ways out: the bound months
+  to the diary (one a month, December's goes up on 1 January), the letters on
+  their string, the small picture of the house to the front, and a clock that
+  keeps the visitor's hour to the almanac. After dark the room is dark now,
+  except for what the fire and the candle reach. The chimney's course is
+  mended. **Next: the door side and the garden,** which have the sky and the
+  wood but not yet a morning of their own; the door side's hills are still the
+  old round ones. Then the plan and the papers.

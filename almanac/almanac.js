@@ -256,6 +256,7 @@
         'the sprig easing part-way back from the window as the gold goes low',
         'the moth up off the brick and back at the candle, darting at it the way she will all night',
         'the hearth still standing its three tiers — the fire is not banked until the house goes to bed, so the evening is the one edge of the day it keeps its full height through',
+        'the room indoors drawn in round its two lights: the corners and the roof boards going plum, the fire’s boards and the brick over the candle staying as bright as they were, the same on either side of the hearth',
         'the chimney drawing as cleanly as at noon, for the same reason: the column at the plain day’s own thin thread and the plain day’s own pace',
         season === 'summer'
           ? 'the first fireflies coming up off the front meadow, faint, with a stray spark or two round the corner past the lamp'
@@ -272,6 +273,7 @@
         'the sprig standing straight and resting, with nothing left in the glass to reach for',
         'the little plan in the corner of the yard taking the dark like the paper it is drawn on — it depicts no hour, but it hangs in this sky and is lit like it, year and night together; the same card pinned up indoors takes none, the room having turned the light back at its door',
         'the hearth banked — one low sheet of flame where three tiers stand by day, whatever the season has made of it, and the whole ember bed alight beneath because that is where the fire went. Banking is not spending: the heat is held down in the coals rather than let up the chimney, so the room keeps the warmth it keeps at every other hour and only the light of it is less. The pool on the boards, the glow on the breast and both cast shadows dim with the flame, and not one of them moves — a banked fire lights no shorter a way, only less',
+        'the room at its darkest, and lit only from the hearth: a round of light on the boards and up the brick, the beam and the far corners gone to a deep plum that is never black, and stars in the window’s upper panes',
         'and the same banking read from outside the wall, where it comes out the other way about: a damped fire burns slow and cool and therefore INCOMPLETELY, so the column is at its thickest and laziest of the whole day — already broad as it leaves the cap instead of a thin thread, and taking half again as long to climb. Still the same number of puffs the season sets, because the night takes no extra wood off the rick. At midnight this one fire is at its dimmest inside the wall and its thickest outside it',
         season === 'summer'
           ? 'the fireflies at their fullest over the grass, winking and bobbing each on its own slow count'
@@ -662,6 +664,13 @@
       view: 'inside', kind: 'opacity',
       selector: '.hearth-light',
       reads: 'how strongly the fire lights the boards',
+    },
+    /* Day 236. The dark indoors is a layer with the fire's light and the
+     * candle's already cut out of it, so its opacity is the whole hour. */
+    'room-dark': {
+      view: 'inside', kind: 'opacity',
+      selector: '.room-dark',
+      reads: 'how much dark the hour has brought indoors, out past the fire’s light and the candle’s',
     },
     'sprig-stem': {
       view: 'inside', kind: 'height',
@@ -2021,6 +2030,11 @@
       probe: 'hearth-glow', axis: 'tod', at: { season: 'summer' },
       falling: ['dusk', 'night'],
       guards: '“the pool on the boards … dim with the flame” — what the banked fire takes off the room is light and not reach',
+    },
+    {
+      probe: 'room-dark', axis: 'tod', at: { season: 'winter' },
+      falling: ['night', 'dusk', 'dawn', 'day'],
+      guards: '“the room indoors drawn in round its two lights” at dusk and “at its darkest” at night, with the morning on its way out of it. It reads one opacity, so it cannot see where the light was left; that is dark.png, drawn by tools/draw-room.py the same on either side of the hearth, and the kept inside-night frame',
     },
 
     /* Day 112. The first three claims on this page that are about a COLOUR, and

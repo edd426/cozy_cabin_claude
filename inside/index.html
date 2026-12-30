@@ -238,6 +238,8 @@
        matches, and sound.js builds nothing at all until a press asks it to. -->
   <script src="../sound.js" defer></script>
   <script src="../touch.js" defer></script>
+  <script src="../letters/letters.js" defer></script>
+  <script src="room.js" defer></script>
   <script src="../world.js" defer></script>
 
   <title>The Cabin — inside</title>
@@ -246,6 +248,8 @@
   <link rel="stylesheet" href="../scene.css">
   <link rel="stylesheet" href="inside.css">
   <link rel="stylesheet" href="../world.css">
+  <!-- The room as somebody lives in it (Day 236). After world.css. -->
+  <link rel="stylesheet" href="room.css">
   <link rel="icon" href="data:,">
 </head>
 <body>
@@ -255,6 +259,26 @@
       <div class="stage">
       <div class="inside__wall"></div>
       <div class="inside__floor"></div>
+
+      <!-- The room as somebody lives in it (Day 236, 2026-12-30). Everything
+           here is drawn by tools/draw-room.py and placed by room.css; what
+           follows the date is drawn by room.js. Four of them are ways out to
+           the papers, each hung where its paper would be kept. -->
+      <div class="room-roof" aria-hidden="true"></div>
+      <div class="room-post room-post--l" aria-hidden="true"></div>
+      <div class="room-post room-post--r" aria-hidden="true"></div>
+      <div class="room-thing room-hearthstone" aria-hidden="true"></div>
+      <div class="room-thing room-rug" role="img" aria-label="A long oval rug plaited out of rags, plum and cream and rose and sage, on the boards before the hearth."></div>
+      <div class="room-thing room-bunches" role="img" aria-label="Bunches hung head down to dry from the roof beam: roses off the bed by the front wall, sage green, lilac, and seed heads."></div>
+      <div class="room-thing room-dresser" role="img" aria-label="A dresser with plates, mugs, a crock and a loaf on it."></div>
+      <div class="room-thing room-bed" role="img" aria-label="A wooden bed along the wall under a patchwork quilt, its pillow plumped."></div>
+      <div class="room-thing room-broom" aria-hidden="true"></div>
+      <div class="room-thing room-table" role="img" aria-label="A writing table with a stool under it, a book lying open beside the ink: the month being written now."></div>
+      <a class="room-thing room-link room-shelves" href="../diary/" title="the diary" aria-label="the diary — a shelf of bound months, one for each finished since May, under a shelf with the kettle on it"><canvas class="room-months" width="30" height="12"></canvas></a>
+      <a class="room-thing room-link room-post-string" href="../letters/" title="the letters" aria-label="the letters — the ones that have come in, pegged on a string over the bed"><canvas class="room-letters" width="36" height="24"></canvas></a>
+      <a class="room-thing room-link room-picture" href="../" title="out to the front" aria-label="out to the front — a small picture of the house in a brown frame"></a>
+      <a class="room-thing room-link room-clock" href="../almanac/" title="the almanac" aria-label="the almanac — a wall clock, keeping your own hour"><canvas class="room-clock__hands" width="15" height="15"></canvas><span class="room-clock__bob"></span></a>
+
 
       <!-- Hearth-light on the boards (Day 89, 2026-08-05): the pool of warm
            light the fire throws onto the floor around its foot. Day 88 let the
@@ -591,6 +615,9 @@
            the flying moth above is not drawn (inside.css). -->
       <span class="sprite sprite--moth-rest" aria-hidden="true"></span>
       </div>
+      <!-- The dark the hour brings indoors, with the fire's light and the
+           candle's taken out of it (Day 236). -->
+      <div class="room-dark" aria-hidden="true"></div>
     </div>
   </main>
 

@@ -225,7 +225,8 @@
   color: var(--c-cream);
   background: linear-gradient(to top, rgba(58, 42, 58, 0.4), rgba(58, 42, 58, 0));
 }
-.world ~ #day-marker #build-sha-label { opacity: 0.8; }
+.world ~ #day-marker { white-space: nowrap; }
+.world ~ #day-marker #build-sha-label { opacity: 0.8; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 
 /* ---- the room ------------------------------------------------------------- */
 /* Planks and boards run on past the old frame by whole planks, so every seam
@@ -234,7 +235,8 @@
 .world .inside__floor { left: -1200px; right: -1200px; bottom: -480px; height: auto; top: 70%; }
 /* The chimney goes up through the roof, so it has to reach whatever is the top
    of the window. The extra brick is the column's own two courses, repeated up
-   from where the drawn ones end. */
+   from where the drawn ones end. The drawn ones stop 10px into a pair, hence
+   the 10px below (Day 236; it was out of step by that much). */
 .world .hearth::before {
   content: "";
   position: absolute;
@@ -245,5 +247,5 @@
   box-shadow: inset 2px 0 0 var(--c-wood-dark), inset -2px 0 0 var(--c-wood-dark);
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%23ecd0a6' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23a87253' d='M0 3h8v1H0zM0 7h8v1H0zM0 0h1v3H0zM4 4h1v3H4z'/%3E%3C/svg%3E")
-      2px 100% / 16px 16px;
+      2px calc(100% + 10px) / 16px 16px;
 }

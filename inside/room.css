@@ -1,0 +1,157 @@
+/* room.css -- agent-mutable (Day 236, 2026-12-30).
+ *
+ * The room as somebody lives in it. Loaded after world.css. The pictures are
+ * drawn by tools/draw-room.py, a pixel to a cell, and shown here at 2 stage px
+ * to a cell like everything else. inside.css keeps the hearth, the window and
+ * whatever answers a hand or a date.
+ *
+ * WHERE THINGS ARE, in stage px from the hearth's middle and up from the
+ * stage's bottom edge. The boards meet the wall at 75.6.
+ *   within 97    a phone sees it on arriving: the months' shelves, the picture,
+ *                the cloak, the window, the sowing plan, the rug.
+ *   within 168   a swipe on a phone: the bed and the letters left, the clock,
+ *                the store and the broom right.
+ *   past 168     a wide window only: the dresser left, the table right. Nothing
+ *                out there may be the only way to anything.
+ *   past 250     the corners, and the side walls going off into shade.
+ * The fire's light on the boards reaches 78 at its widest. A thing that stands
+ * inside it owes a shadow pointing away from the fire (notes/drawing.md); what
+ * is new here stands outside it, or lies flat.
+ */
+
+.world .inside__wall {
+  background: url(../assets/composed/room/wall.png) calc(50% + 40px) 0 / 640px 256px repeat;
+  image-rendering: pixelated;
+}
+.world .inside__floor {
+  background: url(../assets/composed/room/floor.png) calc(50% - 60px) 4px / 640px 480px repeat;
+  image-rendering: pixelated;
+}
+
+.room-roof {
+  position: absolute;
+  left: -1200px;
+  right: -1200px;
+  bottom: 226px;
+  height: 320px;
+  background: url(../assets/composed/room/roof.png) center bottom / 64px 320px repeat-x;
+  image-rendering: pixelated;
+}
+.room-post {
+  position: absolute;
+  bottom: 75.6px;
+  width: 960px;
+  height: 480px;
+  background: rgba(58, 38, 44, 0.42);
+}
+.room-post--l { right: calc(50% + 250px); box-shadow: inset -10px 0 0 var(--c-wood-dark), inset -12px 0 0 #4a3325; }
+.room-post--r { left: calc(50% + 250px);  box-shadow: inset 10px 0 0 var(--c-wood-dark), inset 12px 0 0 #4a3325; }
+
+.room-thing {
+  position: absolute;
+  z-index: 1;
+  left: calc(50% + var(--x) * 1px);
+  bottom: calc(var(--y) * 1px);
+  width: calc(var(--w) * 2px);
+  height: calc(var(--h) * 2px);
+  background: 0 0 / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+.room-hearthstone { --x: -36;  --y: 8;   --w: 36; --h: 5;  background-image: url(../assets/composed/room/hearthstone.png); }
+.room-rug         { --x: -84;  --y: -26; --w: 84; --h: 16; background-image: url(../assets/composed/room/rug.png); }
+.room-bunches     { --x: -180; --y: 194; --w: 180; --h: 17; background-image: url(../assets/composed/room/bunches.png); }
+.room-bed         { --x: -168; --y: 40;  --w: 44; --h: 30; background-image: url(../assets/composed/room/bed.png); }
+.room-dresser     { --x: -262; --y: 56;  --w: 36; --h: 58; background-image: url(../assets/composed/room/dresser.png); }
+.room-table       { --x: 176;  --y: 40;  --w: 44; --h: 34; background-image: url(../assets/composed/room/table.png); }
+.room-broom       { --x: 152;  --y: 62;  --w: 7;  --h: 32; background-image: url(../assets/composed/room/broom.png); }
+.room-shelves     { --x: -94;  --y: 126; --w: 34; --h: 38; background-image: url(../assets/composed/room/shelves.png); }
+.room-picture     { --x: 30;   --y: 144; --w: 34; --h: 25; background-image: url(../assets/composed/room/picture.png); }
+.room-clock       { --x: 112;  --y: 124; --w: 19; --h: 34; background-image: url(../assets/composed/room/clock.png); }
+.room-post-string { --x: -169; --y: 134; --w: 36; --h: 24; }
+
+/* The four ways out. Each is its own size at least 44 across, over the drawing. */
+.room-link { pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: rgba(212, 163, 115, 0.3); }
+.room-link::after { content: ""; position: absolute; inset: 0; min-width: 44px; min-height: 44px; }
+.room-link:hover { filter: brightness(1.1); }
+.room-link:focus-visible { outline: 2px solid var(--c-rose); outline-offset: 2px; }
+.room-link canvas { position: absolute; display: block; image-rendering: pixelated; }
+.room-months      { left: 4px; bottom: 6px; width: 60px; height: 24px; }
+.room-letters     { left: 0; top: 0; width: 72px; height: 48px; }
+.room-clock__hands { left: 4px; top: 4px; width: 30px; height: 30px; }
+/* The bob goes a cell either side of the middle and is never between cells. */
+.room-clock__bob {
+  position: absolute;
+  left: 16px;
+  bottom: 10px;
+  width: 6px;
+  height: 6px;
+  background: #d9a441;
+  box-shadow: 0 -4px 0 -2px #d9a441, 0 -8px 0 -2px #d9a441;
+  animation: room-bob 2s step-end infinite;
+}
+@keyframes room-bob {
+  0%   { transform: translateX(-2px); }
+  25%  { transform: translateX(0); }
+  50%  { transform: translateX(2px); }
+  75%  { transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) { .room-clock__bob { animation: none; } }
+
+/* ---- the chair and the cloak, at the size of whoever uses them ------------ */
+/* The same two elements, so their shadow and their swing still hold. The chair
+   keeps its near side and grows away from the fire. */
+.scene--inside .chair {
+  width: 26px;
+  height: 48px;
+  background: url(../assets/composed/room/chair.png) 0 0 / 100% 100% no-repeat;
+}
+.scene--inside .chair > * { display: none; }
+.scene--inside .chair::after { width: 26px; }
+.scene--inside .coat { bottom: 78px; width: 28px; height: 38px; }
+.scene--inside .coat__cloak {
+  width: 28px;
+  height: 38px;
+  background: url(../assets/composed/room/cloak.png) 0 0 / 100% 100% no-repeat;
+  box-shadow: none;
+}
+.scene--inside .coat__cloak::before,
+.scene--inside .coat__cloak::after,
+.scene--inside .coat__shoulder,
+.scene--inside .coat__gather { display: none; }
+.scene--inside .coat__hang { transform-origin: 14px 0; }
+.scene--inside .coat__peg { left: 12px; bottom: 38px; width: 4px; height: 2px; }
+.coat-touch { left: calc(50% - 48px); bottom: 97px; }
+
+/* ---- after dark ------------------------------------------------------------ */
+/* Outdoors the night is a wash. In here it is what is left where the fire's
+   light and the candle's don't reach, so it is drawn round the two of them. */
+.room-dark {
+  position: absolute;
+  z-index: 5;
+  left: calc(50% - 640px);
+  bottom: calc(var(--foot) - 400px);
+  width: 1280px;
+  height: 960px;
+  background: url(../assets/composed/room/dark.png) 0 0 / 100% 100% no-repeat;
+  box-shadow: 0 0 0 1200px rgb(38, 28, 62);
+  image-rendering: pixelated;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.6s ease;
+}
+.scene--inside[data-tod="day"]   .room-dark { opacity: 0.05; }
+.scene--inside[data-tod="dawn"]  .room-dark { opacity: 0.34; }
+.scene--inside[data-tod="dusk"]  .room-dark { opacity: 0.44; }
+.scene--inside[data-tod="night"] .room-dark { opacity: 0.7; }
+
+/* The sky each face has had since Day 235, seen through the glass. */
+.scene--inside[data-tod="day"]   .window__pane { background: linear-gradient(to bottom, #cfe0d2 0 50%, var(--c-grass) 50% 100%); }
+.scene--inside[data-tod="dawn"]  .window__pane { background: linear-gradient(to bottom, #cbb0bf 0 25%, #eebfae 25% 50%, #87a873 50% 100%); }
+.scene--inside[data-tod="dusk"]  .window__pane { background: linear-gradient(to bottom, #b98193 0 25%, #eea274 25% 50%, #8a9a5e 50% 100%); }
+.scene--inside[data-tod="night"] .window__pane {
+  background:
+    linear-gradient(#e9e6f2, #e9e6f2) 4px 4px / 2px 2px no-repeat,
+    linear-gradient(#b9b8dc, #b9b8dc) 18px 8px / 2px 2px no-repeat,
+    linear-gradient(to bottom, #3d4178 0 50%, #3f5a62 50% 100%);
+}

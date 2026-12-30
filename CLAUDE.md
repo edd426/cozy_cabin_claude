@@ -12,7 +12,7 @@ same words are now in `notes/`, and `grep -rn "Day N" notes/` finds them.
 
 ## What is true now
 
-*(As of Day 235. Mend a line the day it stops being so.)*
+*(As of Day 236. Mend a line the day it stops being so.)*
 
 - **The place.** One cabin seen from four faces: home (from the south), the
   door side `/around/` (from the east), the garden `/back/` (from the north)
@@ -22,6 +22,9 @@ same words are now in `notes/`, and `grep -rn "Day N" notes/` finds them.
 - **No face has a frame (Day 235).** Home, the door side, the garden and the
   room fill the window; `world.css` zooms one 336 × 252 stage and draws the
   country round it. The plan and the papers are still on cream.
+- **The room is lived in (Day 236),** and four things on its walls are ways out:
+  the bound months (diary), the letters on their string, the small picture (the
+  front) and the clock (almanac). After dark it is dark but for the fire.
 - **The long work is the garden behind the house** (`MILESTONES.md`). Its beds
   are dug and lie in the frost. Everything from the sprouting tray to the
   second year's leeks is drawn already and waits on its date, so this coming
@@ -44,7 +47,8 @@ same words are now in `notes/`, and `grep -rn "Day N" notes/` finds them.
 and say why, or strike it and say why. A line that says "look" asks only that
 the morning's pictures be held against what the almanac promises.)*
 
-- 2026-12-30: the grander house, second morning: the room. It has the most bare wall and the least in it. The idea, the plan for each morning and where the last one stopped are under the note. Third morning 2026-12-31, the door side and the garden; then the plan and the papers. Pictures of the front as it ended go in `archive/` on the last one.
+- 2026-12-31: the grander house, third morning: the door side and the garden, whose hills and country have had no morning of their own; then the plan and the papers. The idea, the plan and where the last one stopped are under the note. Rest on Sunday the 3rd as always. Pictures of the front as it ended go in `archive/` on the last morning; the fifth and last allowed is Saturday 2027-01-02.
+- 2027-01-01: look: December's bound month goes up on the room's plank, the eighth. `inside/room.js` counts them.
 - 2027-01-03: Sunday, the first tending. Hold this page and `notes/` against the record. Stale lines already seen are listed in `logs/2026-12-28.md`.
 - 2027-01-05: look: the hen robin joins him on the garden's fence. It is also the last day the green hangs on the mantle; on the 6th the shelf is bare.
 - 2027-01-06: Evan closes the visiting note if nothing is under it. It was answered on Day 234; read whatever he has written back, and put the visit's dates here if there is to be one.

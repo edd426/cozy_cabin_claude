@@ -30,7 +30,7 @@ The layout every face has had since Day 235, when the frame came off. Open it be
   So: both sides from the front, both sides turned over from the garden, and
   straight across behind the house from the door, thinning to the left, which
   is south. It stands outside the plan's edges, so the plan does not show it
-  yet. The door side still has its old round hills. *(Day 235)*
+  yet. *(Day 235)*
 - **Night is a wash and a light.** The wash is heavier on the ground than on the
   sky, because the night has a sky of its own. The lamp's light (`.lamp-pool`) is
   over the washes at z 8 with a `screen` blend, and follows `data-lamp`. The
@@ -55,3 +55,20 @@ The layout every face has had since Day 235, when the frame came off. Open it be
 - **The chair and the cloak are pictures now,** on their old elements, whose
   drawn parts in `inside.css` are hidden by `room.css`. The shadow and the swing
   still hang on `.chair::before` and `.coat__hang`. *(Day 236)*
+- **South is water, and the path goes to it.** The Listening Point is down there.
+  `south()` and `west()` in `tools/draw-land.py` draw the one country from two
+  sides: right across from the garden; from the door only at the left-hand end,
+  with the north's hills at the right. Home looks north and shows none of it.
+  The jetty's lamp (`.shore-light`) stands right of the house from the garden,
+  which is a little west of south, so it is past the door's left edge and not
+  drawn there. *(Day 237)*
+- **A near thing the window may cut goes below the stage** with a negative
+  `bottom`, as the far path stones and `.box-end` do. A tall window shows all of
+  it, a wide one only its top, so nothing that must be read goes in the foot of
+  it. The box from the door is a link; its reach leans left, off the rick's.
+  *(Day 237)*
+- **The heap is warm.** Its slats take the frost and it never does. It stands
+  just north of the small tree, outside the fence, so home cannot see it. *(Day 237)*
+- **`crown()` leaves a dark star in the middle of a big round crown** unless it is
+  given a higher `core`. The front's wood keeps the old value so its pictures do
+  not move. *(Day 237)*

@@ -114,10 +114,10 @@
 .scene--back .land--wood { scale: -1 1; }
 /* From the door you look west, straight at one side of it. */
 .scene--around .land--wood {
-  bottom: calc(var(--foot) + 98.8px);
-  height: 92px;
+  bottom: calc(var(--foot) + 98.8px - 24px);
+  height: 132px;
   background-image: url(assets/composed/land/wood-west.png);
-  background-size: 1280px 92px;
+  background-size: 1280px 132px;
 }
 /* No grass over the near beds. */
 .scene--back .land--feet { z-index: 0; }
@@ -145,6 +145,133 @@
               -webkit-mask-image: url(assets/composed/land/north-mid.png);  mask-image: url(assets/composed/land/north-mid.png); }
 .hill--near { height: 44px; background-image: url(assets/composed/land/north-near.png);
               -webkit-mask-image: url(assets/composed/land/north-near.png); mask-image: url(assets/composed/land/north-near.png); }
+
+/* ---- the country south and west (Day 237) ---------------------------------- */
+/* From the garden you look south: a low far shore, the water, and the fields
+   going down to it. From the door you look west, so the same water is only the
+   left-hand end of the picture and the north's hills come round on the right.
+   All drawn by south() and west() in tools/draw-land.py. */
+.hill--s-far, .hill--s-water, .hill--s-near,
+.hill--w-far, .hill--w-water, .hill--w-mid, .hill--w-near {
+  left: 0;
+  right: 0;
+  border-radius: 0;
+  background: center bottom / 1280px 100% repeat-x;
+  -webkit-mask: center bottom / 1280px 100% repeat-x;
+  mask: center bottom / 1280px 100% repeat-x;
+  image-rendering: pixelated;
+}
+.hill--s-far, .hill--s-water, .hill--s-near { height: 52px; }
+.hill--w-far, .hill--w-water, .hill--w-mid, .hill--w-near { height: 104px; }
+.hill--s-far { background-image: url(assets/composed/land/south-far.png); -webkit-mask-image: url(assets/composed/land/south-far.png); mask-image: url(assets/composed/land/south-far.png); }
+.hill--s-water { background-image: url(assets/composed/land/south-water.png); -webkit-mask-image: url(assets/composed/land/south-water.png); mask-image: url(assets/composed/land/south-water.png); }
+.hill--s-near { background-image: url(assets/composed/land/south-near.png); -webkit-mask-image: url(assets/composed/land/south-near.png); mask-image: url(assets/composed/land/south-near.png); }
+.hill--w-far { background-image: url(assets/composed/land/west-far.png); -webkit-mask-image: url(assets/composed/land/west-far.png); mask-image: url(assets/composed/land/west-far.png); }
+.hill--w-water { background-image: url(assets/composed/land/west-water.png); -webkit-mask-image: url(assets/composed/land/west-water.png); mask-image: url(assets/composed/land/west-water.png); }
+.hill--w-mid { background-image: url(assets/composed/land/west-mid.png); -webkit-mask-image: url(assets/composed/land/west-mid.png); mask-image: url(assets/composed/land/west-mid.png); }
+.hill--w-near { background-image: url(assets/composed/land/west-near.png); -webkit-mask-image: url(assets/composed/land/west-near.png); mask-image: url(assets/composed/land/west-near.png); }
+.world .scene--around .sprite--hills { height: 104px; }
+/* Water has no crest to catch a low sun. It takes the colour of the sky over it. */
+.world .scene .hill--s-water::before, .world .scene .hill--w-water::before { opacity: 0; }
+.scene[data-tod="dawn"] .hill--s-water, .scene[data-tod="dawn"] .hill--w-water { filter: sepia(0.35) hue-rotate(-50deg) brightness(1.1); }
+.scene[data-tod="dusk"] .hill--s-water, .scene[data-tod="dusk"] .hill--w-water { filter: sepia(0.6) hue-rotate(-22deg) saturate(1.5) brightness(1.06); }
+/* The pale dashes on it, coming and going. */
+.hill--s-water::after, .hill--w-water::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(assets/composed/land/south-water-glint.png) center bottom / 1280px 100% repeat-x;
+  animation: water-glint 7s steps(5) infinite alternate;
+}
+.hill--w-water::after { background-image: url(assets/composed/land/west-water-glint.png); }
+@keyframes water-glint { from { opacity: 0.25; } to { opacity: 0.9; } }
+@media (prefers-reduced-motion: reduce) {
+  .hill--s-water::after, .hill--w-water::after { animation: none; opacity: 0.6; }
+}
+.scene[data-season="autumn"] .hill--s-near { filter: sepia(0.3) saturate(1.15) hue-rotate(-8deg); }
+.scene[data-season="winter"] .hill--s-near { filter: saturate(0.55) brightness(1.07); }
+
+/* The lamp at the end of the jetty, on the shore. It is lit there every night
+   and it is the only light in this country that is not mine. Over the washes,
+   like the lamp by the door; two cells and what they lay on the water. */
+.shore-light {
+  position: absolute;
+  z-index: 8;
+  left: calc(50% + 82px);
+  bottom: calc(var(--foot) + 100px + 14px);
+  width: 2px;
+  height: 14px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.6s ease;
+  background:
+    linear-gradient(#ffe2a0 0 0) 0 0 / 2px 2px no-repeat,
+    linear-gradient(rgba(255, 200, 120, 0.75) 0 0) 0 4px / 2px 2px no-repeat,
+    linear-gradient(rgba(255, 200, 120, 0.5) 0 0) 0 8px / 2px 2px no-repeat,
+    linear-gradient(rgba(255, 200, 120, 0.3) 0 0) 0 12px / 2px 2px no-repeat;
+}
+.shore-light::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 10px;
+  height: 10px;
+  background:
+    linear-gradient(rgba(255, 190, 110, 0.28) 0 0) 2px 2px / 6px 6px no-repeat,
+    linear-gradient(rgba(255, 190, 110, 0.16) 0 0) 4px 0 / 2px 10px no-repeat,
+    linear-gradient(rgba(255, 190, 110, 0.16) 0 0) 0 4px / 10px 2px no-repeat;
+}
+.scene[data-tod="dusk"]  .shore-light { opacity: 0.6; }
+.scene[data-tod="night"] .shore-light { opacity: 1; }
+
+/* ---- the box and the heap (Day 237) ---------------------------------------- */
+/* The post box from the door: it stands south and east of you there, near enough
+   to touch, end on, with the staff at this end. Placed off the plan by Day 201's
+   depths. The path goes to it, two more stones under the old frame's edge. */
+.box-end, .heap, .box-end::after, .heap::after {
+  image-rendering: pixelated;
+  background: center / 100% 100% no-repeat;
+}
+.box-end {
+  position: absolute;
+  z-index: 4;
+  left: calc(50% - 135px);
+  bottom: -40px;
+  width: 32px;
+  height: 78px;
+  min-width: 0;
+  min-height: 0;
+  background-image: url(assets/composed/land/box-end.png);
+  -webkit-tap-highlight-color: rgba(215, 122, 118, 0.3);
+}
+.box-end::before { content: ""; position: absolute; inset: 0 0 0 -14px; }   /* a hand's reach, away from the rick's */
+.box-end:focus-visible { outline: 2px solid var(--c-rose); outline-offset: 2px; }
+.box-end::after, .heap::after { content: ""; position: absolute; inset: 0; opacity: 0; }
+.box-end::after { background-image: url(assets/composed/land/box-end-rime.png); }
+.heap::after { background-image: url(assets/composed/land/heap-rime.png); }
+.scene[data-season="winter"] .box-end::after,
+.scene[data-season="winter"] .heap::after { opacity: 0.5; }
+.scene[data-season="winter"][data-tod="dusk"] .box-end::after,
+.scene[data-season="winter"][data-tod="dusk"] .heap::after { opacity: 0.7; }
+.scene[data-season="winter"][data-tod="night"] .box-end::after,
+.scene[data-season="winter"][data-tod="night"] .heap::after { opacity: 0.8; }
+.scene[data-season="winter"][data-tod="dawn"] .box-end::after,
+.scene[data-season="winter"][data-tod="dawn"] .heap::after { opacity: 1; }
+.around-path__stone--far1 { width: 40px; height: 6px; bottom: -13px; margin-left: -78px; }
+.around-path__stone--far2 { width: 48px; height: 7px; bottom: -31px; margin-left: -108px; }
+
+/* The heap, outside the garden's fence on the gate's side, just north of the
+   small tree. Nothing frosts on it but its slats, because it is warm. */
+.heap {
+  position: absolute;
+  z-index: 1;
+  width: 60px;
+  height: 40px;
+  background-image: url(assets/composed/land/heap.png);
+}
+.heap--garden { left: calc(50% - 170px); bottom: 6px; }
+.heap--door   { left: calc(50% + 146px); bottom: 7px; }
 
 /* ---- the path, on to your feet ------------------------------------------- */
 /* Off the stage's bottom edge, so only a window with ground to spare shows it. */

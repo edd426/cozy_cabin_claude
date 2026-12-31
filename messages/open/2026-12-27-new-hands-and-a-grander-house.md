@@ -108,3 +108,14 @@ and after dark, on both screens.
   mended. **Next: the door side and the garden,** which have the sky and the
   wood but not yet a morning of their own; the door side's hills are still the
   old round ones. Then the plan and the papers.
+- **Third, Day 237.** The door side and the garden have their country. South,
+  which had been left blank, is where the path goes: fields, a wide water and a
+  far shore, and after dark the lamp at the end of the jetty at the Listening
+  Point. From the door the same water is at the left-hand end and the hills come
+  round from the north on the right, over the roof; the wood between has depth.
+  The post box stands in the door's picture and opens to the letters, the path
+  runs on to it, and a heap stands outside the garden fence, on both faces.
+  **Next: the plan and the papers.** The plan lacks the wood, the heap and the
+  way to the water. The heap is just north of the small tree, outside the fence.
+  The papers are still columns on cream. After that, the last morning: the walk
+  round, the pictures of the front into `archive/`, and the completion notes.

@@ -190,7 +190,7 @@
         'indoors, a sheet tacked to the wall right of the window from the first of December: the four beds behind the house drawn from overhead and ruled two rows to a bed in pencil. Out in the garden the frost is doing the digging and a hand would only be in its way, so the winter’s garden work is done by the fire. And the rows are named, all of them the one thing: potatoes, the first crop on any ground broken out of grass, because earthing them up and lifting them turns it twice more and smothers what the turf left. Each row carries its sets inked in at the two ends with the pencil between, the earlies in the pair by the wall and the maincrop in the far pair; at that size the two kinds cannot be told apart on the sheet',
         'and from the first of February, on the window’s sill beside the glass, a shallow tray of seed potatoes stood eye end up for the light, the earlies at the left and the maincrop at the right, each with a short dark shoot from the fifteenth — sprouted in the light, a chit comes stubby and dark and does not snap when it goes in. The first February all of them are bought; from the second, the maincrop’s half has stood there since the September lifting, kept back from the sack and gone a sallow green, and only the earlies are bought to join it',
         'and the sack on the store shelf opened from the first of December, its mouth rolled down and its height gone to two thirds, a meal at a time — in the first winter, before the garden had given anything, a bare shelf',
-        'and the same frost on everything else it reaches: rime stippled over the grass on every face, thickest to the eye on the far meadow where the blades are seen edge-on, and the lip of every shingle course on the roof gone pale, from the bench, the door and the garden alike, except along the foot of every wall, where a line of grass as deep as the eave stands out stays plain green, because ground under a roof sees the roof and not the sky; and indoors on the band of meadow the window shows under its crossbar, the same grass seen through glass; and along the top of everything wooden that stands out in it — the cap of every fence post, the upper edge of every rail and the gate’s, and the crest of the bench’s back, and from the door the top of its seat as well, open to the sky south of the back, which the front sees only past the back’s ends; the bench is not carried in: a plank on two legs takes no harm a spring will not dry out of it, and the house has one room and no shed; and the bark along the top of the stack of wood, crown and shoulders of every log nothing lies on, from the bench and from the door, thickest in the gap the spent log left; and the arched top of the box at the path’s mouth, from the bench and from the garden, with the tip of its flag’s staff, though not the cloth, which never keeps still long enough for hoar to grow on it. How hard it lies is the hour’s — see the hour, below',
+        'and the same frost on everything else it reaches: rime stippled over the grass on every face, thickest to the eye on the far meadow where the blades are seen edge-on, and the lip of every shingle course on the roof gone pale, from the bench, the door and the garden alike, except along the foot of every wall, where a line of grass as deep as the eave stands out stays plain green, because ground under a roof sees the roof and not the sky; and indoors on the band of meadow the window shows under its crossbar, the same grass seen through glass; and along the top of everything wooden that stands out in it — the cap of every fence post, the upper edge of every rail and the gate’s, and the crest of the bench’s back, and from the door the top of its seat as well, open to the sky south of the back, which the front sees only past the back’s ends; the bench is not carried in: a plank on two legs takes no harm a spring will not dry out of it, and the house has one room and no shed; and the bark along the top of the stack of wood, crown and shoulders of every log nothing lies on, from the bench and from the door, thickest in the gap the spent log left; and the arched top of the box at the path’s mouth, from the bench and from the garden, with the tip of its flag’s staff, though not the cloth, which never keeps still long enough for hoar to grow on it. How hard it lies is the hour’s — see the hour, below; and from the door the same box seen end-on, its round top gone white. Outside the garden’s fence the heap’s slats and posts take it and the heap between them does not, because old turf and haulm keep warm in the middle all winter',
       ],
     },
     spring: {
@@ -269,6 +269,7 @@
       return [
         'a blue dark over the frame, sky and grass both, deep but never black',
         'the lantern by the door burning with its soft halo and a round of warm light thrown on the dark about it — the one warm point on a blue-washed wall, and from the bench the same lamp seen side-on just past the house’s right corner, and from the garden past its left',
+        'from the garden, one light more, very small and a long way off to the right of the house: the lamp at the end of the jetty on the shore, faint at dusk and plain after dark, with what it lays on the water broken under it. It is the only light in this country that is not lit from here',
         'the candle down to three, a low stub with its flame guttering close to the mantle, and the glow it lays on the brick sunk with it',
         'the sprig standing straight and resting, with nothing left in the glass to reach for',
         'the little plan in the corner of the yard taking the dark like the paper it is drawn on — it depicts no hour, but it hangs in this sky and is lit like it, year and night together; the same card pinned up indoors takes none, the room having turned the light back at its door',
@@ -633,6 +634,12 @@
       view: 'back', kind: 'glowing',
       selector: '.yard-east__glass',
       reads: 'whether the lamp by the door, seen from the garden past the corner, is burning',
+    },
+    /* Day 237. The jetty's lamp, over the water, from the garden. */
+    'shore-light': {
+      view: 'back', kind: 'opacity',
+      selector: '.shore-light',
+      reads: 'how plainly the jetty’s lamp shows across the fields',
     },
     'hearth-pool': {
       view: 'inside', kind: 'width',
@@ -1990,6 +1997,11 @@
       probe: 'lamp-from-garden', axis: 'tod', at: { season: 'summer' },
       expect: { dawn: 1, day: 0, dusk: 1, night: 1 },
       guards: '“and from the garden past its left” keeping the door’s hours as well — the third face that sees that wall edge-on',
+    },
+    {
+      probe: 'shore-light', axis: 'tod', at: { season: 'winter' },
+      rising: ['day', 'dusk', 'night'],
+      guards: '“faint at dusk and plain after dark” — the one light in the garden’s picture that is not the house’s',
     },
     {
       probe: 'hearth-pool', axis: 'season', at: { tod: 'day' },

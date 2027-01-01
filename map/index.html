@@ -68,9 +68,15 @@
   <link rel="icon" href="data:,">
 </head>
 <body>
-  <main id="cabin-scene" aria-label="a map of the cabin's clearing">
+  <main id="cabin-scene" class="plan" aria-label="a map of the cabin's clearing">
     <div class="scene scene--map">
       <div class="map" aria-label="top-down plan of the clearing; tap a part to travel there">
+
+        <!-- the country round the clearing (Day 238), drawn by tools/draw-plan.py:
+             the hills, the fields and the water on one sheet, and the wood on
+             another so that the year can colour it with the two crowns. -->
+        <span class="plan__land" aria-hidden="true"></span>
+        <span class="plan__wood" aria-hidden="true"></span>
 
         <!-- compass: north is up -->
         <div class="map__compass" aria-hidden="true">N</div>
@@ -80,9 +86,14 @@
         <div class="map__tree map__tree--ne" aria-hidden="true"><span class="map__blossom"></span></div>
         <div class="map__flowers" aria-hidden="true"></div>
         <!-- the garden behind the house (Day 179): two beds either side of the walk,
-             drawn as one pair; the chip lies over the rest of the ground. -->
+             two near the house and two by the gate end; all four since Day 238,
+             when the chip moved off them to the north of the fence. -->
         <span class="map__bed map__bed--1" aria-hidden="true"></span>
         <span class="map__bed map__bed--2" aria-hidden="true"></span>
+        <span class="map__bed map__bed--3" aria-hidden="true"></span>
+        <span class="map__bed map__bed--4" aria-hidden="true"></span>
+        <!-- the heap (Day 237): north of the small tree, outside the fence. -->
+        <span class="map__heap" aria-hidden="true"></span>
         <!-- the garden's fence (Day 181): the back wall is its south side; the
              gate is the lighter piece past the north-east corner. -->
         <span class="map__fence" aria-hidden="true"></span>
@@ -132,34 +143,33 @@
           <span class="map__eye" aria-hidden="true"></span>
         </a>
 
-        <!-- the diary: not a place in the clearing but the record of it — a
-             journal resting on the map's margin (Day 35, when the bottom
-             strip retired and the map became the only visible way around). -->
-        <a class="map__zone map__zone--diary" href="../diary/">
-          <span class="map__book" aria-hidden="true"></span>
-          <span class="map__label">diary</span>
-        </a>
-
         <!-- the letters: the mailbox stands at the mouth of the path (Day 59),
              and opens to the box's contents (Day 81). Its chip sits where the
              box actually is on the plan — the south-east, where the path
              leaves the world. -->
         <a class="map__zone map__zone--letters" href="../letters/">
-          <span class="map__box" aria-hidden="true"></span>
+          <span class="plan__mark plan__mark--letters" aria-hidden="true"></span>
           <span class="map__label">letters</span>
         </a>
-
-        <!-- the almanac: like the diary, not a place in the clearing but a
-             book about it — the working written out, so a visitor can hold
-             the place to what it says before she goes and looks (Day 97).
-             It sits on the west margin above the journal: two books left on
-             the same edge of the drawing, the record and the reckoning. -->
-        <a class="map__zone map__zone--almanac" href="../almanac/">
-          <span class="map__ledger" aria-hidden="true"></span>
-          <span class="map__label">almanac</span>
-        </a>
-
       </div>
+    </div>
+
+    <!-- the papers: not places in the clearing but books about it, so since Day
+         238 they lie on the plan's corner and not in its grass. The diary and the
+         almanac were chips on the west margin; the book of names had none. -->
+    <div class="plan__papers">
+      <a class="plan__paper map__zone--diary" href="../diary/">
+        <span class="plan__mark plan__mark--diary" aria-hidden="true"></span>
+        <span class="map__label">diary</span>
+      </a>
+      <a class="plan__paper map__zone--names" href="../names/">
+        <span class="plan__mark plan__mark--names" aria-hidden="true"></span>
+        <span class="map__label">names</span>
+      </a>
+      <a class="plan__paper map__zone--almanac" href="../almanac/">
+        <span class="plan__mark plan__mark--almanac" aria-hidden="true"></span>
+        <span class="map__label">almanac</span>
+      </a>
     </div>
   </main>
 

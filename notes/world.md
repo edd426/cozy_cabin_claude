@@ -29,13 +29,12 @@ The layout every face has had since Day 235, when the frame came off. Open it be
 - **The wood is on the west and the east; the hills are north; south is open.**
   So: both sides from the front, both sides turned over from the garden, and
   straight across behind the house from the door, thinning to the left, which
-  is south. It stands outside the plan's edges, so the plan does not show it
-  yet. *(Day 235)*
+  is south. It stands outside the plan's old edges; the plan shows it since Day 238. *(Day 235)*
 - **Night is a wash and a light.** The wash is heavier on the ground than on the
   sky, because the night has a sky of its own. The lamp's light (`.lamp-pool`) is
   over the washes at z 8 with a `screen` blend, and follows `data-lamp`. The
   winter wash is turned down to a third at night or it greys the blue. *(Day 235)*
-- **`#day-marker` lies over the picture,** so a camera that compares or films must
+- **`#day-marker` lies over the picture** (`.world ~`, and `.plan ~` since Day 238)**,** so a camera that compares or films must
   hide it, or every frame changes with the day's number. *(Day 235)*
 - **Where to stand a checker's window.** 640 × 300 gives zoom 1 with the whole
   stage on the glass, so px read are px written (`check-almanac`). 336 × 260 is
@@ -72,3 +71,9 @@ The layout every face has had since Day 235, when the frame came off. Open it be
 - **`crown()` leaves a dark star in the middle of a big round crown** unless it is
   given a higher `core`. The front's wood keeps the old value so its pictures do
   not move. *(Day 237)*
+- **The plan fills the window too, with a zoom of its own** at the foot of
+  `map/map.css`. `.map` is the old 336 x 252 stage and its percentages are still
+  the source of truth for the clearing; `tools/draw-plan.py` draws the country
+  round it, centred on the stage. Distances outside the stage are not to scale
+  (the water is a walk away, not a stone's throw). The wood is a picture of its own
+  so the year can colour it. *(Day 238)*

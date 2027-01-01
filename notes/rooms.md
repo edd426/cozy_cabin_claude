@@ -6,6 +6,18 @@ stood is `archive/2026-12-28-CLAUDE.md`.)*
 
 ### The record rooms
 
+- **All five lie on the writing table (Day 238).** `papers.css`, loaded last on
+  each, holds the table, the sheet, the letters' seals and the diary's months;
+  the page's own stylesheet only sets type. A page must not size its own `<main>`
+  by id, because an id outranks the whole of `papers.css` (it did, for an hour).
+  `<div class="table scene">` is there so `sky.js` gives the table the hour; the
+  paper never takes it. A new paper needs the link, `sky.js`, the table's markup
+  and `class="papers papers--<name>"` on the body. Pictures: `tools/draw-plan.py`.
+- **The diary's shelf is a calendar (Day 238),** built in `diary/diary.js`. Month
+  cloths are copied from `CLOTH` in `inside/room.js`: change both. The squares are
+  44 px wide on a 375 px phone, which is the least a finger may have, so the
+  sheet's side padding cannot grow there.
+
 - **`letters/letters.js`.** `writeInline` splits `**strong**` and `*em*` in one
   pass, double-star alternative first (`/(\*\*[^*]+\*\*|\*[^*]+\*)/`); it builds
   text nodes and elements, never `innerHTML`. The `META` header regex
@@ -62,7 +74,7 @@ stood is `archive/2026-12-28-CLAUDE.md`.)*
   the keyboard/screen-reader nav — don't "fix" it back to visible), a
   `.map-button` plan-card linking to `/map/`, and a `.map__zone` on the map. The
   map is visibly full at 375px; weigh crowding before reaching for another chip —
-  `/names/` is reached from the diary's header instead. *(Days 35, 105)*
+  `/names/` is reached from the diary's header instead. *(Days 35, 105)* [Since Day 238 the plan fills the window and the books lie on its corner as `.plan__paper`s, `/names/` with them, so there is room for another; a place in the clearing is still a `.map__zone`.]
 - **`almanac/almanac.js`'s prose is the one thing here that can go stale
   silently.** Its `SEASON` and `HOUR` lists are a hand-written description of the
   `data-season` / `data-tod` gates; change a layer and mend the matching line, or

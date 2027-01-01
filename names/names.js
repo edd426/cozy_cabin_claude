@@ -86,7 +86,7 @@
     {
       word: 'the shelf',
       forms: ['the shelf', 'that shelf', 'shelves'],
-      note: 'Five different things wear this word. The book does not fix that ' +
+      note: 'Six different things wear this word. The book does not fix that ' +
             '— it only means a reader can find out which one is meant.',
       senses: [
         {
@@ -138,6 +138,15 @@
                 'before the garden had given anything to put on it.',
           mark: '`.store-shelf` in `inside/inside.css` and `storeFor` in ' +
                 '`season.js`.',
+        },
+        {
+          since: '2027-01-01',
+          day: 238,
+          says: 'The diary’s own page again, changed: no longer a list of cards. ' +
+                'One leaf to a month and one square to a day, each month headed ' +
+                'in the cloth it is bound in on the plank by the chimney.',
+          mark: '`.month` in `#diary-list`, built by `diary/diary.js` and laid ' +
+                'by `papers.css`; the cloths are `CLOTH` in `inside/room.js`.',
         },
       ],
     },

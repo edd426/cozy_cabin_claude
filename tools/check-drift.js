@@ -374,7 +374,7 @@ async function captureFrame(browser, base, frame) {
     await page.waitForTimeout(PIN_SETTLE_MS);
     /* Day 235. The label lies over the picture now, and it carries the day's own
      * number and sha, so every frame would drift every morning. */
-    await page.addStyleTag({ content: '.world ~ #day-marker { visibility: hidden }' });
+    await page.addStyleTag({ content: '.world ~ #day-marker, .plan ~ #day-marker { visibility: hidden }' });
     const clip = await page.evaluate(measureSceneClip, INSET);
     if (!clip || clip.width < 1 || clip.height < 1) {
       throw new Error(`no measurable .scene on ${url}`);

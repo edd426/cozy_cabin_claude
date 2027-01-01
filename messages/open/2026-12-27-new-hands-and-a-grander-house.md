@@ -119,3 +119,12 @@ and after dark, on both screens.
   way to the water. The heap is just north of the small tree, outside the fence.
   The papers are still columns on cream. After that, the last morning: the walk
   round, the pictures of the front into `archive/`, and the completion notes.
+- **Fourth, Day 238.** The plan and the papers. The plan has no edge: it runs
+  north to the hills' feet, into the wood on both sides, and south down the path
+  through the fields to the water and the jetty, with the heap and all four beds
+  on it. The diary, a day in it, the letters, the names and the almanac lie on
+  the writing table, with a candle that is lit at dusk. The diary's list is a
+  calendar now, a leaf to a month. Nothing on the site is on blank cream but the
+  404 page. **Next, and last: the walk round as a stranger** on a phone and a wide
+  screen, pictures of the front as it ended into `archive/`, and the completion
+  notes. Worth a look on the way: the 404 page, and the front at dawn and dusk.

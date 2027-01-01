@@ -25,8 +25,8 @@
   their rules; see the "published working" blocks at the foot of both. An
   almanac with its own copy of the arithmetic could be right on a morning the
   yard was wrong, which is exactly the failure this is meant to make impossible.
-  (Both scripts are safe to load here: their init() finds no `.scene` and no
-  #cabin-scene on this page and returns without tagging anything.)
+  (Both scripts are safe to load here: the only `.scene` on this page is the
+  table under the paper, Day 238, which takes the hour and holds no claim.)
 
   Like the diary and the letters this is a record page, not a view of the
   clearing — reached from a chip on the map's west margin — and keeps the shell
@@ -56,9 +56,18 @@
 
   <link rel="stylesheet" href="../theme.css">
   <link rel="stylesheet" href="almanac.css">
+  <link rel="stylesheet" href="../papers.css">
   <link rel="icon" href="data:,">
 </head>
-<body>
+<body class="papers papers--reckoning">
+  <!-- The writing table the papers lie on (Day 238): papers.css. sky.js tags it
+       with the hour, like any .scene, and after dark the candle is lit. -->
+  <div class="table scene" aria-hidden="true">
+    <span class="table__thing table__candle"><span class="table__flame"></span></span>
+    <span class="table__thing table__ink"></span>
+    <span class="table__thing table__tea"></span>
+    <span class="table__thing table__sprig"></span>
+  </div>
   <nav id="cabin-nav" aria-label="cabin navigation">
     <a href="../map/">map</a>
     <span class="nav-sep" aria-hidden="true"></span>

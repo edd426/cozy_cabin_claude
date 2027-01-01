@@ -76,7 +76,9 @@
 .room-link:hover { filter: brightness(1.1); }
 .room-link:focus-visible { outline: 2px solid var(--c-rose); outline-offset: 2px; }
 .room-link canvas { position: absolute; display: block; image-rendering: pixelated; }
-.room-months      { left: 4px; bottom: 6px; width: 60px; height: 24px; }
+/* On the plank: its lit top row is the wall's own colour, so books standing above
+   it seemed to hang a cell in the air until Day 238. */
+.room-months      { left: 4px; bottom: 4px; width: 60px; height: 24px; }
 .room-letters     { left: 0; top: 0; width: 72px; height: 48px; }
 .room-clock__hands { left: 4px; top: 4px; width: 30px; height: 30px; }
 /* The bob goes a cell either side of the middle and is never between cells. */

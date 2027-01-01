@@ -1,0 +1,280 @@
+/* papers.css -- agent-mutable (Day 238, 2027-01-01).
+ *
+ * The diary, a day in it, the letters, the names and the almanac were columns of
+ * type on blank cream. They lie on the writing table now, the one that stands at
+ * the right-hand wall of the room. Loaded last on each of the five pages, after
+ * the page's own stylesheet, which still sets the type. No page sheet may size its
+ * own <main> again: an id there outranks everything here.
+ *
+ *   .table    fixed behind everything: the boards, and in a wide window the
+ *             candle, the ink, the tea and a sprig either side of the paper. On a
+ *             narrow one the candle and the ink stand in a strip along the top.
+ *             The paper slides over it. sky.js gives it the hour, as it gives any
+ *             .scene, so after dark the boards go dark and the candle is lit.
+ *   --cell    2 css px: the pictures are tools/draw-plan.py's, a pixel to a cell.
+ *
+ * The paper itself never takes the hour: it is for reading. In the dark scheme
+ * it is the theme's own plum, as it always was.
+ */
+body.papers { --cell: 2px; background: #8f5f46; position: relative; }
+.papers .table {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: url(assets/composed/table/boards.png) center top / 640px 320px;
+  image-rendering: pixelated;
+}
+/* `html` has the theme's page colour, and a body colour would hide a layer at
+   z -1, so the body's own ground is handed to the table. */
+html:has(body.papers) { background: #8f5f46; }
+body.papers { background: none; }
+
+.table__thing { position: absolute; background: 0 0 / 100% 100% no-repeat; image-rendering: pixelated; }
+.table__candle { width: 88px;  height: 96px;  left: 18px; top: 2px; background-image: url(assets/composed/table/candle.png); }
+.table__ink    { width: 80px;  height: 104px; right: 20px; top: -4px; background-image: url(assets/composed/table/ink.png); }
+.table__tea    { width: 92px;  height: 76px;  display: none; background-image: url(assets/composed/table/tea.png); }
+.table__sprig  { width: 88px;  height: 60px;  display: none; background-image: url(assets/composed/table/sprig.png); }
+
+/* after dark */
+.papers .table::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(circle at var(--wick-x, 58px) var(--wick-y, 8px),
+    rgba(255, 196, 110, 0.34) 0, rgba(190, 110, 80, 0.16) 130px,
+    rgba(46, 34, 66, 0.5) 300px, rgba(36, 28, 62, 0.72) 620px);
+}
+.papers .table[data-tod="dusk"]::after  { opacity: 0.55; }
+.papers .table[data-tod="night"]::after { opacity: 1; }
+.table__flame {
+  position: absolute;
+  z-index: 1;
+  display: none;
+  left: 38px;
+  top: -4px;
+  width: 8px;
+  height: 18px;
+  background:
+    linear-gradient(#fff3c4 0 0) 2px 8px / 4px 6px no-repeat,
+    linear-gradient(#ffd27a 0 0) 2px 4px / 4px 12px no-repeat,
+    linear-gradient(#f0a04b 0 0) 0 8px / 8px 6px no-repeat,
+    linear-gradient(#ffd27a 0 0) 4px 0 / 2px 4px no-repeat;
+  animation: table-flame 1.9s steps(1) infinite;
+}
+.table[data-tod="dusk"] .table__flame, .table[data-tod="night"] .table__flame { display: block; }
+@keyframes table-flame { 0%, 100% { transform: none; } 38% { transform: scaleX(-1); } 61% { transform: translateY(2px); } 74% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .table__flame { animation: none; } }
+/* the candle stands in front of the dark it makes */
+.table__candle { z-index: 1; }
+
+/* ---- a sheet --------------------------------------------------------------- */
+/* Four flat shadows of its own colour leave the corners out, which is as round as
+   a corner can be in cells; then its edge, and its shade on the boards. */
+.papers main {
+  --sheet: var(--bg-page);
+  --edge: #cbb48a;
+  width: calc(100% - 20px);
+  max-width: 780px;
+  margin: 88px auto 0;
+  padding: 24px 18px 40px;
+}
+.papers main, .papers .letters-list__letter, .papers #letters-page > header {
+  position: relative;
+  border: 0;
+  border-radius: 0;
+  background: var(--sheet);
+  box-shadow:
+    0 -2px 0 var(--sheet), 0 2px 0 var(--sheet), -2px 0 0 var(--sheet), 2px 0 0 var(--sheet),
+    0 -4px 0 var(--edge), 0 4px 0 var(--edge), -4px 0 0 var(--edge), 4px 0 0 var(--edge),
+    2px 2px 0 2px var(--edge), -2px -2px 0 2px var(--edge),
+    8px 10px 0 2px rgba(52, 28, 24, 0.34);
+}
+.papers header h1 {
+  min-height: 44px;
+  padding-right: 52px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 34px;
+  line-height: 1;
+}
+.papers header h1::before {
+  content: "";
+  flex: none;
+  background: center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+.papers--shelf header h1::before     { width: 42px; height: 28px; background-image: url(assets/composed/table/mark-diary.png); }
+.papers--post header h1::before      { width: 38px; height: 26px; background-image: url(assets/composed/table/mark-letters.png); }
+.papers--book header h1::before      { width: 28px; height: 32px; background-image: url(assets/composed/table/mark-names.png); }
+.papers--reckoning header h1::before { width: 30px; height: 32px; background-image: url(assets/composed/table/mark-almanac.png); }
+
+.papers #day-marker {
+  max-width: 780px;
+  margin: 24px auto 0;
+  padding: 10px 16px 24px;
+  color: var(--c-cream);
+}
+.papers #build-sha-label { opacity: 0.75; }
+.papers #cabin-nav:focus-within { position: relative; z-index: 3; background: var(--bg-page); }
+
+/* the diary lies on the month's other leaves */
+.papers--shelf main::before, .papers--page main::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 8px -8px -10px 10px;
+  background: #e2d3aa;
+  box-shadow: 0 0 0 2px #b89f74;
+}
+/* the book of names is bound, in the green of its cover */
+.papers--book main { padding-left: 30px; }
+.papers--book main::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  bottom: -4px;
+  width: 16px;
+  background:
+    repeating-linear-gradient(transparent 0 92px, #e6b25c 92px 94px, transparent 94px 98px, #e6b25c 98px 100px, transparent 100px 192px),
+    linear-gradient(to right, #43693a 0 2px, #5d8c4b 2px 12px, #43693a 12px 14px, rgba(58, 42, 58, 0.14) 14px 16px);
+}
+/* the almanac hangs, when it is not on the table: a rose head and two holes */
+.papers--reckoning main { padding-top: 44px; }
+.papers--reckoning main::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: -2px;
+  height: 22px;
+  background:
+    linear-gradient(#5f3a30 0 0) calc(50% - 60px) 8px / 8px 8px no-repeat,
+    linear-gradient(#5f3a30 0 0) calc(50% + 60px) 8px / 8px 8px no-repeat,
+    linear-gradient(#b45c5b 0 0) 0 100% / 100% 2px no-repeat,
+    var(--c-rose);
+}
+
+/* ---- the letters: each on a sheet of its own ------------------------------- */
+.papers--post main { padding: 0; background: none; box-shadow: none; }
+.papers #letters-page > header { padding: 20px 18px 16px; margin-bottom: 30px; }
+.papers #letters-page > header .map-button { top: 20px; right: 18px; }
+.papers .letters-blurb { margin-bottom: 0; }
+.papers .letters-list { gap: 34px; }
+.papers .letters-list__letter { padding: 16px 16px 20px; }
+.papers .letters-list__letter--in { --edge: #cf8d84; }
+.papers .letter__head { padding-right: 46px; }
+/* the seal: rose on what came, plum on what went */
+.papers .letters-list__letter::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  width: 28px;
+  height: 28px;
+  background:
+    linear-gradient(var(--wax-l) 0 0) 10px 8px / 4px 12px no-repeat,
+    linear-gradient(var(--wax-l) 0 0) 16px 10px / 2px 8px no-repeat,
+    linear-gradient(var(--wax) 0 0) 4px 2px / 20px 24px no-repeat,
+    linear-gradient(var(--wax) 0 0) 2px 6px / 26px 16px no-repeat,
+    linear-gradient(var(--wax) 0 0) 8px 0 / 10px 28px no-repeat;
+  --wax: #7d5374; --wax-l: #a98aaf;
+}
+.papers .letters-list__letter--in::after { --wax: #c4605e; --wax-l: #eba79f; }
+.papers .letter__paper { border: 0; background: none; box-shadow: none; border-top: 2px dashed rgba(168, 114, 83, 0.45); border-radius: 0; padding: 18px 0 0; }
+
+/* ---- the diary's months ----------------------------------------------------- */
+.papers .diary-list { gap: 28px; }
+.diary-new { margin: 0 0 30px; padding: 16px; background: rgba(168, 114, 83, 0.1); border-left: 6px solid var(--c-rose); }
+.diary-new a { display: block; text-decoration: none; color: inherit; }
+.diary-new__head { display: block; font-family: var(--font-pixel); font-size: 24px; line-height: 1.2; color: var(--c-plum); }
+.diary-new__head small { font-size: var(--fs-tiny); margin-left: 10px; color: var(--fg-muted); font-family: var(--font-mono); }
+.diary-new__words { display: block; margin-top: 8px; }
+.diary-new__on { display: block; margin-top: 8px; font-family: var(--font-pixel); font-size: var(--fs-marker); color: var(--c-rose); }
+.diary-new a:hover .diary-new__on { text-decoration: underline; }
+
+.month { list-style: none; }
+.month__name {
+  margin: 0 0 8px;
+  padding: 4px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-pixel);
+  font-size: 20px;
+  font-weight: normal;
+  color: #fff8ec;
+  text-shadow: 0 1px 0 rgba(58, 42, 58, 0.5);
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.22) 0 4px, transparent 4px) var(--cloth);
+  box-shadow: inset 0 -4px 0 rgba(58, 42, 58, 0.22);
+}
+.month__name small { font-size: 14px; }
+.month__days { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.month__wd { text-align: center; font-family: var(--font-pixel); font-size: 13px; line-height: 20px; color: var(--fg-muted); }
+.month__day a {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 0;
+  height: 50px;
+  padding-bottom: 6px;
+  font-family: var(--font-pixel);
+  font-size: 17px;
+  line-height: 1;
+  text-decoration: none;
+  color: var(--c-wood-dark);
+  background: rgba(168, 114, 83, 0.13);
+}
+.month__day--rest a { background: rgba(110, 69, 101, 0.2); }
+.month__day a:hover, .month__day a:focus-visible { background: var(--c-rose); color: #fff8ec; }
+.month__date { position: absolute; left: 5px; top: 5px; font-family: var(--font-mono); font-size: 11px; opacity: 0.72; }
+.diary-zero a { display: inline-flex; align-items: center; gap: 12px; color: var(--c-plum); font-family: var(--font-pixel); font-size: var(--fs-marker); }
+
+/* ---- a wide window ----------------------------------------------------------- */
+@media (min-width: 600px) {
+  .papers main { padding: 36px 44px 52px; width: calc(100% - 48px); }
+  .papers--book main { padding-left: 52px; }
+  .papers--reckoning main { padding-top: 56px; }
+  .papers--post main { padding: 0; }
+  .papers #letters-page > header { padding: 28px 36px 24px; }
+  .papers #letters-page > header .map-button { top: 28px; right: 36px; }
+  .papers .letters-list__letter { padding: 24px 36px 32px; }
+  .papers .letters-list__letter::after { right: 36px; top: 24px; }
+  .papers header h1 { font-size: 44px; }
+}
+@media (min-width: 900px) {
+  .papers main { font-size: 18px; }
+  .papers main p, .papers main li { line-height: 1.6; }
+  .papers .diary-list { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 28px; }
+  .diary-zero { grid-column: 1 / -1; }
+}
+@media (min-width: 1080px) {
+  .papers main { margin-top: 48px; }
+  .papers .table { --wick-x: calc(50% - 500px); --wick-y: 118px; }
+  .table__thing { display: block; }
+  .table__candle { left: calc(50% - 541px); top: 110px; }
+  .table__ink    { left: calc(50% + 440px); right: auto; top: 96px; }
+  .table__tea    { left: calc(50% + 428px); top: 480px; }
+  .table__sprig  { left: calc(50% - 526px); top: 540px; }
+}
+@media (min-width: 1400px) {
+  .papers .table { --wick-x: calc(50% - 538px); }
+  .table__candle { left: calc(50% - 580px); }
+  .table__ink    { left: calc(50% + 490px); }
+  .table__tea    { left: calc(50% + 476px); }
+  .table__sprig  { left: calc(50% - 570px); }
+}
+
+@media (prefers-color-scheme: dark) {
+  .papers main { --edge: #8a5f80; }
+  .papers--shelf main::before, .papers--page main::before { background: #59374f; box-shadow: 0 0 0 2px #8a5f80; }
+  .diary-new { background: rgba(249, 239, 210, 0.08); }
+  .diary-new__head { color: var(--c-rose); }
+  .month__day a, .diary-zero a { color: var(--c-cream); background: rgba(249, 239, 210, 0.1); }
+  .month__day--rest a { background: rgba(215, 122, 118, 0.22); }
+  .diary-zero a { background: none; }
+}

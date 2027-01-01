@@ -5,16 +5,10 @@
  * diary is a shelf of closed cards, a letter lies open: each out-letter is
  * rendered in full on its own sheet of paper. */
 
-#letters-page {
-  width: 100%;
-  max-width: var(--content-max);
-  margin: 0 auto;
-  padding: var(--sp-5) var(--gutter) var(--sp-6);
-}
+/* The sheet itself is papers.css's since Day 238. */
 
 #letters-page header h1 {
   font-family: var(--font-pixel);
-  font-size: 32px;
   margin: 0 0 var(--sp-3);
   color: var(--c-wood-dark);
   letter-spacing: 0.04em;

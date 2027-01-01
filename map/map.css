@@ -485,32 +485,6 @@
   pointer-events: none;
 }
 
-/* diary = the record, not a place: a small journal resting on the map's
- * south-west margin, past the flowers, like a book left on the corner of the
- * drawing. Added Day 35 (2026-06-12) when the bottom strip retired and the
- * map became the only visible way around — the record needed a door too. */
-.map__zone--diary {
-  left: 4%;
-  top: 76%;
-  width: 22%;
-  height: 18%;
-  flex-direction: column;
-  gap: 3px;
-}
-/* A tiny closed journal: two cream page-blocks around a dark spine. */
-.map__book {
-  width: 14px;
-  height: 10px;
-  border: 1px solid var(--c-wood-dark);
-  border-radius: 1px;
-  background: linear-gradient(
-    90deg,
-    #fff8ec 0 5px,
-    var(--c-wood-dark) 5px 7px,
-    #fff8ec 7px 12px
-  );
-}
-
 /* letters = the box's contents (Day 81). Unlike the diary the mailbox IS a
  * place in the clearing — it stands at the path's mouth (Day 59) — so its
  * chip sits on the plan where the box sits in the world: the south-east
@@ -524,68 +498,179 @@
   flex-direction: column;
   gap: 3px;
 }
-/* A tiny mailbox: the round-topped wood box with its rose flag raised. */
-.map__box {
+/* ── The plan without its edge (Day 238, 2027-01-01) ─────────────────────────
+ * The drawing used to stop at a brown frame a stride past the trees. It goes as
+ * far as I can walk now: north to the hills' feet, west and east into the wood,
+ * and south along the path to the water and the jetty at the Listening Point.
+ *
+ * `.map` is the stage, 336 x 252, and every percentage above is still measured
+ * on it. The country is two pictures (tools/draw-plan.py), two stage px to a
+ * cell, centred on the stage. `--z` is the whole-number zoom, the other faces'
+ * arrangement (world.css), but smaller: a plan is for seeing all of it.
+ * These rules come last so that they win over the framed ones above. */
+:root { --z: 1; --lab: 17px; }
+@media (min-width: 700px) and (min-height: 560px)   { :root { --z: 2; --lab: 10px; } }
+@media (min-width: 1900px) and (min-height: 1300px) { :root { --z: 3; --lab: 8px; } }
+@media (min-width: 2500px) and (min-height: 1800px) { :root { --z: 4; --lab: 7px; } }
+
+.plan#cabin-scene {
   position: relative;
-  width: 12px;
-  height: 8px;
-  border: 1px solid var(--c-wood-dark);
-  border-radius: 4px 4px 1px 1px;
-  background: var(--c-wood);
+  max-width: none;
+  padding: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
 }
-.map__box::after {
-  content: "";
+.plan .scene--map {
+  zoom: var(--z);
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: #84b0b5;                  /* the water, should a window out-reach it */
+}
+.plan .map {
+  inset: auto;
+  left: calc(50% - 168px);
+  top: calc((100% - 252px) * 0.34);     /* more of the south: that is where the path goes */
+  width: 336px;
+  height: 252px;
+  background: none;
+}
+.plan__land, .plan__wood {
   position: absolute;
-  right: -1px;
-  top: -4px;
-  width: 2px;
-  height: 3px;
-  background: var(--c-rose);
+  left: -672px;
+  top: -354px;
+  width: 1680px;
+  height: 1120px;
+  background: url(../assets/composed/plan/land.png) 0 0 / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+.plan__wood { background-image: url(../assets/composed/plan/wood.png); transition: filter 1.6s ease; }
+/* The wood takes the year as the two crowns do (scene.css). Colour, not light. */
+.scene[data-season="autumn"] .plan__wood { filter: var(--crown-gild); }
+.scene[data-season="winter"] .plan__wood { filter: saturate(0.55) brightness(0.97) hue-rotate(10deg); }
+.scene[data-season="spring"] .plan__wood { filter: brightness(1.08) saturate(1.14) hue-rotate(-6deg); }
+
+.plan .map__tree {
+  border-radius: 0;
+  box-shadow: none;
+  background: url(../assets/composed/plan/crown-big.png) 0 0 / 100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+.plan .map__tree--nw { width: 52px; height: 52px; }
+.plan .map__tree--ne { width: 34px; height: 34px; background-image: url(../assets/composed/plan/crown-small.png); }
+.plan .map__roof {
+  left: calc(50% - 40px);
+  width: 80px;
+  height: 118px;
+  background: url(../assets/composed/plan/roof.png) 0 0 / 100% 100% no-repeat;
+  box-shadow: 0 0 0 2px rgba(58, 42, 58, 0.16);
+  image-rendering: pixelated;
+}
+.plan .map__ridge { display: none; }    /* in the picture */
+.plan .map__chimney {
+  left: calc(50% - 8px);
+  width: 16px;
+  height: 16px;
+  background: url(../assets/composed/plan/chimney.png) 0 0 / 100% 100% no-repeat;
+  box-shadow: 0 0 0 2px #4a3325;
+  image-rendering: pixelated;
+}
+.plan .map__stone { width: 8px; height: 4px; border-radius: 0; background: #d0a877; box-shadow: 0 2px 0 #8f6748; }
+.plan .map__flowers { width: 4px; height: 4px; border-radius: 0; }
+
+/* All four beds. Their furrows run across, the way the rows do. */
+.plan .map__bed {
+  height: 10px;
+  background: repeating-linear-gradient(#5a3e2e 0 2px, #7a5540 2px 4px);
+  box-shadow: 0 0 0 1px #563a2b;
+}
+.plan .map__bed--1, .plan .map__bed--3 { left: 127px; width: 34px; }
+.plan .map__bed--2, .plan .map__bed--4 { left: 175px; width: 34px; }
+.plan .map__bed--1, .plan .map__bed--2 { top: 44px; }
+.plan .map__bed--3, .plan .map__bed--4 { top: 22px; }
+.map__heap {
+  position: absolute;
+  left: 268px;
+  top: -6px;
+  width: 32px;
+  height: 16px;
+  background: url(../assets/composed/plan/heap.png) 0 0 / 100% 100% no-repeat;
+  image-rendering: pixelated;
 }
 
-/* almanac = the working, published (Day 97). Like the diary it is a book
- * rather than a place, so it takes the west margin too — sitting just above
- * the journal, clear of the north-west tree's canopy (8–23% × 20–40%) and of
- * the diary's own chip below (top 76%). Two books on one edge of the drawing:
- * the record of the days, and the reckoning behind them. */
-.map__zone--almanac {
-  left: 3%;
-  top: 50%;
-  width: 24%;
-  height: 18%;
-  flex-direction: column;
-  gap: 3px;
+/* The places. The garden's word stands north of the fence, off the beds. */
+.plan .map__label { font-size: var(--lab); padding: 0 4px; white-space: nowrap; background: rgba(249, 239, 210, 0.92); }
+.plan .map__compass { top: -8px; left: 2px; width: 10px; text-align: center; font-size: var(--lab); z-index: 3; }
+.plan .map__zone { border-width: 1px; }
+.plan .map__zone--inside { padding-top: 44px; }   /* the word below the chimney */
+.plan .map__zone--garden { left: 116px; width: 104px; top: -20px; height: 80px; justify-content: flex-start; gap: 2px; }
+.plan .map__zone--front { left: 112px; width: 112px; top: 192px; height: 46px; }
+.plan .map__zone--letters { left: 244px; width: 78px; top: 190px; height: 50px; gap: 2px; }
+
+.plan__mark {
+  display: block;
+  background: center / contain no-repeat;
+  image-rendering: pixelated;
 }
-/* A tiny ledger seen face-on: a cream leaf with a dark head-band and two
- * ruled lines — deliberately not the diary's spine-on book, so the two chips
- * on this margin don't read as the same object twice. */
-.map__ledger {
-  position: relative;
-  width: 11px;
-  height: 13px;
-  border: 1px solid var(--c-wood-dark);
-  border-radius: 1px;
-  background: #fff8ec;
-}
-.map__ledger::before {
-  content: "";
+.plan__mark--letters { width: 19px; height: 13px; background-image: url(../assets/composed/table/mark-letters.png); }
+.plan__mark--diary   { width: 42px; height: 28px; background-image: url(../assets/composed/table/mark-diary.png); }
+.plan__mark--names   { width: 30px; height: 32px; background-image: url(../assets/composed/table/mark-names.png); }
+.plan__mark--almanac { width: 30px; height: 32px; background-image: url(../assets/composed/table/mark-almanac.png); }
+
+/* The papers on the corner of the sheet, at their own size whatever the zoom. */
+.plan__papers {
   position: absolute;
+  z-index: 6;
   left: 0;
   right: 0;
-  top: 0;
-  height: 3px;
-  background: var(--c-wood-dark);
+  bottom: 52px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
 }
-.map__ledger::after {
-  content: "";
-  position: absolute;
-  left: 2px;
-  top: 6px;
-  width: 5px;
-  height: 1px;
-  background: var(--c-wood-dark);
-  box-shadow: 0 3px 0 var(--c-wood-dark);
+.plan__paper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  width: 96px;
+  height: 76px;
+  padding-bottom: 8px;
+  text-decoration: none;
+  background: var(--c-cream);
+  box-shadow: 0 0 0 2px var(--c-wood-dark), 6px 6px 0 rgba(58, 42, 58, 0.28);
 }
+.plan__paper:hover, .plan__paper:focus-visible { background: #fff8ec; box-shadow: 0 0 0 2px var(--c-rose), 6px 6px 0 rgba(58, 42, 58, 0.28); }
+.plan .plan__paper .map__label { font-size: 18px; background: none; line-height: 1; }
+@media (min-width: 700px) {
+  .plan__papers { left: 24px; right: auto; bottom: 56px; }
+}
+@media (max-height: 559px) {
+  .plan__papers { left: 12px; right: auto; bottom: auto; top: 12px; flex-direction: column; gap: 10px; }
+  .plan__paper { width: 92px; height: 60px; }
+}
+
+.plan ~ #day-marker {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-width: none;
+  margin: 0;
+  padding: 10px 16px;
+  z-index: 8;
+  pointer-events: none;
+  white-space: nowrap;
+  color: var(--c-cream);
+  background: linear-gradient(to top, rgba(58, 42, 58, 0.4), rgba(58, 42, 58, 0));
+}
+.plan ~ #day-marker #build-sha-label { opacity: 0.8; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 
 @media (prefers-reduced-motion: reduce) {
   /* nothing animates on the map; here for parity with the other views */

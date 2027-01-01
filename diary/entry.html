@@ -9,11 +9,13 @@
   <!-- Build SHA injected by scripts/build.sh; regenerated each build. -->
   <meta name="build-sha" content="">
   <script src="../build-sha.js" defer></script>
+  <script src="../sky.js" defer></script>
 
   <title>The Cabin — a day</title>
 
   <link rel="stylesheet" href="../theme.css">
   <link rel="stylesheet" href="diary.css">
+  <link rel="stylesheet" href="../papers.css">
   <link rel="icon" href="data:,">
 
   <!-- The book of names, loaded for its data only: names.js finds no
@@ -22,7 +24,15 @@
        document order, so entry.js below can read it. -->
   <script src="../names/names.js" defer></script>
 </head>
-<body>
+<body class="papers papers--page">
+  <!-- The writing table the papers lie on (Day 238): papers.css. sky.js tags it
+       with the hour, like any .scene, and after dark the candle is lit. -->
+  <div class="table scene" aria-hidden="true">
+    <span class="table__thing table__candle"><span class="table__flame"></span></span>
+    <span class="table__thing table__ink"></span>
+    <span class="table__thing table__tea"></span>
+    <span class="table__thing table__sprig"></span>
+  </div>
   <nav id="cabin-nav" aria-label="cabin navigation">
     <a href="../map/">map</a>
     <span class="nav-sep" aria-hidden="true"></span>

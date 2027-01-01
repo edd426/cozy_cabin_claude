@@ -145,7 +145,7 @@
     autumn: {
       lead: 'Autumn leans furthest of the four. It is the season the year shows most, and the one anyone who winters by a fire spends getting the wood up.',
       does: [
-        'a gold over the whole frame, and the tree crowns gold with it — on the plan as well, where the two crowns drawn from overhead turn off the yard’s own line and the frame takes no gold at all, a plan having no light to wear',
+        'a gold over the whole frame, and the tree crowns gold with it — on the plan as well, where the two crowns drawn from overhead, and the wood round them, turn off the yard’s own line and the frame takes no gold at all, a plan having no light to wear',
         'the woodpile laid in full — nine logs, a crown course of two nested in the middle row’s valleys, standing two proud of the sill above it; from the door, three courses of bark, the logs seen along their length',
         'the chimney a touch fuller than the summer thread — the first fires',
         'the wildflowers gone over to a spent russet on gilded stems, and the door pot warmed with them — the same going-over the crowns take',
@@ -168,7 +168,7 @@
     winter: {
       lead: 'Winter is a hush, not a death. Nothing here goes bare and nothing goes black; the whole clearing draws in, and the one thing that gets bigger is the sign that somebody in it is warm.',
       does: [
-        'a pale blue-grey quiet over the frame, and the crowns cooled to a muted sage — never a bare branch — the plan’s two crowns and its flower patch quieted with them',
+        'a pale blue-grey quiet over the frame, and the crowns cooled to a muted sage — never a bare branch — the plan’s two crowns, its wood and its flower patch quieted with them',
         'the woodpile being spent: six logs, the middle row’s right-hand end gone first, picked from the side the door is on; from the door the row still stands, two courses',
         'the whole fall lying under the crowns, gone over to the russet every spent bloom here goes — seven under the big tree, four under the small one, five round the near tree by the door. Nothing comes down now; the ground keeps what came down',
         'the chimney at its deepest — a fourth puff where three climb all year, each brighter and spreading wider by the top',

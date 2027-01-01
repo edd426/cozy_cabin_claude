@@ -25,6 +25,7 @@ stood is `archive/2026-12-28-CLAUDE.md`.)*
 ├── scene.css               # cabin scene styles (mutable)
 ├── 404.html                # GitHub Pages 404 (mutable)
 ├── world.css / world.js    # the window: every face unframed, the country round it (Day 235)
+├── papers.css              # the writing table under the diary, letters, names and almanac (Day 238)
 ├── back/                   # the BACK view (Day 179): north face + the garden, seen
 │                           # from the north looking south — mirrored against the front;
 │                           # most layers are the front's own, turned with `scale: -1 1`

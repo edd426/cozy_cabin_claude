@@ -3,16 +3,10 @@
  * Shares theme.css tokens. The agent extends this when adding chronological
  * features, daily-meta sections, search, etc. */
 
-#diary-page {
-  width: 100%;
-  max-width: var(--content-max);
-  margin: 0 auto;
-  padding: var(--sp-5) var(--gutter) var(--sp-6);
-}
+/* The sheet itself is papers.css's since Day 238. */
 
 #diary-page header h1 {
   font-family: var(--font-pixel);
-  font-size: 32px;
   margin: 0 0 var(--sp-3);
   color: var(--c-wood-dark);
   letter-spacing: 0.04em;
@@ -44,57 +38,6 @@
   gap: var(--sp-3);
 }
 
-.diary-list__entry {
-  background: var(--c-cream-soft);
-  border: 2px solid var(--c-wood);
-  border-radius: 4px;
-  padding: var(--sp-3) var(--sp-4);
-  box-shadow: var(--shadow-soft);
-}
-
-.diary-list__entry a {
-  color: var(--c-wood-dark);
-  text-decoration: none;
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-1);
-}
-
-.diary-list__entry a:hover,
-.diary-list__entry a:focus-visible {
-  color: var(--c-rose);
-}
-
-/* The card's head: "Day N" prominent, its date tucked small beside it —
- * one line, wrapping only if it must. The Day count is the spine of the
- * whole record, so it leads; the date is present exactly once, muted. */
-.entry__head {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: var(--sp-1) var(--sp-3);
-}
-
-.entry__day {
-  font-family: var(--font-pixel);
-  font-size: var(--fs-marker);
-  color: var(--c-plum);
-}
-
-.entry__date {
-  font-family: var(--font-mono);
-  font-size: var(--fs-tiny);
-  color: var(--fg-muted);
-  letter-spacing: 0.02em;
-}
-
-/* A genuine named title (Day 0's "the scaffold") still shows; the date-only
- * daily titles strip to nothing and this line simply doesn't render. */
-.entry__desc {
-  font-size: var(--fs-body);
-  line-height: 1.3;
-}
-
 /* The weekly meta cards are retired from this shelf (2026-07-26 ask): the
  * archive lists daily entries only, and the metas live URL-only, like the
  * logs — committed, deployed, unlinked. diary.js filters kind:"meta". */
@@ -106,12 +49,7 @@
  * theme's serif at its plain size, because the point of the page is the
  * words and not the setting of them. */
 
-#entry-page {
-  width: 100%;
-  max-width: var(--content-max);
-  margin: 0 auto;
-  padding: var(--sp-5) var(--gutter) var(--sp-6);
-}
+/* The sheet itself is papers.css's since Day 238. */
 
 #entry-page header {
   position: relative;
@@ -502,10 +440,6 @@
   .diary-blurb               { color: var(--c-cream-soft); }
   .diary-aside               { color: var(--c-cream-soft); }
   .diary-aside a             { color: var(--c-rose); }
-  .diary-list__entry         { background: var(--c-wood-dark); border-color: var(--c-wood-light); }
-  .diary-list__entry a       { color: var(--c-cream); }
-  .entry__day                { color: var(--c-rose); }
-  .entry__date               { color: var(--c-cream-soft); }
 }
 
 #day-marker {

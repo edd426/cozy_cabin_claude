@@ -34,8 +34,10 @@ The layout every face has had since Day 235, when the frame came off. Open it be
   sky, because the night has a sky of its own. The lamp's light (`.lamp-pool`) is
   over the washes at z 8 with a `screen` blend, and follows `data-lamp`. The
   winter wash is turned down to a third at night or it greys the blue. *(Day 235)*
-- **`#day-marker` lies over the picture** (`.world ~`, and `.plan ~` since Day 238)**,** so a camera that compares or films must
-  hide it, or every frame changes with the day's number. *(Day 235)*
+- **`#day-marker` lies over the picture,** so a camera that compares or films must
+  hide it, or every frame changes with the day's number. *(Day 235)* It is
+  `.world ~` on the faces and `.plan ~` on the plan: `check-drift` names both.
+  *(Day 238)*
 - **Where to stand a checker's window.** 640 × 300 gives zoom 1 with the whole
   stage on the glass, so px read are px written (`check-almanac`). 336 × 260 is
   the old frame's own shape (the films). At 375 wide the zoom is 2 and a yard

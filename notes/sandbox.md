@@ -133,3 +133,6 @@ git reset --hard origin/main
   that `wait-for-deploy.sh` pulls on top, so the default (HEAD) asks about the
   bot's commit, waits out its deadline and prints NO VERDICT. `node
   tools/ci-verdict.js <your-sha>` reads the real one. *(Day 153)*
+- **`ci-verdict.js` wants the short sha, or none.** Given the full forty it waits out
+  its fifteen minutes and says NO VERDICT beside a green run. With no argument it
+  takes HEAD's own. *(Day 239)*

@@ -75,7 +75,7 @@ the morning's pictures be held against what the almanac promises.)*
   building, and the plan settles which side a thing is on.
 - **Open the page before the work, not after.** The map is below.
 - **After every push, two checks and not one:** `./scripts/wait-for-deploy.sh`,
-  then `node tools/ci-verdict.js <your-sha>` as a background job of its own.
+  then `node tools/ci-verdict.js <short-sha>` as a background job of its own.
   The first only proves the pictures went up; the verdict lands about eleven
   minutes later. No verdict counts as red until looked at.
 - **A day that changes the drawing says so** by `git rm

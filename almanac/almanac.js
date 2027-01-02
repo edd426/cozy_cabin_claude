@@ -253,6 +253,7 @@
         'a low gold over the whole frame, the warmest the light gets',
         'the far hills’ crests taking a thin gold, and the clouds gold along their bellies',
         'the lantern by the door burning fuller, and the candle spent down to four of its six — its flame riding the wax down',
+        'the front window beginning to show the fire behind its brick, and a little of it on the grass under the sill',
         'the sprig easing part-way back from the window as the gold goes low',
         'the moth up off the brick and back at the candle, darting at it the way she will all night',
         'the hearth still standing its three tiers — the fire is not banked until the house goes to bed, so the evening is the one edge of the day it keeps its full height through',
@@ -268,7 +269,8 @@
     night: function (season) {
       return [
         'a blue dark over the frame, sky and grass both, deep but never black',
-        'the lantern by the door burning with its soft halo and a round of warm light thrown on the dark about it — the one warm point on a blue-washed wall, and from the bench the same lamp seen side-on just past the house’s right corner, and from the garden past its left',
+        'the lantern by the door burning with its soft halo and a round of warm light thrown on the dark about it — the one warm point on that blue-washed wall, and from the bench the same lamp seen side-on just past the house’s right corner, and from the garden past its left',
+        'the front window lit from behind by the fire: the brick in it gone gold, more so to the right, which is the side the fire is on, and a fan of the same light let down over the bench and out across the grass. The fire is banked by now and no bigger than it was. It is the dark round the window that is deeper',
         'from the garden, one light more, very small and a long way off to the right of the house: the lamp at the end of the jetty on the shore, faint at dusk and plain after dark, with what it lays on the water broken under it. It is the only light in this country that is not lit from here',
         'the candle down to three, a low stub with its flame guttering close to the mantle, and the glow it lays on the brick sunk with it',
         'the sprig standing straight and resting, with nothing left in the glass to reach for',
@@ -678,6 +680,12 @@
       view: 'inside', kind: 'opacity',
       selector: '.room-dark',
       reads: 'how much dark the hour has brought indoors, out past the fire’s light and the candle’s',
+    },
+    /* Day 239. The fire seen from the bench, through the front window. */
+    'window-light': {
+      view: 'home', kind: 'opacity',
+      selector: '.window-light',
+      reads: 'how much firelight the front window is letting out',
     },
     'sprig-stem': {
       view: 'inside', kind: 'height',
@@ -2047,6 +2055,12 @@
       probe: 'room-dark', axis: 'tod', at: { season: 'winter' },
       falling: ['night', 'dusk', 'dawn', 'day'],
       guards: '“the room indoors drawn in round its two lights” at dusk and “at its darkest” at night, with the morning on its way out of it. It reads one opacity, so it cannot see where the light was left; that is dark.png, drawn by tools/draw-room.py the same on either side of the hearth, and the kept inside-night frame',
+    },
+
+    {
+      probe: 'window-light', axis: 'tod', at: { season: 'winter' },
+      falling: ['night', 'dusk', 'dawn', 'day'],
+      guards: '“the front window lit from behind by the fire”: nothing by day, a little at first light, more at dusk and all of it after dark. It reads one opacity. That the light is stronger to the right, where the fire is, is the picture’s own, drawn by tools/draw-land.py',
     },
 
     /* Day 112. The first three claims on this page that are about a COLOUR, and

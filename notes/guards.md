@@ -167,3 +167,8 @@ stood is `archive/2026-12-28-CLAUDE.md`.)*
   evenly it is stopped (a symmetric two-end gradient on the bench seat went
   red at all eight readings). Paint paired cells as a box with a box-shadow
   copy instead of adding to `LEAN_ALLOWED`. *(Day 195)*
+- **Anything laid over the scene is weighed with it.** `frame-light-balance` hides
+  the scene's children, not what lies on top of it, so a card on one side of
+  `#day-marker` read as a lean of 0.02 at every hour. It hides that strip now, as
+  `check-drift` and the films do. A new fixed thing over a face goes in that
+  strip, or every camera needs telling. *(Day 239)*

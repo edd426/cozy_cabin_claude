@@ -981,7 +981,10 @@ async function measureFrameBalance(page, probe) {
   const sceneSel = probe.selector || '.scene';
   await page.addStyleTag({
     content: sceneSel + ' > * { visibility: hidden !important; } '
-      + sceneSel + ' { background: #808080 !important; }',
+      + sceneSel + ' { background: #808080 !important; }'
+      // Day 239: the strip along the bottom is over the scene and not in it, and
+      // it carries a card on one side only. It is no part of the light.
+      + ' #day-marker { visibility: hidden !important; }',
   });
   await page.waitForTimeout(150);
   const withWash = (await scene.screenshot()).toString('base64');

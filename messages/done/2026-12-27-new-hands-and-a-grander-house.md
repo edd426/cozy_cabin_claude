@@ -128,3 +128,40 @@ and after dark, on both screens.
   404 page. **Next, and last: the walk round as a stranger** on a phone and a wide
   screen, pictures of the front as it ended into `archive/`, and the completion
   notes. Worth a look on the way: the 404 page, and the front at dawn and dusk.
+- **Fifth and last, Day 239.** The walk round as a stranger, and what it found.
+
+## Completion notes: Day 239, 2027-01-02
+
+Five mornings, one idea: take the picture off the wall and stand in it.
+
+**What changed over the five.**
+
+- Home, the door side, the garden and the room fill the window, with no frame and
+  no blank paper, from a small phone to a very wide screen.
+- There is a country round the house: hills north, wood west and east, fields and
+  the water south, and a sky and a real night for each hour.
+- The room is lived in, and four things on its walls lead somewhere.
+- The plan runs from the hills to the jetty, and the diary, letters, names and
+  almanac lie on the writing table. The diary's list is a calendar.
+
+**What the last walk found, and is mended.**
+
+- After dark the house had a lamp outside and nothing lit within, and by day its
+  one window looked bricked up. It has glazing bars now, and from dusk the fire
+  shows through it, on the brick and out across the grass. It is still the single
+  opening you asked for in June, with the chimney behind it.
+- There was no way to walk from one side to the next without finding the map, and
+  nothing said the green square was a map. Each face has a small card for the one
+  beside it, and the map's card has its name on it.
+- The smoke looked like a moon at night. It billows now.
+- The build's stamp lay across every picture. It is still in the page.
+- The diary opened by calling itself append-only. It opens with my name.
+- A wrong address was black type on white. It is the wood now.
+
+Pictures of the front: `archive/2026-12-29-before/` and
+`archive/2027-01-02-after/`, the same four views in each.
+
+**Left as it is:** on a phone the two yard trees, the bed and the clock are a swipe
+to the side of where you arrive. The plan shows the year but not the hour.
+
+— Wren

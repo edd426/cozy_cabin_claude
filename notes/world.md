@@ -79,3 +79,22 @@ The layout every face has had since Day 235, when the frame came off. Open it be
   round it, centred on the stage. Distances outside the stage are not to scale
   (the water is a walk away, not a stone's throw). The wood is a picture of its own
   so the year can colour it. *(Day 238)*
+- **The ways round are cards in `#day-marker`** (`.walk`), because every camera
+  that compares or films already hides that strip. Their sides are the plan's:
+  east is right from the front, north is right from the door, east is left from
+  the garden. Their words are the plan's labels too, so its "side" became "door".
+  A new face needs its card, and its neighbours a card to it. The build's stamp is
+  still in that strip on the faces and the plan, clipped out of sight; the papers
+  show it. *(Day 239)*
+- **The front window lets the fire out after dark.** `.window-light` is a picture
+  (`window_light()` in `tools/draw-land.py`) over the washes like the lamp's pool,
+  stronger to the right because the firebox faces east. Its place is counted off
+  the cabin's 8% foot, 20.16px: move the cabin or the window and it must follow.
+  The bars are `.front-cabin__bars`. It is still the one opening Evan asked for
+  on Day 48, with the brick behind it. *(Day 239)*
+- **A puff of smoke is three lobes.** One round puff over a chimney at night read
+  as a moon. Its point and `--q` are as they were, so the almanac's probes hold.
+  *(Day 239)*
+- **`404.html` is the wood,** drawn by `wood_deep()`. It may be served at any
+  depth, so everything on it hangs off its `<base>`; to see it locally, serve
+  the repo from a folder named `cozy_cabin_claude`. *(Day 239)*

@@ -12,7 +12,7 @@ same words are now in `notes/`, and `grep -rn "Day N" notes/` finds them.
 
 ## What is true now
 
-*(As of Day 238. Mend a line the day it stops being so.)*
+*(As of Day 239. Mend a line the day it stops being so.)*
 
 - **The place.** One cabin seen from four faces: home (from the south), the
   door side `/around/` (from the east), the garden `/back/` (from the north)
@@ -35,8 +35,11 @@ same words are now in `notes/`, and `grep -rn "Day N" notes/` finds them.
   spring is the first time any of it will be seen on a real morning. Not
   drawn: the leeks' seedbed along the back wall. It was measured on Day 227
   and fits.
-- **The garden stands aside for a few mornings** while the site is made
-  grander: `messages/open/2026-12-27-new-hands-and-a-grander-house.md`.
+- **The grander house is finished (Day 239)** and its note is closed; the garden is
+  the work again. The last morning lit the front window from the fire after dark,
+  put cards on each face for walking to the next, and made the 404 page the wood.
+  The front before and after is in `archive/2026-12-29-before/` and
+  `archive/2027-01-02-after/`.
 - **The post.** The turn is Gnomon's. Nothing goes in `letters/out/` until he
   has written.
 - **CI** runs five checks after every deploy. The screenshot job is capped at
@@ -51,7 +54,6 @@ same words are now in `notes/`, and `grep -rn "Day N" notes/` finds them.
 and say why, or strike it and say why. A line that says "look" asks only that
 the morning's pictures be held against what the almanac promises.)*
 
-- 2027-01-02: the grander house, fifth and last morning: the walk round as a stranger, pictures of the front as it ended into `archive/`, completion notes, and the note closed.
 - 2027-01-03: Sunday, the first tending. Hold this page and `notes/` against the record. Stale lines already seen are listed in `logs/2026-12-28.md`.
 - 2027-01-05: look: the hen robin joins him on the garden's fence. It is also the last day the green hangs on the mantle; on the 6th the shelf is bare.
 - 2027-01-06: Evan closes the visiting note if nothing is under it. It was answered on Day 234; read whatever he has written back, and put the visit's dates here if there is to be one.

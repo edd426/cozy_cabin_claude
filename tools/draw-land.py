@@ -206,6 +206,29 @@ def wood_west(seed=8, up=52, down=14):
     save(im, 'wood-west')
 
 
+def wood_deep(seed=17, up=84, down=52):
+    """Inside the wood, for the page that is not there (404.html, Day 239): the
+    same trees with no clearing in them, four rows, the near ones further apart."""
+    im = Image.new('RGBA', (W, up + down))
+    px = im.load()
+    rnd = random.Random(seed)
+    for row, (foot0, h0, step) in enumerate(((up, 34, 8), (up + 9, 42, 17), (up + 24, 54, 33), (up + 42, 74, 74))):
+        trees, x = [], rnd.uniform(0, step)
+        while x < W - step * .5:
+            fir = rnd.random() < (.5 if row < 2 else .93)
+            h = round(h0 * rnd.uniform(.85, 1.15) * (1.15 if fir else .9))
+            trees.append((foot0 + round(rnd.uniform(0, 2 + row * 2)), round(x), round(h * (.5 if fir else .8)), h, fir))
+            x += step * rnd.uniform(.75, 1.3)
+        for foot, x, w, h, fir in sorted(trees):
+            if row:
+                for i in range(-w // 2, w // 2 + 1):
+                    for j in (0, 1, 2):
+                        if foot + j < up + down and abs(i) < w / 2 - j * 2:
+                            px[(x + i) % W, foot + j] = rgb('#6b9455')
+            crown(px, im.size, x, foot, w, h, rnd, row == 0, fir, .72)
+    save(im, 'wood-deep')
+
+
 # -- the country south and west (Day 237) --------------------------------------
 # South is where the path goes, and what it goes to is water: the shore at the
 # Listening Point is down there. From the garden you see it over the roof, all
@@ -519,6 +542,47 @@ def pool(n=72):
             px[x, y] = (255, 178, 92, a)
     im.save(os.path.join(OUT, 'lamp-pool.png'), optimize=True)
 
+# -- the front window after dark (Day 239) ------------------------------------
+# The fire is on the east side of the column, so from the front its light comes
+# round the brick from the right. Over the night wash: the brick lit, course by
+# course, then what falls out of the window on the sill, the planks and the grass.
+WL_W, WL_H, WL_X, WL_Y = 64, 64, 23, 8       # the glass (18 x 20) stands at X, Y
+
+
+def window_light():
+    im = Image.new('RGBA', (WL_W, WL_H))
+    px = im.load()
+    lit = ['#b9754f', '#cf8a55', '#e6a45c', '#f7c271', '#ffd98c']
+    joint = '#8f5237'
+    for y in range(WL_H):
+        for x in range(WL_W):
+            gx, gy = x - WL_X, y - WL_Y
+            b = (BAYER[y % 4][x % 4] + .5) / 16
+            if 2 <= gx < 16 and 2 <= gy < 18:
+                cx, cy = gx - 2, gy - 2
+                if cx in (6, 7) or cy == 7:
+                    continue                                       # the bars stay dark
+                course = cy // 4
+                if cy % 4 == 3 or (cx + (4 if course % 2 else 0)) % 8 == 0:
+                    px[x, y] = rgb(joint)
+                    continue
+                k = cx / 13 * 3.2 + cy / 15 * .9                   # east, and low
+                px[x, y] = rgb(lit[min(4, int(k + b * .9))])
+                continue
+            # the spill: a fan below the sill, and a little round the frame
+            dx = gx - 8.5
+            if gy >= 18:
+                d = gy - 18
+                half = 8 + d * .62
+                a = .46 * (1 - d / 38) * (1 - max(0, abs(dx) - half + 5) / 7)
+            else:
+                out = max(0, abs(dx) - 8, -gy)
+                a = .30 * (1 - out / 7)
+            a = int(max(0, a) * 10 + b) / 10                       # stepped, and dithered
+            if a > 0:
+                px[x, y] = rgb('#ffb45e', int(255 * min(.5, a)))
+    im.save(os.path.join(OUT, 'window-light.png'), optimize=True)
+
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
@@ -534,6 +598,7 @@ if __name__ == '__main__':
           ('#84a676', 34), 4)
     wood('wood-front', 21, 64)
     wood_west()
+    wood_deep()
     south()
     west()
     box_end()
@@ -541,3 +606,4 @@ if __name__ == '__main__':
     meadow()
     feet()
     pool()
+    window_light()
